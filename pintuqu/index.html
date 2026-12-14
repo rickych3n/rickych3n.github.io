@@ -165,6 +165,8 @@
         padding: 2px 9px; border-radius: 999px; white-space: nowrap;
       }
 
+      #what-we-do .work-list li { padding: 13px 0; }
+
       /* Framework diagram (Flagship Pilot lead visual).
          Fixed brand colors on a white plate, like the logo, so it reads
          the same in light and dark mode. */
@@ -291,6 +293,43 @@
       .steps h3 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
       .steps h3 .step-no { color: var(--accent); font-weight: 700; }
       .steps p { margin: 0; font-size: 16.5px; }
+
+      /* Sample verified result (Flagship Pilot proof point) */
+      .sample-card {
+        margin-top: 30px; max-width: 680px;
+        background: var(--bg-soft); border: 1px solid var(--line);
+        border-radius: 14px; padding: 24px 26px 22px;
+      }
+      .sample-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        gap: 8px 16px; flex-wrap: wrap; margin-bottom: 6px;
+      }
+      .sample-head h3 { font-size: 20px; font-weight: 700; margin: 0; }
+      .sample-tag {
+        flex: none; font-size: 12.5px; font-weight: 600; line-height: 1.4;
+        color: #a8430f; background: #fdeee4; border: 1px solid #f2b98f;
+        padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+      }
+      @media (prefers-color-scheme: dark) {
+        .sample-tag { color: #ffb98a; background: #3a2718; border-color: #8a5426; }
+      }
+      .sample-rows { margin: 8px 0 0; }
+      .sample-row {
+        display: grid; grid-template-columns: 118px minmax(0, 1fr);
+        gap: 4px 18px; padding: 10px 0; border-top: 1px solid var(--line);
+      }
+      .sample-row dt { font-weight: 600; color: var(--ink); font-size: 15.5px; }
+      .sample-row dd { margin: 0; color: var(--ink-soft); font-size: 16px; }
+      .sample-card .sample-stamp {
+        display: inline-flex; align-items: center; gap: 8px;
+        margin-top: 18px; padding: 9px 16px; border-radius: 999px;
+        background: var(--accent); color: var(--on-accent);
+        font-size: 15.5px; font-weight: 700; line-height: 1.35;
+      }
+      @media (max-width: 560px) {
+        .sample-card { padding: 20px 18px 18px; }
+        .sample-row { grid-template-columns: 1fr; gap: 1px; padding: 9px 0; }
+      }
 
       /* Callout banner */
       .callout {
@@ -466,23 +505,23 @@
           <ul class="work-list">
             <li>
               <h3 data-i18n="what1H">Goal decomposition</h3>
-              <p data-i18n="what1P">Turning one stated goal into a clear set of tasks, in the right order, with a definition of “done” for each.</p>
+              <p data-i18n="what1P">One goal becomes clear tasks, in the right order, each with a definition of done.</p>
             </li>
             <li>
               <h3 data-i18n="what2H">Orchestration</h3>
-              <p data-i18n="what2P">Assigning each task to the specialist agent best suited to it, coordinating handoffs, and keeping the whole team on plan as conditions change.</p>
+              <p data-i18n="what2P">Each task goes to the agent best suited to it, with handoffs coordinated end to end.</p>
             </li>
             <li>
               <h3 data-i18n="what3H">Shared goals, shared memory</h3>
-              <p data-i18n="what3P">Agents share more than memory — they share the goal itself. Every agent on the team knows what the group is aiming at and what “done” looks like, and a common record of what the team knows, has decided, and has produced keeps every agent working from the same picture, not its own fragment.</p>
+              <p data-i18n="what3P">Agents share the goal itself — and one common record of what the team knows and decided.</p>
             </li>
             <li>
               <h3 data-i18n="what4H">Privacy boundaries</h3>
-              <p data-i18n="what4P">Sharing is scoped, not total. Agents share the common information and knowledge the goal depends on, while personal information stays restricted and confidential — held by the person it belongs to, and released only as far as they choose.</p>
+              <p data-i18n="what4P">Sharing is scoped, not total. Personal information stays private until its owner shares it.</p>
             </li>
             <li>
               <h3 data-i18n="what5H">Verification</h3>
-              <p data-i18n="what5P">Checking results against the goal before anything is delivered, so a finished result is one a person can trust.</p>
+              <p data-i18n="what5P">Results are checked against the goal before delivery — one finished result you can trust.</p>
             </li>
           </ul>
         </section>
@@ -632,6 +671,36 @@
               </li>
             </ol>
           </div>
+
+          <div class="sample-card">
+            <div class="sample-head">
+              <h3 data-i18n="sampleTitle">Hokkaido Reunion — Verified Plan</h3>
+              <span class="sample-tag" data-i18n="sampleTag">Sample result — illustrative</span>
+            </div>
+            <dl class="sample-rows">
+              <div class="sample-row">
+                <dt data-i18n="sampleDatesLabel">Dates</dt>
+                <dd data-i18n="sampleDates">Apr 21–25 · 4 travelers · zero conflicts</dd>
+              </div>
+              <div class="sample-row">
+                <dt data-i18n="sampleStaysLabel">Stays</dt>
+                <dd data-i18n="sampleStays">Sapporo — 3 nights, accessible · Noboribetsu onsen — 1 night</dd>
+              </div>
+              <div class="sample-row">
+                <dt data-i18n="sampleFlightsLabel">Flights</dt>
+                <dd data-i18n="sampleFlights">Windows aligned from San Francisco / Taipei / Tokyo</dd>
+              </div>
+              <div class="sample-row">
+                <dt data-i18n="sampleBudgetLabel">Budget</dt>
+                <dd data-i18n="sampleBudget">Within everyone’s cap</dd>
+              </div>
+              <div class="sample-row">
+                <dt data-i18n="sampleDietaryLabel">Dietary</dt>
+                <dd data-i18n="sampleDietary">All needs covered</dd>
+              </div>
+            </dl>
+            <p class="sample-stamp" data-i18n="sampleVerified">✓ Verified against every constraint</p>
+          </div>
         </section>
 
         <section class="block" id="applications">
@@ -681,10 +750,11 @@
           <h2 data-i18n="whoH2">Who We Are</h2>
           <p class="lede" data-i18n="whoLede">PinTuQu is a young AI company built around a simple belief: collaboration beats scale.</p>
           <p data-i18n="whoP1">
-            We invest in and build collaborative-agent technology. Rather than competing to
-            build the single biggest model or agent, we back the layer above it — the
-            fundamental framework that lets many personal agents, from any source, share
-            one goal and achieve it together.
+            We build first — the coordination framework and its first application, Our
+            Story — and we partner with and back complementary teams building on that
+            layer. Rather than competing to build the single biggest model or agent, we
+            back the layer above it — the fundamental framework that lets many personal
+            agents, from any source, share one goal and achieve it together.
           </p>
           <h3 class="subhead" data-i18n="whoNameH">Our Name Tells the Story</h3>
           <table class="name-table">
@@ -782,15 +852,15 @@
             whatLede: "The fundamental framework that lets personal AI agents collaborate — share one goal, and achieve it.",
             whatP1: "Give the team one goal, and it returns one finished result — not a pile of partial outputs for a person to stitch together. Our work focuses on the five pillars that make that possible:",
             what1H: "Goal decomposition",
-            what1P: "Turning one stated goal into a clear set of tasks, in the right order, with a definition of “done” for each.",
+            what1P: "One goal becomes clear tasks, in the right order, each with a definition of done.",
             what2H: "Orchestration",
-            what2P: "Assigning each task to the specialist agent best suited to it, coordinating handoffs, and keeping the whole team on plan as conditions change.",
+            what2P: "Each task goes to the agent best suited to it, with handoffs coordinated end to end.",
             what3H: "Shared goals, shared memory",
-            what3P: "Agents share more than memory — they share the goal itself. Every agent on the team knows what the group is aiming at and what “done” looks like, and a common record of what the team knows, has decided, and has produced keeps every agent working from the same picture, not its own fragment.",
+            what3P: "Agents share the goal itself — and one common record of what the team knows and decided.",
             what4H: "Privacy boundaries",
-            what4P: "Sharing is scoped, not total. Agents share the common information and knowledge the goal depends on, while personal information stays restricted and confidential — held by the person it belongs to, and released only as far as they choose.",
+            what4P: "Sharing is scoped, not total. Personal information stays private until its owner shares it.",
             what5H: "Verification",
-            what5P: "Checking results against the goal before anything is delivered, so a finished result is one a person can trust.",
+            what5P: "Results are checked against the goal before delivery — one finished result you can trust.",
             pilotH2: "Flagship Pilot: One Goal, Many Agents",
             pilotIntro: "Most multi-agent tools dump conflicting drafts in your lap and leave you to merge them. Our flagship pilot tests a closed loop: one shared goal enters, specialized personal agents coordinate behind the scenes, and one verified outcome comes back.",
             diagramH: "The PinTuQu Framework",
@@ -828,6 +898,19 @@
             pilotB3P: "Product &amp; Engineering Agents map dependency dates. Finance Agent validates regional spend. APAC Agents adapt messaging schedules without waiting 24 hours per handoff.",
             pilotB4H: "<span class=\"step-no\">04</span> · Verification",
             pilotB4P: "Every milestone, tradeoff, and next step is verified against the shared definition of “done,” giving leadership one live launch plan instead of scattered status threads.",
+            sampleTag: "Sample result — illustrative",
+            sampleTitle: "Hokkaido Reunion — Verified Plan",
+            sampleDatesLabel: "Dates",
+            sampleDates: "Apr 21–25 · 4 travelers · zero conflicts",
+            sampleStaysLabel: "Stays",
+            sampleStays: "Sapporo — 3 nights, accessible · Noboribetsu onsen — 1 night",
+            sampleFlightsLabel: "Flights",
+            sampleFlights: "Windows aligned from San Francisco / Taipei / Tokyo",
+            sampleBudgetLabel: "Budget",
+            sampleBudget: "Within everyone’s cap",
+            sampleDietaryLabel: "Dietary",
+            sampleDietary: "All needs covered",
+            sampleVerified: "✓ Verified against every constraint",
             appsH2: "One Framework, Many Apps",
             appsLede: "PinTuQu is not one app. It is the layer underneath many of them.",
             appsP1: "Anywhere people share something and move toward something together, their personal agents can do the coordinating, remembering, and follow-through on the PinTuQu framework. Five directions show how far that reaches:",
@@ -852,7 +935,7 @@
             calloutBtn: "Start a Conversation",
             whoH2: "Who We Are",
             whoLede: "PinTuQu is a young AI company built around a simple belief: collaboration beats scale.",
-            whoP1: "We invest in and build collaborative-agent technology. Rather than competing to build the single biggest model or agent, we back the layer above it — the fundamental framework that lets many personal agents, from any source, share one goal and achieve it together.",
+            whoP1: "We build first — the coordination framework and its first application, Our Story — and we partner with and back complementary teams building on that layer. Rather than competing to build the single biggest model or agent, we back the layer above it — the fundamental framework that lets many personal agents, from any source, share one goal and achieve it together.",
             whoNameH: "Our Name Tells the Story",
             name1: "To put together, piece by piece — the work of assembling.",
             name2: "The picture — the goal on the box that every piece is working toward.",
@@ -894,15 +977,15 @@
             whatLede: "讓個人 AI 代理得以協作的基礎框架——共享同一個目標，並共同達成。",
             whatP1: "給團隊一個目標，它交回的是一個完成的成果——而不是一堆等著人去拼湊的零散產出。我們的工作聚焦在讓這一切成為可能的五大支柱：",
             what1H: "目標拆解",
-            what1P: "把一個既定目標轉化為一組清晰的任務，排好正確的順序，並為每一項定義「完成」的標準。",
+            what1P: "一個目標化為清晰任務，順序正確，每項都有「完成」的定義。",
             what2H: "任務調度",
-            what2P: "把每項任務指派給最適合的專業代理，協調交接，並在情況變化時讓整個團隊保持在計畫上。",
+            what2P: "每項任務交給最適合的代理，交接全程協調。",
             what3H: "共享目標，共享記憶",
-            what3P: "代理共享的不只是記憶——它們共享目標本身。團隊中的每個代理都知道團隊的目標是什麼、「完成」長什麼樣子；而一份關於團隊所知、所決、所產出的共同紀錄，讓每個代理都從同一幅全圖出發工作，而不是各自握著一片碎片。",
+            what3P: "代理共享目標本身——以及團隊所知、所決的一份共同紀錄。",
             what4H: "隱私界線",
-            what4P: "分享是有範圍的，不是全盤開放。代理共享目標所依賴的共同資訊與知識，而個人資訊則保持受限與機密——由其本人持有，只在他選擇的範圍內釋出。",
+            what4P: "分享有範圍，不是全盤開放。個人資訊保持私密，直到本人主動分享。",
             what5H: "驗證",
-            what5P: "在交付之前，先對照目標檢查成果，讓完成的成果是人們可以信任的。",
+            what5P: "成果在交付前對照目標檢查——一個可以信任的完成成果。",
             pilotH2: "旗艦試點：一個目標，眾多代理",
             pilotIntro: "大多數多代理工具把互相矛盾的草稿丟到你面前，讓你自己去合併。我們的旗艦試點測試的是一個閉環：輸入一個共同目標，專業的個人代理在幕後協調，最後交回一個經過驗證的成果。",
             diagramH: "PinTuQu 框架",
@@ -940,6 +1023,19 @@
             pilotB3P: "產品與工程代理排定相依關係的日期。財務代理驗證各地支出。亞太代理調整訊息排程，不必為每次交接等上 24 小時。",
             pilotB4H: "<span class=\"step-no\">04</span> · 驗證",
             pilotB4P: "每個里程碑、每項取捨與每個下一步，都對照共享的「完成」定義加以驗證，讓領導團隊得到一份即時的上市計畫，而不是散落各處的狀態討論串。",
+            sampleTag: "範例成果——僅供示意",
+            sampleTitle: "北海道團聚——已驗證計畫",
+            sampleDatesLabel: "日期",
+            sampleDates: "4月21–25日 · 4位旅人 · 零衝突",
+            sampleStaysLabel: "住宿",
+            sampleStays: "札幌——3晚，無障礙 · 登別溫泉——1晚",
+            sampleFlightsLabel: "航班",
+            sampleFlights: "舊金山／台北／東京出發時段已對齊",
+            sampleBudgetLabel: "預算",
+            sampleBudget: "在每個人的上限之內",
+            sampleDietaryLabel: "飲食",
+            sampleDietary: "所有需求都已涵蓋",
+            sampleVerified: "✓ 已對照每一項限制驗證",
             appsH2: "一套框架，眾多應用",
             appsLede: "PinTuQu 不是單一應用，而是許多應用之下的那一層。",
             appsP1: "凡是人們分享事物、共同朝某件事前進的地方，他們的個人代理都能在 PinTuQu 框架上負責協調、記憶與跟進。五個方向，足以說明它能延伸多遠：",
@@ -964,7 +1060,7 @@
             calloutBtn: "開始對話",
             whoH2: "關於我們",
             whoLede: "PinTuQu 是一家年輕的 AI 公司，建立在一個簡單的信念上：協作勝過規模。",
-            whoP1: "我們投資並打造協作型代理技術。我們不與人競逐打造單一最大的模型或代理，而是支持其上的那一層——讓來自任何來源的眾多個人代理共享同一個目標、共同達成的基礎框架。",
+            whoP1: "我們先自己打造——協調框架與其首個應用 Our Story（我們的故事）——並與在這層之上打造互補產品的團隊合作、支持他們。我們不與人競逐打造單一最大的模型或代理，而是支持其上的那一層——讓來自任何來源的眾多個人代理共享同一個目標、共同達成的基礎框架。",
             whoNameH: "我們的名字訴說著這個故事",
             name1: "一片一片地拼湊起來——組裝的工作。",
             name2: "圖畫——盒子上那幅每塊碎片都在朝它努力的圖，也就是目標。",
@@ -1006,15 +1102,15 @@
             whatLede: "Le cadre fondamental qui permet aux agents IA personnels de collaborer — partager un même objectif, et l’atteindre.",
             whatP1: "Donnez un objectif à l’équipe, et elle rend un résultat fini — et non un tas de productions partielles à recoudre par une personne. Notre travail se concentre sur les cinq piliers qui rendent cela possible :",
             what1H: "Décomposition des objectifs",
-            what1P: "Transformer un objectif énoncé en un ensemble clair de tâches, dans le bon ordre, avec une définition de « terminé » pour chacune.",
+            what1P: "Un objectif devient des tâches claires, dans le bon ordre, chacune avec sa définition de « terminé ».",
             what2H: "Orchestration",
-            what2P: "Attribuer chaque tâche à l’agent spécialiste le mieux adapté, coordonner les passages de relais et maintenir toute l’équipe sur le plan à mesure que les conditions changent.",
+            what2P: "Chaque tâche va à l’agent le mieux adapté, avec des passages de relais coordonnés de bout en bout.",
             what3H: "Objectifs partagés, mémoire partagée",
-            what3P: "Les agents partagent plus que la mémoire — ils partagent l’objectif lui-même. Chaque agent de l’équipe sait ce que le groupe vise et à quoi ressemble « terminé », et un registre commun de ce que l’équipe sait, a décidé et a produit permet à chaque agent de travailler à partir de la même image, et non de son propre fragment.",
+            what3P: "Les agents partagent l’objectif lui-même — et un registre commun de ce que l’équipe sait et a décidé.",
             what4H: "Limites de confidentialité",
-            what4P: "Le partage est délimité, pas total. Les agents partagent les informations et les connaissances communes dont dépend l’objectif, tandis que les informations personnelles restent restreintes et confidentielles — détenues par la personne à qui elles appartiennent, et communiquées uniquement dans la mesure qu’elle choisit.",
+            what4P: "Le partage est délimité, pas total. Les informations personnelles restent privées jusqu’à ce que leur propriétaire les partage.",
             what5H: "Vérification",
-            what5P: "Vérifier les résultats par rapport à l’objectif avant toute livraison, pour qu’un résultat fini soit un résultat auquel on peut faire confiance.",
+            what5P: "Les résultats sont vérifiés par rapport à l’objectif avant livraison — un résultat fini auquel vous pouvez faire confiance.",
             pilotH2: "Pilote phare : un objectif, de nombreux agents",
             pilotIntro: "La plupart des outils multi-agents vous laissent un tas de brouillons contradictoires à fusionner vous-même. Notre pilote phare teste une boucle fermée : un objectif partagé entre, des agents personnels spécialisés se coordonnent en coulisses, et un résultat vérifié en ressort.",
             diagramH: "Le cadre PinTuQu",
@@ -1052,6 +1148,19 @@
             pilotB3P: "Les agents Produit et Ingénierie cartographient les dates de dépendance. L’agent Finance valide les dépenses régionales. Les agents Asie-Pacifique adaptent les calendriers de messagerie sans attendre 24 heures à chaque passage de relais.",
             pilotB4H: "<span class=\"step-no\">04</span> · Vérification",
             pilotB4P: "Chaque jalon, chaque arbitrage et chaque prochaine étape sont vérifiés par rapport à la définition partagée de « terminé », donnant à la direction un plan de lancement vivant plutôt que des fils de statut éparpillés.",
+            sampleTag: "Résultat d’exemple — à titre illustratif",
+            sampleTitle: "Retrouvailles à Hokkaido — plan vérifié",
+            sampleDatesLabel: "Dates",
+            sampleDates: "21–25 avril · 4 voyageurs · zéro conflit",
+            sampleStaysLabel: "Hébergements",
+            sampleStays: "Sapporo — 3 nuits, accessible · onsen de Noboribetsu — 1 nuit",
+            sampleFlightsLabel: "Vols",
+            sampleFlights: "Fenêtres alignées depuis San Francisco / Taipei / Tokyo",
+            sampleBudgetLabel: "Budget",
+            sampleBudget: "Dans le plafond de chacun",
+            sampleDietaryLabel: "Alimentation",
+            sampleDietary: "Tous les besoins couverts",
+            sampleVerified: "✓ Vérifié par rapport à chaque contrainte",
             appsH2: "Un cadre, de nombreuses applications",
             appsLede: "PinTuQu n’est pas une application. C’est la couche en dessous de beaucoup d’entre elles.",
             appsP1: "Partout où les gens partagent quelque chose et avancent ensemble vers quelque chose, leurs agents personnels peuvent assurer la coordination, la mémoire et le suivi sur le cadre PinTuQu. Cinq directions montrent jusqu’où cela s’étend :",
@@ -1076,7 +1185,7 @@
             calloutBtn: "Engager la conversation",
             whoH2: "Qui sommes-nous",
             whoLede: "PinTuQu est une jeune entreprise d’IA fondée sur une conviction simple : la collaboration l’emporte sur la taille.",
-            whoP1: "Nous investissons dans la technologie des agents collaboratifs et nous la construisons. Plutôt que de rivaliser pour construire le modèle ou l’agent unique le plus grand, nous soutenons la couche au-dessus — le cadre fondamental qui permet à de nombreux agents personnels, de toute provenance, de partager un même objectif et de l’atteindre ensemble.",
+            whoP1: "Nous construisons d’abord — le cadre de coordination et sa première application, Our Story — et nous travaillons en partenariat avec des équipes complémentaires qui construisent sur cette couche, en les soutenant. Plutôt que de rivaliser pour construire le modèle ou l’agent unique le plus grand, nous soutenons la couche au-dessus — le cadre fondamental qui permet à de nombreux agents personnels, de toute provenance, de partager un même objectif et de l’atteindre ensemble.",
             whoNameH: "Notre nom raconte l’histoire",
             name1: "Assembler, pièce par pièce — le travail d’assemblage.",
             name2: "L’image — l’objectif sur la boîte vers lequel chaque pièce travaille.",
