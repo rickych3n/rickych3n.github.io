@@ -165,6 +165,113 @@
         padding: 2px 9px; border-radius: 999px; white-space: nowrap;
       }
 
+      /* Framework diagram (Flagship Pilot lead visual).
+         Fixed brand colors on a white plate, like the logo, so it reads
+         the same in light and dark mode. */
+      .framework-figure { margin: 18px 0 6px; }
+      .framework-plate {
+        background: #ffffff; color: #1a242e;
+        border: 1px solid var(--line); border-radius: 14px;
+        padding: 24px 24px 20px;
+      }
+      .framework-diagram {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        gap: 20px 14px;
+        align-items: center;
+        padding: 8px 2px 2px;
+      }
+      .framework-spokes {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        z-index: 0; pointer-events: none;
+      }
+      .framework-member, .framework-hub-wrap { position: relative; z-index: 1; min-width: 0; }
+      .member-nw { grid-column: 1; grid-row: 1; }
+      .member-ne { grid-column: 3; grid-row: 1; }
+      .member-sw { grid-column: 1; grid-row: 3; }
+      .member-se { grid-column: 3; grid-row: 3; }
+      .framework-hub-wrap { grid-column: 2; grid-row: 2; }
+      .framework-member {
+        border: 2px dashed #f26b2d; border-radius: 16px;
+        background: #fffaf7;
+        padding: 20px 14px 13px;
+        display: flex; flex-direction: column;
+      }
+      .private-tag {
+        position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+        background: #ffffff; padding: 1px 8px;
+        color: #b84a12; font-size: 11.5px; font-weight: 600; line-height: 1.3;
+        white-space: nowrap; text-align: center;
+      }
+      .person { display: flex; align-items: center; gap: 9px; }
+      .person-icon {
+        flex: none; width: 40px; height: 40px; border-radius: 50%;
+        background: #0f3a6b; display: grid; place-items: center;
+      }
+      .person-icon svg { width: 23px; height: 23px; display: block; }
+      .person-label { color: #0f3a6b; font-size: 15.5px; font-weight: 600; line-height: 1.3; min-width: 0; }
+      .agent-pill {
+        display: inline-flex; align-items: center; gap: 7px; max-width: 100%;
+        margin-top: 11px; padding: 6px 13px; border-radius: 999px;
+        background: #fdeee4; border: 1.5px solid #f26b2d;
+        color: #a8430f; font-size: 13.5px; font-weight: 700; line-height: 1.3; text-align: center;
+      }
+      .agent-pill svg { flex: none; width: 15px; height: 15px; display: block; }
+      .member-nw .person, .member-sw .person { justify-content: flex-start; }
+      .member-ne .person, .member-se .person { justify-content: flex-end; text-align: right; }
+      .member-nw .agent-pill, .member-sw .agent-pill { align-self: flex-end; }
+      .member-ne .agent-pill, .member-se .agent-pill { align-self: flex-start; }
+      .member-sw .agent-pill, .member-se .agent-pill { margin-top: 0; margin-bottom: 11px; }
+      .hub-ring {
+        width: min(252px, 100%); aspect-ratio: 1; margin: 0 auto;
+        border: 3px solid #f26b2d; border-radius: 50%;
+        background: #fff7f1;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 9px; padding: 12% 10%;
+        text-align: center;
+      }
+      .orchestrator-label {
+        background: #ffffff; border: 1.5px solid #f26b2d; border-radius: 999px;
+        color: #a8430f; font-size: 14px; font-weight: 700; line-height: 1.3;
+        padding: 4px 13px;
+      }
+      .goal-hub {
+        width: 78%; aspect-ratio: 1; border-radius: 50%;
+        background: linear-gradient(145deg, #0d8fa3, #0a6d7d);
+        color: #ffffff; display: grid; place-items: center;
+        padding: 12%; text-align: center;
+        font-size: clamp(16px, 2.6vw, 21px); font-weight: 700; line-height: 1.3;
+      }
+      .framework-notes {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px;
+        margin-top: 20px; padding-top: 16px; border-top: 1px solid #e3e9e9;
+      }
+      .framework-notes p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #46545f; max-width: none; }
+      .framework-notes strong { color: #a8430f; }
+      .framework-legend {
+        display: flex; flex-wrap: wrap; gap: 8px 26px;
+        margin-top: 14px; font-size: 13.5px; color: #46545f; line-height: 1.45;
+      }
+      .legend-item { display: inline-flex; align-items: center; gap: 8px; }
+      .legend-item svg { flex: none; display: block; }
+      .legend-dashed { flex: none; width: 30px; border-top: 2px dashed #f26b2d; }
+      .framework-foundation {
+        display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
+      }
+      .foundation-band {
+        flex: 1 1 220px; text-align: center;
+        padding: 10px 14px; border-radius: 9px;
+        font-size: 14.5px; font-weight: 600; line-height: 1.4;
+      }
+      .foundation-memory { background: #e0f2f5; border: 1.5px solid #0d8fa3; color: #075e6b; }
+      .foundation-models { background: #efe9fb; border: 1.5px solid #7c5cbf; color: #4c2a85; }
+      .framework-figure figcaption {
+        font-size: 15px; color: var(--ink-soft); line-height: 1.6;
+        margin: 14px auto 0; max-width: 680px; text-align: center;
+      }
+
       /* Pilot walkthrough tabs */
       .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 26px 0 0; }
       .tab-btn {
@@ -233,6 +340,27 @@
         .hero { padding-top: 40px; }
         .hero-actions .btn { flex: 1 1 100%; }
         section.block { padding-top: 42px; }
+        .framework-plate { padding: 18px 12px 16px; }
+        .framework-diagram { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px 7px; padding-top: 10px; }
+        .framework-member { padding: 17px 8px 10px; border-radius: 13px; }
+        .private-tag {
+          font-size: 10px; white-space: normal; width: max-content; max-width: 96%;
+          line-height: 1.2; top: -13px; padding: 1px 5px;
+        }
+        .person { gap: 6px; flex-direction: column; }
+        .member-nw .person, .member-sw .person { align-items: flex-start; }
+        .member-ne .person, .member-se .person { align-items: flex-end; }
+        .person-icon { width: 30px; height: 30px; }
+        .person-icon svg { width: 18px; height: 18px; }
+        .person-label { font-size: 13px; }
+        .agent-pill { font-size: 12px; padding: 5px 9px; margin-top: 9px; gap: 5px; }
+        .member-sw .agent-pill, .member-se .agent-pill { margin-bottom: 9px; }
+        .hub-ring { aspect-ratio: auto; border-radius: 26px; gap: 8px; padding: 13px 8px; }
+        .orchestrator-label { font-size: 12px; padding: 3px 9px; }
+        .goal-hub { width: 100%; aspect-ratio: auto; border-radius: 18px; padding: 13px 6px; font-size: 14.5px; }
+        .framework-notes { grid-template-columns: 1fr; gap: 8px; }
+        .framework-legend { gap: 7px 16px; font-size: 12.5px; }
+        .foundation-band { flex-basis: 100%; font-size: 14px; }
         .tabs .tab-btn { flex: 1 1 100%; }
         .callout { padding: 26px 22px; }
         .callout .btn { width: 100%; }
@@ -362,6 +490,101 @@
         <section class="block" id="pilot">
           <h2 data-i18n="pilotH2">Flagship Pilot: One Goal, Many Agents</h2>
           <p class="lede" data-i18n="pilotIntro">Most multi-agent tools dump conflicting drafts in your lap and leave you to merge them. Our flagship pilot tests a closed loop: one shared goal enters, specialized personal agents coordinate behind the scenes, and one verified outcome comes back.</p>
+
+          <h3 class="subhead" data-i18n="diagramH">The PinTuQu Framework</h3>
+          <figure class="framework-figure">
+            <div class="framework-plate">
+              <div class="framework-diagram">
+                <svg class="framework-spokes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path d="M0,0 L10,5 L0,10 z" fill="#0d8fa3"></path>
+                    </marker>
+                    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path d="M0,0 L10,5 L0,10 z" fill="#f26b2d"></path>
+                    </marker>
+                  </defs>
+                  <line x1="19" y1="21" x2="34.5" y2="33.5" stroke="#0d8fa3" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#arrow-teal)"></line>
+                  <line x1="41" y1="37" x2="30" y2="28.5" stroke="#f26b2d" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#arrow-orange)"></line>
+                  <line x1="81" y1="21" x2="65.5" y2="33.5" stroke="#0d8fa3" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#arrow-teal)"></line>
+                  <line x1="59" y1="37" x2="70" y2="28.5" stroke="#f26b2d" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#arrow-orange)"></line>
+                  <line x1="19" y1="79" x2="34.5" y2="66.5" stroke="#0d8fa3" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#arrow-teal)"></line>
+                  <line x1="41" y1="63" x2="30" y2="71.5" stroke="#f26b2d" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#arrow-orange)"></line>
+                  <line x1="81" y1="79" x2="65.5" y2="66.5" stroke="#0d8fa3" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#arrow-teal)"></line>
+                  <line x1="59" y1="63" x2="70" y2="71.5" stroke="#f26b2d" stroke-width="2.5" vector-effect="non-scaling-stroke" marker-end="url(#arrow-orange)"></line>
+                </svg>
+
+                <div class="framework-member member-nw">
+                  <span class="private-tag" data-i18n="diagramPrivate">Private until shared</span>
+                  <div class="person">
+                    <span class="person-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="8" r="3.4"></circle><path d="M3.6 20c.8-3.4 3.3-5.1 6.4-5.1 1.9 0 3.6.7 4.8 2"></path><rect x="16.4" y="12.6" width="4.6" height="7.6" rx="1"></rect></svg></span>
+                    <span class="person-label" data-i18n="diagramFamily">Family in Taipei</span>
+                  </div>
+                  <span class="agent-pill"><svg viewBox="0 0 24 24" fill="#f26b2d" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><circle cx="4.5" cy="5" r="2.4"></circle><circle cx="19.5" cy="5" r="2.4"></circle><circle cx="4.5" cy="19" r="2.4"></circle><circle cx="19.5" cy="19" r="2.4"></circle></svg><span data-i18n="diagramPersonal">PinTuQu Personal Agent</span></span>
+                </div>
+
+                <div class="framework-member member-ne">
+                  <span class="private-tag" data-i18n="diagramPrivate">Private until shared</span>
+                  <div class="person">
+                    <span class="person-label" data-i18n="diagramTeam">Team in New York</span>
+                    <span class="person-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="8" r="3.4"></circle><path d="M3.6 20c.8-3.4 3.3-5.1 6.4-5.1 1.9 0 3.6.7 4.8 2"></path><rect x="16.4" y="12.6" width="4.6" height="7.6" rx="1"></rect></svg></span>
+                  </div>
+                  <span class="agent-pill"><svg viewBox="0 0 24 24" fill="#f26b2d" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><circle cx="4.5" cy="5" r="2.4"></circle><circle cx="19.5" cy="5" r="2.4"></circle><circle cx="4.5" cy="19" r="2.4"></circle><circle cx="19.5" cy="19" r="2.4"></circle></svg><span data-i18n="diagramPersonal">PinTuQu Personal Agent</span></span>
+                </div>
+
+                <div class="framework-hub-wrap">
+                  <div class="hub-ring">
+                    <span class="orchestrator-label" data-i18n="diagramOrchestrator">PinTuQu Orchestrator</span>
+                    <div class="goal-hub"><span data-i18n="diagramGoal">One Shared Goal</span></div>
+                  </div>
+                </div>
+
+                <div class="framework-member member-sw">
+                  <span class="private-tag" data-i18n="diagramPrivate">Private until shared</span>
+                  <span class="agent-pill"><svg viewBox="0 0 24 24" fill="#f26b2d" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><circle cx="4.5" cy="5" r="2.4"></circle><circle cx="19.5" cy="5" r="2.4"></circle><circle cx="4.5" cy="19" r="2.4"></circle><circle cx="19.5" cy="19" r="2.4"></circle></svg><span data-i18n="diagramPersonal">PinTuQu Personal Agent</span></span>
+                  <div class="person">
+                    <span class="person-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="8" r="3.4"></circle><path d="M3.6 20c.8-3.4 3.3-5.1 6.4-5.1 1.9 0 3.6.7 4.8 2"></path><rect x="16.4" y="12.6" width="4.6" height="7.6" rx="1"></rect></svg></span>
+                    <span class="person-label" data-i18n="diagramLead">Lead in San Francisco</span>
+                  </div>
+                </div>
+
+                <div class="framework-member member-se">
+                  <span class="private-tag" data-i18n="diagramPrivate">Private until shared</span>
+                  <span class="agent-pill"><svg viewBox="0 0 24 24" fill="#f26b2d" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><circle cx="4.5" cy="5" r="2.4"></circle><circle cx="19.5" cy="5" r="2.4"></circle><circle cx="4.5" cy="19" r="2.4"></circle><circle cx="19.5" cy="19" r="2.4"></circle></svg><span data-i18n="diagramPersonal">PinTuQu Personal Agent</span></span>
+                  <div class="person">
+                    <span class="person-label" data-i18n="diagramPartner">Partner in Tokyo</span>
+                    <span class="person-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="8" r="3.4"></circle><path d="M3.6 20c.8-3.4 3.3-5.1 6.4-5.1 1.9 0 3.6.7 4.8 2"></path><rect x="16.4" y="12.6" width="4.6" height="7.6" rx="1"></rect></svg></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="framework-notes">
+                <p data-i18n="diagramOrchNote"><strong>PinTuQu Orchestrator</strong> — decomposes the goal, tracks milestones, and verifies the result.</p>
+                <p data-i18n="diagramPersonalNote"><strong>PinTuQu Personal Agents</strong> — one per person; each knows its person’s context, prompts and collects, and enforces their privacy scope.</p>
+              </div>
+
+              <div class="framework-legend">
+                <span class="legend-item">
+                  <svg width="34" height="10" viewBox="0 0 34 10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" stroke="#0d8fa3" stroke-width="2.5"></line><path d="M26 1 L33 5 L26 9 z" fill="#0d8fa3"></path></svg>
+                  <span data-i18n="diagramFlowIn">Contributions · shared knowledge · status</span>
+                </span>
+                <span class="legend-item">
+                  <svg width="34" height="10" viewBox="0 0 34 10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" stroke="#f26b2d" stroke-width="2.5"></line><path d="M26 1 L33 5 L26 9 z" fill="#f26b2d"></path></svg>
+                  <span data-i18n="diagramFlowOut">Prompts · tasks · assembled result</span>
+                </span>
+                <span class="legend-item">
+                  <span class="legend-dashed" aria-hidden="true"></span>
+                  <span data-i18n="diagramPrivate">Private until shared</span>
+                </span>
+              </div>
+
+              <div class="framework-foundation">
+                <div class="foundation-band foundation-memory" data-i18n="diagramFoundationMemory">PinTuQu shared memory &amp; goal state</div>
+                <div class="foundation-band foundation-models" data-i18n="diagramFoundationModels">Model APIs</div>
+              </div>
+            </div>
+            <figcaption data-i18n="diagramCaption">The PinTuQu framework: many personal agents, one shared goal — private by default, shared by consent. Goal decomposition, orchestration, shared memory, privacy boundaries, and verification in one picture.</figcaption>
+          </figure>
 
           <div class="tabs" role="tablist" data-i18n-aria="pilotTabsAria" aria-label="Pilot walkthroughs">
             <button type="button" class="tab-btn active" role="tab" id="tab-a" data-tab="a" aria-controls="panel-a" aria-selected="true" data-i18n="tabA">Walkthrough A: Cross-Border Family Gathering</button>
@@ -570,6 +793,22 @@
             what5P: "Checking results against the goal before anything is delivered, so a finished result is one a person can trust.",
             pilotH2: "Flagship Pilot: One Goal, Many Agents",
             pilotIntro: "Most multi-agent tools dump conflicting drafts in your lap and leave you to merge them. Our flagship pilot tests a closed loop: one shared goal enters, specialized personal agents coordinate behind the scenes, and one verified outcome comes back.",
+            diagramH: "The PinTuQu Framework",
+            diagramGoal: "One Shared Goal",
+            diagramOrchestrator: "PinTuQu Orchestrator",
+            diagramPersonal: "PinTuQu Personal Agent",
+            diagramPrivate: "Private until shared",
+            diagramFamily: "Family in Taipei",
+            diagramTeam: "Team in New York",
+            diagramLead: "Lead in San Francisco",
+            diagramPartner: "Partner in Tokyo",
+            diagramOrchNote: "<strong>PinTuQu Orchestrator</strong> — decomposes the goal, tracks milestones, and verifies the result.",
+            diagramPersonalNote: "<strong>PinTuQu Personal Agents</strong> — one per person; each knows its person’s context, prompts and collects, and enforces their privacy scope.",
+            diagramFlowIn: "Contributions · shared knowledge · status",
+            diagramFlowOut: "Prompts · tasks · assembled result",
+            diagramFoundationMemory: "PinTuQu shared memory &amp; goal state",
+            diagramFoundationModels: "Model APIs",
+            diagramCaption: "The PinTuQu framework: many personal agents, one shared goal — private by default, shared by consent. Goal decomposition, orchestration, shared memory, privacy boundaries, and verification in one picture.",
             pilotTabsAria: "Pilot walkthroughs",
             tabA: "Walkthrough A: Cross-Border Family Gathering",
             tabB: "Walkthrough B: Distributed Executive Team",
@@ -666,6 +905,22 @@
             what5P: "在交付之前，先對照目標檢查成果，讓完成的成果是人們可以信任的。",
             pilotH2: "旗艦試點：一個目標，眾多代理",
             pilotIntro: "大多數多代理工具把互相矛盾的草稿丟到你面前，讓你自己去合併。我們的旗艦試點測試的是一個閉環：輸入一個共同目標，專業的個人代理在幕後協調，最後交回一個經過驗證的成果。",
+            diagramH: "PinTuQu 框架",
+            diagramGoal: "一個共同目標",
+            diagramOrchestrator: "PinTuQu 調度代理",
+            diagramPersonal: "PinTuQu 個人代理",
+            diagramPrivate: "私密，直到主動分享",
+            diagramFamily: "台北的家人",
+            diagramTeam: "紐約的團隊",
+            diagramLead: "舊金山的負責人",
+            diagramPartner: "東京的合作夥伴",
+            diagramOrchNote: "<strong>PinTuQu 調度代理</strong>——拆解目標、追蹤里程碑，並驗證成果。",
+            diagramPersonalNote: "<strong>PinTuQu 個人代理</strong>——每人一位；了解其脈絡、主動提醒與收集，並守護其隱私範圍。",
+            diagramFlowIn: "貢獻 · 共享知識 · 進度狀態",
+            diagramFlowOut: "提醒 · 任務 · 組裝完成的成果",
+            diagramFoundationMemory: "PinTuQu 共享記憶與目標狀態",
+            diagramFoundationModels: "模型 API",
+            diagramCaption: "PinTuQu 框架：眾多個人代理，一個共同目標——預設私密，經同意才分享。目標拆解、任務調度、共享記憶、隱私界線與驗證，一圖看懂。",
             pilotTabsAria: "試點示範",
             tabA: "示範 A：跨國家庭聚會",
             tabB: "示範 B：分散式高階主管團隊",
@@ -762,6 +1017,22 @@
             what5P: "Vérifier les résultats par rapport à l’objectif avant toute livraison, pour qu’un résultat fini soit un résultat auquel on peut faire confiance.",
             pilotH2: "Pilote phare : un objectif, de nombreux agents",
             pilotIntro: "La plupart des outils multi-agents vous laissent un tas de brouillons contradictoires à fusionner vous-même. Notre pilote phare teste une boucle fermée : un objectif partagé entre, des agents personnels spécialisés se coordonnent en coulisses, et un résultat vérifié en ressort.",
+            diagramH: "Le cadre PinTuQu",
+            diagramGoal: "Un objectif partagé",
+            diagramOrchestrator: "Orchestrateur PinTuQu",
+            diagramPersonal: "Agent personnel PinTuQu",
+            diagramPrivate: "Privé jusqu’au partage",
+            diagramFamily: "Famille à Taipei",
+            diagramTeam: "Équipe à New York",
+            diagramLead: "Responsable à San Francisco",
+            diagramPartner: "Partenaire à Tokyo",
+            diagramOrchNote: "<strong>Orchestrateur PinTuQu</strong> — décompose l’objectif, suit les jalons et vérifie le résultat.",
+            diagramPersonalNote: "<strong>Agents personnels PinTuQu</strong> — un par personne ; chacun connaît son contexte, relance et collecte, et fait respecter son périmètre de confidentialité.",
+            diagramFlowIn: "Contributions · connaissances partagées · état d’avancement",
+            diagramFlowOut: "Relances · tâches · résultat assemblé",
+            diagramFoundationMemory: "Mémoire partagée et état de l’objectif PinTuQu",
+            diagramFoundationModels: "API de modèles",
+            diagramCaption: "Le cadre PinTuQu : de nombreux agents personnels, un objectif partagé — privé par défaut, partagé avec consentement. Décomposition des objectifs, orchestration, mémoire partagée, limites de confidentialité et vérification en une seule image.",
             pilotTabsAria: "Exemples du pilote",
             tabA: "Exemple A : réunion familiale transfrontalière",
             tabB: "Exemple B : équipe de direction distribuée",
