@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>OneBody by HOC6 — GUI Mockup (internal)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","PingFang SC","Microsoft JhengHei","Microsoft YaHei",sans-serif}
+  body{background:linear-gradient(160deg,#fdf6ec,#eef4f8);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 12px 40px;color:#21303c}
+  h1{font-size:22px;color:#0F3A6B;text-align:center}
+  .sub{color:#6b7a86;font-size:13px;margin:6px 0 20px;text-align:center}
+  .phone{width:390px;max-width:100%;height:780px;max-height:88vh;background:#fffdf8;border:10px solid #1c2733;border-radius:44px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(15,58,107,.25);position:relative}
+  .notch{height:26px;display:flex;justify-content:center;align-items:flex-end}
+  .notch i{width:110px;height:18px;background:#1c2733;border-radius:0 0 12px 12px;display:block}
+  .appbar{display:flex;align-items:center;gap:10px;padding:8px 18px 10px;border-bottom:1px solid #f0e6d6}
+  .logo{width:34px;height:34px;flex:none}
+  .appbar .t{font-weight:800;color:#0F3A6B;font-size:18px;line-height:1.1}
+  .appbar .s{font-size:11px;color:#8a7a63}
+  .lang{margin-left:auto;display:flex;border:1px solid #e3d5bd;border-radius:999px;overflow:hidden}
+  .lang button{border:0;background:#fff;padding:5px 9px;font-size:12px;cursor:pointer;color:#6b7a86}
+  .lang button.on{background:#0F3A6B;color:#fff;font-weight:700}
+  .screens{flex:1;overflow-y:auto;padding:14px 16px 18px}
+  .screen{display:none}.screen.on{display:block}
+  .greet{font-size:20px;font-weight:800;color:#0F3A6B}
+  .greet2{font-size:13px;color:#8a7a63;margin:2px 0 14px}
+  .card{background:#fff;border:1px solid #f0e6d6;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(120,90,40,.06)}
+  .card.hero{background:linear-gradient(135deg,#0F3A6B,#0D8FA3);color:#fff;border:0}
+  .card.hero .meta{color:#cfe8ee}
+  .card h3{font-size:15px;margin:6px 0 4px;color:#21303c}
+  .card.hero h3{color:#fff;font-size:17px}
+  .card p{font-size:13px;line-height:1.55;color:#4a5a66}
+  .card.hero p{color:#e8f4f7}
+  .meta{font-size:11px;color:#9aa7b1;margin-top:8px}
+  .badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2.5px 8px;border-radius:999px;letter-spacing:.02em}
+  .b-church{background:#e3edf7;color:#0F3A6B}
+  .b-ministry{background:#e0f3f5;color:#0a6d7d}
+  .b-cell{background:#fdeadd;color:#b34a12}
+  .b-personal{background:#eee9f7;color:#5b4a8a}
+  .row{display:flex;align-items:center;gap:12px}
+  .ava{width:44px;height:44px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;font-weight:800}
+  .grow{flex:1;min-width:0}
+  .join{border:0;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;background:#F26B2D;color:#fff}
+  .join.joined{background:#e8f0e9;color:#2e7d4f}
+  .chips{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .chip{border:1px solid #e3d5bd;background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;color:#6b7a86}
+  .chip.on{background:#0F3A6B;color:#fff;border-color:#0F3A6B;font-weight:700}
+  .attach{display:flex;gap:10px;align-items:center;background:#faf3e7;border:1px dashed #e3cfa8;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:12.5px;color:#7a5c2e}
+  .sect{font-size:13px;font-weight:800;color:#0F3A6B;margin:16px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+  .event{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f4ecdd}
+  .event:last-child{border:0}
+  .date{width:48px;text-align:center;flex:none;background:#fdf1e3;border-radius:12px;padding:6px 0}
+  .date b{display:block;font-size:17px;color:#b34a12}
+  .date span{font-size:10px;color:#9a7b55;text-transform:uppercase}
+  .tabbar{display:flex;border-top:1px solid #f0e6d6;background:#fff;padding:8px 6px 14px}
+  .tab{flex:1;border:0;background:none;cursor:pointer;font-size:11px;color:#9aa7b1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+  .tab .ic{font-size:20px;line-height:1}
+  .tab.on{color:#0F3A6B;font-weight:800}
+  .switch{position:relative;width:50px;height:29px;flex:none;cursor:pointer}
+  .switch input{opacity:0;width:0;height:0}
+  .track{position:absolute;inset:0;background:#d8dee3;border-radius:999px;transition:.2s}
+  .track:before{content:"";position:absolute;width:23px;height:23px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  .switch input:checked + .track{background:#0D8FA3}
+  .switch input:checked + .track:before{transform:translateX(21px)}
+  .agent{display:none;border:1.5px solid #0D8FA3;background:linear-gradient(180deg,#f2fbfc,#fff)}
+  .agent.on{display:block}
+  .draftbtn{display:none;width:100%;border:0;border-radius:12px;padding:11px;background:#0D8FA3;color:#fff;font-weight:700;font-size:13.5px;cursor:pointer;margin-top:4px}
+  .draftbtn.on{display:block}
+  .note{font-size:12px;color:#8a7a63;line-height:1.6}
+  .scope-line{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f4ecdd;font-size:13.5px}
+  .scope-line:last-child{border:0}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;background:#fff;border:1px solid #f0e6d6;border-radius:18px;padding:16px 10px 12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(120,90,40,.06)}
+  .gitem{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0;font-size:11.5px;color:#33424e;line-height:1.25;text-align:center}
+  .gic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 3px 8px rgba(15,58,107,.18)}
+  .gitem:active .gic{transform:scale(.94)}
+  .toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);background:#21303c;color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .back{border:0;background:#e3edf7;color:#0F3A6B;font-weight:700;font-size:14px;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;margin-bottom:12px}
+  .bigbtn{min-height:44px;padding:11px 18px;font-size:13.5px}
+  .searchbox{width:100%;border:1px solid #e3d5bd;border-radius:14px;padding:13px 14px;font-size:15px;background:#fff;margin-bottom:12px;color:#21303c}
+  .order{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #f4ecdd;align-items:flex-start}
+  .order:last-child{border:0}
+  .odot{width:26px;height:26px;border-radius:50%;background:#e3edf7;color:#0F3A6B;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  .order b{font-size:13.5px}
+  .order .who{margin-left:auto;font-size:11.5px;color:#9aa7b1;flex:none;text-align:right}
+  .roster{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f4ecdd;font-size:13px}
+  .roster:last-child{border:0}
+  .roster span:first-child{color:#6b7a86;flex:none}
+  .roster span:last-child{text-align:right;font-weight:600}
+  .ann{padding:9px 0;border-bottom:1px solid #f4ecdd;font-size:13px;line-height:1.55;color:#4a5a66}
+  .ann:last-child{border:0}
+  .bigamount{font-size:30px;font-weight:800;color:#0F3A6B;margin:4px 0}
+  .copyrow{display:flex;align-items:center;gap:10px;background:#faf3e7;border:1px dashed #e3cfa8;border-radius:12px;padding:10px 12px;margin-top:10px}
+  .copyrow code{font-size:14px;font-weight:700;color:#7a5c2e;flex:1;word-break:break-all}
+  .copybtn{border:0;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;background:#F26B2D;color:#fff;flex:none}
+  .scripture{background:#fdf1e3;border-left:4px solid #F26B2D;border-radius:0 12px 12px 0;padding:12px 14px}
+  .scripture p{color:#5a4632}
+  .amenbtn{width:100%;border:0;border-radius:12px;padding:12px;background:#0F3A6B;color:#fff;font-weight:700;font-size:14px;cursor:pointer;margin-top:4px}
+  .amenbtn.done{background:#2e7d4f}
+  footer{margin-top:18px;font-size:12px;color:#9aa7b1;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<h1>OneBody by HOC6 — GUI Mockup (internal)</h1>
+<p class="sub">PinTuQu framework · scoped content · optional AI agent · EN / 繁體 / 简体<br>Tap the tabs, language buttons, scope chips, and the agent toggle.</p>
+
+<div class="phone">
+  <div class="notch"><i></i></div>
+  <div class="appbar">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="4" y="4" width="19" height="19" rx="5" fill="#0F3A6B"/>
+      <rect x="25" y="4" width="19" height="19" rx="5" fill="#0D8FA3"/>
+      <rect x="4" y="25" width="19" height="19" rx="5" fill="#0D8FA3" opacity=".65"/>
+      <rect x="25" y="25" width="19" height="19" rx="5" fill="#F26B2D"/>
+      <circle cx="24" cy="24" r="5" fill="#fff"/>
+    </svg>
+    <div>
+      <div class="t">OneBody</div>
+      <div class="s" data-i="tagline">One body, many members · HOC6</div>
+    </div>
+    <div class="lang">
+      <button data-lang="en" class="on">EN</button>
+      <button data-lang="tw">繁體</button>
+      <button data-lang="cn">简体</button>
+    </div>
+  </div>
+
+  <div class="screens">
+    <!-- HOME -->
+    <section class="screen on" id="scr-home">
+      <div class="greet" data-i="greet">Good evening, brother/sister</div>
+      <div class="greet2" data-i="greet2">Here is what is happening in your church family.</div>
+
+      
+      <div class="grid" id="iconGrid"></div>
+
+      <div class="card" onclick="goScreen('bread')" style="cursor:pointer">
+        <span class="badge b-church" data-i="breadBadge">Daily Bread · 每日灵修</span>
+        <h3>12/14（周一）· 他必要亲自成全你们</h3>
+        <p>彼得前书 5:7、10「你们要将一切的忧虑卸给神，因为他顾念你们。」</p>
+        <div class="meta"><span data-i="breadMeta">Tap to read today's devotion</span> ›</div>
+      </div>
+
+      <div class="card agent" id="agentCard">
+        <span class="badge b-personal" data-i="agentBadge">✦ Your agent · only you see this</span>
+        <h3 data-i="agentTitle">Your week at a glance</h3>
+        <p data-i="agentBody">Pastor's message on gratitude is out; 迦南小組 meets Friday 7:00 PM; 姐妹會 needs two volunteers for the welcome table. Nothing needs your reply today.</p>
+        <div class="meta" data-i="agentMeta">Summarized from your scopes · draft, always yours to ignore</div>
+      </div>
+
+      <div class="card hero" onclick="goScreen('sunday')" style="cursor:pointer">
+        <span class="badge" style="background:rgba(255,255,255,.22);color:#fff" data-i="sundayBadge">This Sunday</span>
+        <h3>改变你生命的故事</h3>
+        <p data-i="sundayBody">曾永光牧师 · 路加福音 2:8-20 · 国语崇拜 11:00 AM</p>
+        <div class="meta"><span data-i="sundayMeta">HOC6 · Newark · Tap for order of service</span> ›</div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-church" data-i="scopeChurch">Whole church</span>
+        <h3 data-i="pastorTitle">Pastoral message: A grateful heart</h3>
+        <p>亲爱的弟兄姊妹，这个主日我们一起思想感恩的心。无论环境如何，神的恩典够我们用……</p>
+        <div class="meta">Pastor · <span data-i="postedToday">posted today</span></div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-ministry" data-i="scopeMinistry">Ministry · 姐妹會</span>
+        <h3>姐妹會查經：詩篇二十三篇</h3>
+        <p>本週四上午十點在教會副堂，歡迎邀請新朋友參加。請自備聖經。</p>
+        <div class="meta">姐妹會同工 · <span data-i="postedYesterday">posted yesterday</span></div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-cell" data-i="scopeCell">Cell group only · 迦南小組</span>
+        <h3 data-i="cellTitle">Friday Bible study · 7:00 PM (Zoom)</h3>
+        <p data-i="cellBody">This week: Matthew 13:1–23, the parable of the sower. Handout is ready in 繁體 / 简体 / English.</p>
+        <div class="meta" data-i="cellMeta">Visible only to 迦南小組 members</div>
+      </div>
+
+      <div class="sect" data-i="upcoming">Upcoming</div>
+      <div class="card" style="padding:4px 14px">
+        <div class="event"><div class="date"><b>20</b><span>Dec</span></div>
+          <div class="grow"><b style="font-size:13.5px" data-i="ev1">Christmas Sunday service</b><div class="meta">11:00 AM · Whole church</div></div></div>
+        <div class="event"><div class="date"><b>24</b><span>Dec</span></div>
+          <div class="grow"><b style="font-size:13.5px" data-i="ev2">Christmas music service</b><div class="meta">4:00–5:30 PM · Whole church</div></div></div>
+        <div class="event"><div class="date"><b>26</b><span>Dec</span></div>
+          <div class="grow"><b style="font-size:13.5px">迦南小組 <span data-i="ev3">year-end sharing</span></b><div class="meta">7:00 PM · Zoom · Cell group only</div></div></div>
+      </div>
+    </section>
+
+    <!-- GROUPS -->
+    <section class="screen" id="scr-groups">
+      <div class="greet" data-i="groupsTitle">Groups</div>
+      <div class="greet2" data-i="groupsSub">Browse and join. You only receive content from scopes you belong to.</div>
+      <div id="groupList"></div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section class="screen" id="scr-messages">
+      <div class="greet" data-i="msgTitle">Messages</div>
+      <div class="greet2" data-i="msgSub">Filtered by your scopes. Nothing outside them ever reaches your phone.</div>
+      <div class="chips">
+        <button class="chip on" data-filter="all" data-i="chipAll">All</button>
+        <button class="chip" data-filter="church" data-i="chipChurch">Church</button>
+        <button class="chip" data-filter="ministry" data-i="chipMinistry">Ministry</button>
+        <button class="chip" data-filter="cell" data-i="chipCell">Cell group</button>
+      </div>
+      <div id="feed"></div>
+      <button class="draftbtn" id="draftBtn" data-i="draftBtn">✦ Ask my agent to draft a reply</button>
+    </section>
+
+    <!-- ME -->
+    <section class="screen" id="scr-me">
+      <div class="greet" data-i="meTitle">Me</div>
+      <div class="greet2" data-i="meSub">Your membership, language, and privacy choices.</div>
+
+      <div class="card row">
+        <div class="ava" style="background:#0F3A6B">🙂</div>
+        <div class="grow"><b style="font-size:15px" data-i="memberName">Church member</b>
+          <div class="meta">HOC6 · <span data-i="memberSince">member</span></div></div>
+      </div>
+
+      <div class="sect" data-i="myScopes">My scopes</div>
+      <div class="card" style="padding:4px 14px">
+        <div class="scope-line"><span data-i="scopeChurch2">Whole church</span><span class="badge b-church">Church</span></div>
+        <div class="scope-line"><span>姐妹會</span><span class="badge b-ministry">Ministry</span></div>
+        <div class="scope-line"><span>迦南小組</span><span class="badge b-cell">Cell group</span></div>
+        <div class="scope-line"><span data-i="personalScope">Personal notes &amp; agent</span><span class="badge b-personal" data-i="onlyMe">Only me</span></div>
+      </div>
+
+      <div class="sect" data-i="language">Language</div>
+      <div class="card row">
+        <div class="grow"><b style="font-size:14px">English · 繁體中文 · 简体中文</b>
+          <div class="note" data-i="langNote">Content stays in the author's script; convert or translate on request.</div></div>
+      </div>
+
+      <div class="sect" data-i="agentSect">Optional AI agent</div>
+      <div class="card">
+        <div class="row">
+          <div class="grow"><b style="font-size:14.5px" data-i="agentToggle">PinTuQu agent</b>
+            <div class="note" data-i="agentNote">Off by default. Summaries, reminders, drafting &amp; translation help — bring your own key, or PinTuQu-hosted later.</div></div>
+          <label class="switch"><input type="checkbox" id="agentToggle"><span class="track"></span></label>
+        </div>
+        <p class="note" style="margin-top:10px" data-i="privacyNote">🔒 Your agent serves you only. It never reports upward — leadership cannot see your agent conversations, and opting out never limits your access to church content.</p>
+      </div>
+
+      <p class="note" data-i="optOutNote">Opting out misses convenience (summaries, reminders, search), never belonging.</p>
+    </section>
+
+    <!-- SUNDAY SERVICE -->
+    <section class="screen" id="scr-sunday">
+      <button class="back" onclick="goTab('home')">‹ <span data-i="back">Back</span></button>
+      <div class="greet" data-i="sunTitle">Sunday Service</div>
+      <div class="greet2" data-i="sunSub">2026年12月13日 · 第1612期 · 基督之家第六家</div>
+
+      <div class="card hero">
+        <span class="badge" style="background:rgba(255,255,255,.22);color:#fff" data-i="sermonBadge">Sermon</span>
+        <h3>改变你生命的故事</h3>
+        <p>曾永光牧师 · <span data-i="scriptureLbl">Scripture</span>：路加福音 2:8-20</p>
+        <div class="meta" data-i="verseLine">经训：路加福音 2:14「在至高之处荣耀归与神！在地上平安归与他所喜悦的人！」</div>
+      </div>
+
+      <div class="card" style="padding:4px 14px">
+        <div class="roster"><span data-i="svcMandarin">Mandarin</span><span>11:00 AM · 国语堂</span></div>
+        <div class="roster"><span data-i="svcCantonese">Cantonese</span><span>9:00 AM · 粤英堂</span></div>
+        <div class="roster"><span data-i="svcEnglish">English</span><span>11:00 AM · 粤英堂</span></div>
+        <div class="roster"><span data-i="svcWed">Wed prayer meeting</span><span>8:00–9:00 PM · Zoom</span></div>
+      </div>
+
+      <div class="sect" data-i="orderTitle">Order of service</div>
+      <div class="card" style="padding:4px 14px" id="orderList"></div>
+
+      <div class="sect" data-i="rosterTitle">Serving this week · 12/13</div>
+      <div class="card" style="padding:4px 14px" id="rosterList"></div>
+
+      <div class="sect" data-i="nextTitle">Next Sunday · 12/20</div>
+      <div class="card">
+        <h3 data-i="nextSermon">讲员：程阳杰长老</h3>
+        <p data-i="nextBody">司会 于艇弟兄 · 领诗 利萍师母 · 司琴 張源圓姊妹 · 午餐服事 良友C组/橄榄树小组</p>
+        <div class="meta" data-i="nextMeta">点水礼：曹建英、芦军 · 英文部圣诞 potluck 12:30</div>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="screen" id="scr-announce">
+      <button class="back" onclick="goTab('home')">‹ <span data-i="back">Back</span></button>
+      <div class="greet" data-i="annTitle">Announcements</div>
+      <div class="greet2" data-i="annSub">From this Sunday's bulletin · 2026年12月13日</div>
+
+      <div class="sect" data-i="annChurch">Church news</div>
+      <div class="card" style="padding:4px 14px">
+        <div class="ann">欢迎新朋友！聚会后请移步儿童堂共享午餐团契。</div>
+        <div class="ann">Dean 长老自 2027 年 2 月 1 日起成为全职长老，负责下一代事工，请为他和他的服事祷告。</div>
+        <div class="ann">12/24（四）4:00–5:30pm 圣诞音乐特别崇拜，欢迎邀请亲友参加。</div>
+        <div class="ann">年终奉献：12 月 31 日前完成的捐款列入 2026 年度奉献收据；公司配对捐赠（Donation Matching）亦可善加利用。</div>
+        <div class="ann">2027 年主日午餐开始认献，欢迎登记。</div>
+        <div class="ann">基督六家 2026 年度反馈调查问卷已电邮给会员或常出席者，请在 12 月 31 日之前完成。</div>
+      </div>
+
+      <div class="sect" data-i="annMinistry">Ministry &amp; prayer</div>
+      <div class="card" style="padding:4px 14px">
+        <div class="ann">请为 12/16、18、19 圣诞报佳音祷告，祝福社区。</div>
+        <div class="ann">请继续为教会主日学、受洗班、进深班的老师与参与者祷告。</div>
+        <div class="ann">为身体软弱、健康有需要的弟兄姊妹代祷；秋冬流感季节请注意预防。</div>
+      </div>
+
+      <div class="sect" data-i="annThanks">Thanksgiving</div>
+      <div class="card" style="padding:4px 14px">
+        <div class="ann">感谢主，上周年会顺利进行；杨慧姊妹、纪明新弟兄、林蔚姊妹印证成为执事。</div>
+      </div>
+    </section>
+
+    <!-- GIVING -->
+    <section class="screen" id="scr-giving">
+      <button class="back" onclick="goTab('home')">‹ <span data-i="back">Back</span></button>
+      <div class="greet" data-i="givingTitle">Giving</div>
+      <div class="greet2" data-i="givingSub">Weekly offering summary · whole church</div>
+
+      <div class="card hero">
+        <span class="badge" style="background:rgba(255,255,255,.22);color:#fff" data-i="givingWeek">This week · 12/7–12/13</span>
+        <div class="bigamount" style="color:#fff">$69,276.78</div>
+        <p>感谢赞美主，六家从12/7到12/13收到的奉献总数是$69276.78。谢谢弟兄姊妹们甘心乐意的奉献，神祝福！🙏🙏🙏</p>
+      </div>
+
+      <div class="sect" data-i="givingZelle">Give by Zelle</div>
+      <div class="card">
+        <p data-i="givingZelleNote">Our online Zelle giving address:</p>
+        <div class="copyrow"><code>chase@hoc6.org</code>
+          <button class="copybtn" onclick="copyText('chase@hoc6.org')" data-i="copyBtn">Copy</button></div>
+      </div>
+
+      <div class="sect" data-i="givingReceipt">Receipts</div>
+      <div class="card">
+        <p>您的每次奉献都会收到email收据，请查收；如果您没有在奉献后收到收据，请把您的邮箱发到：</p>
+        <div class="copyrow"><code>Jane.yuan@hoc6.org</code>
+          <a class="copybtn" style="text-decoration:none" href="mailto:Jane.yuan@hoc6.org" data-i="emailBtn">Email</a></div>
+      </div>
+
+      <div class="sect" data-i="givingScopes">Who sees what</div>
+      <div class="card" style="padding:4px 14px">
+        <div class="scope-line"><span data-i="givingScopeTotal">Weekly total</span><span class="badge b-church" data-i="scopeChurch2">Whole church</span></div>
+        <div class="scope-line"><span data-i="givingScopeBreak">Breakdown by fund</span><span class="badge b-ministry" data-i="leadersOnly">Leaders only</span></div>
+        <div class="scope-line"><span data-i="givingScopeMine">My giving history</span><span class="badge b-personal" data-i="onlyMe">Only me</span></div>
+      </div>
+      <p class="note" data-i="givingNote">Individual giving is never visible to other members.</p>
+    </section>
+
+    <!-- DAILY BREAD -->
+    <section class="screen" id="scr-bread">
+      <button class="back" onclick="goTab('home')">‹ <span data-i="back">Back</span></button>
+      <div class="greet" data-i="breadTitle">Daily Bread</div>
+      <div class="greet2" data-i="breadSub">每日灵修 · from our elder, for the whole church</div>
+
+      <div class="card hero">
+        <span class="badge" style="background:rgba(255,255,255,.22);color:#fff" data-i="breadToday">Today</span>
+        <h3>12/14（周一）· 他必要亲自成全你们</h3>
+        <p>彼得前书 5:7、10</p>
+      </div>
+
+      <div class="sect">【经文】</div>
+      <div class="card scripture">
+        <p>「你们要将一切的忧虑卸给神，因为他顾念你们。」</p>
+        <p style="margin-top:8px">「那赐诸般恩典的神曾在基督里召你们，得享他永远的荣耀，等你们暂受苦难之后，必要亲自成全你们，坚固你们，赐力量给你们。」</p>
+      </div>
+
+      <div class="sect">【灵修】</div>
+      <div class="card">
+        <p>彼得写信给正在受苦的信徒，没有否认他们的难处，而是把他们的眼目引向神。第 7 节告诉我们怎样面对当下的需要：把一切忧虑卸给神，因为他顾念我们。身体的软弱、工作的压力、家庭的难处、心里的孤单，没有一样是神不在意的。第 10 节告诉我们神在难处中做什么：他要亲自成全、坚固、赐力量。我们所经历的需要，不只是要被解决的问题，也是神使我们长进的地方。忧虑交给他，生命的成长也交给他。今天，你可以把哪一件重担卸给神？又愿意在哪一方面让他成全你？</p>
+      </div>
+
+      <div class="sect">【祷告】</div>
+      <div class="card">
+        <p>赐诸般恩典的神，我们感谢赞美你！你在基督里呼召了我们，也顾念我们每一个人。我们把弟兄姊妹此刻正经历的需要带到你面前：有的身体软弱，求你医治扶持；有的在工作、学业或经济上有压力，求你开路供应；有的家庭关系紧张，或心里孤单、忧虑，求你亲自安慰，赐下出人意外的平安。教我们学会把一切忧虑卸给你，也让我们彼此看见、彼此担当。主，求你在这些难处中亲自成全我们、坚固我们、赐力量给我们，使我们在每日灵修中更深认识你，在主日学中更明白你的话语，在生活中更顺服你的带领。奉主耶稣基督的名求，阿们。</p>
+      </div>
+
+      <button class="amenbtn" id="amenBtn" onclick="amenTap()" data-i="amenBtn">🙏 Amen · 一起祷告</button>
+      <div class="meta" id="amenMeta" style="text-align:center"></div>
+
+      <div class="card row" style="margin-top:12px">
+        <div class="grow"><b style="font-size:14px" data-i="breadReminder">Morning reminder</b>
+          <div class="note" data-i="breadReminderNote">Personal · only you choose this</div></div>
+        <label class="switch"><input type="checkbox" id="breadToggle"><span class="track"></span></label>
+      </div>
+
+      <div class="sect" data-i="breadArchive">Past devotions</div>
+      <div class="card" style="padding:4px 14px">
+        <div class="ann">12/13（主日）· <span data-i="breadPlaceholder">title from that day's devotion</span></div>
+        <div class="ann">12/12（周六）· <span data-i="breadPlaceholder">title from that day's devotion</span></div>
+        <div class="ann">12/11（周五）· <span data-i="breadPlaceholder">title from that day's devotion</span></div>
+      </div>
+      <p class="note" data-i="breadNote">A searchable devotional library — no longer buried in chat history.</p>
+    </section>
+
+    <!-- MINISTRIES -->
+    <section class="screen" id="scr-ministries">
+      <button class="back" onclick="goTab('home')">‹ <span data-i="back">Back</span></button>
+      <div class="greet" data-i="minTitle">Ministries</div>
+      <div class="greet2" data-i="minSub">Fellowships named in this Sunday's bulletin · Dec 13, 2026</div>
+
+      <div class="card row">
+        <div class="ava" style="background:#0D8FA3">🌸</div>
+        <div class="grow">
+          <span class="badge b-ministry" data-i="chipMinistry">Ministry</span>
+          <h3>姐妹會 · 姊妹區哈拿組</h3>
+          <p>周二 10:15 AM–12:00 PM · 张利萍师母</p>
+        </div>
+        <button class="join bigbtn" onclick="toggleJoinBtn(this)" data-i="join">Join</button>
+      </div>
+
+      <div class="card row">
+        <div class="ava" style="background:#0D8FA3">🏅</div>
+        <div class="grow">
+          <span class="badge b-ministry" data-i="chipMinistry">Ministry</span>
+          <h3>AWANA</h3>
+          <p>周五 8:00–9:30 PM · 于艇执事</p>
+          <div class="meta">Awana同工小组 · 每月第二周主日下午</div>
+        </div>
+        <button class="join bigbtn" onclick="toggleJoinBtn(this)" data-i="join">Join</button>
+      </div>
+
+      <div class="card row">
+        <div class="ava" style="background:#0D8FA3">🫖</div>
+        <div class="grow">
+          <span class="badge b-ministry" data-i="chipMinistry">Ministry</span>
+          <h3>粤语团契</h3>
+          <p>第1/2/4周五 7:00–9:30 PM</p>
+        </div>
+        <button class="join bigbtn" onclick="toggleJoinBtn(this)" data-i="join">Join</button>
+      </div>
+
+      <div class="card row">
+        <div class="ava" style="background:#0F3A6B">🎸</div>
+        <div class="grow">
+          <span class="badge b-ministry" data-i="chipMinistry">Ministry</span>
+          <h3>青少年事工</h3>
+          <p>Dean 长老自 2027 年 2 月 1 日起全职负责下一代事工。</p>
+          <div class="meta">12/20 英文部圣诞 potluck 12:30 · 特别邀请青少年的父母家庭出席</div>
+        </div>
+        <button class="join bigbtn" onclick="toggleJoinBtn(this)" data-i="join">Join</button>
+      </div>
+
+      <p class="note" data-i="minNote">Joining a ministry adds its scope: you receive its messages, and only its members see ministry-only posts.</p>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="screen" id="scr-events">
+      <button class="back" onclick="goTab('home')">‹ <span data-i="back">Back</span></button>
+      <div class="greet" data-i="evTitle">Events</div>
+      <div class="greet2" data-i="evSub">Upcoming from the Dec 13, 2026 bulletin</div>
+
+      <div class="card" style="padding:4px 14px">
+        <div class="event"><div class="date"><b>18</b><span>Dec</span></div>
+          <div class="grow"><span class="badge b-church" data-i="scopeChurch2">Whole church</span>
+            <b style="display:block;font-size:14.5px;margin-top:4px">圣诞报佳音</b>
+            <div class="meta">12/18、12/19 · <span data-i="evCarolMeta">Pray for the caroling teams blessing the community</span></div></div>
+          <button class="join bigbtn remindbtn" onclick="toggleRemind(this)" data-i="evRemind">Remind me</button></div>
+
+        <div class="event"><div class="date"><b>20</b><span>Dec</span></div>
+          <div class="grow"><span class="badge b-church" data-i="scopeChurch2">Whole church</span>
+            <b style="display:block;font-size:14.5px;margin-top:4px">点水礼 · 曹建英、芦军</b>
+            <div class="meta"><span data-i="evSunday">Sunday</span> · <span data-i="evBaptismMeta">All are welcome to witness the baptism</span></div></div>
+          <button class="join bigbtn remindbtn" onclick="toggleRemind(this)" data-i="evRemind">Remind me</button></div>
+
+        <div class="event"><div class="date"><b>20</b><span>Dec</span></div>
+          <div class="grow"><span class="badge b-ministry" data-i="chipMinistry">Ministry</span>
+            <b style="display:block;font-size:14.5px;margin-top:4px">英文部圣诞特别主日 potluck</b>
+            <div class="meta">12:30 PM · 特别邀请青少年的父母家庭出席</div></div>
+          <button class="join bigbtn remindbtn" onclick="toggleRemind(this)" data-i="evRemind">Remind me</button></div>
+
+        <div class="event"><div class="date"><b>24</b><span>Dec</span></div>
+          <div class="grow"><span class="badge b-church" data-i="scopeChurch2">Whole church</span>
+            <b style="display:block;font-size:14.5px;margin-top:4px">圣诞音乐特别崇拜</b>
+            <div class="meta">4:00–5:30 PM · <span data-i="evMusicMeta">Invite family and friends</span></div></div>
+          <button class="join bigbtn remindbtn" onclick="toggleRemind(this)" data-i="evRemind">Remind me</button></div>
+      </div>
+
+      <div class="sect" data-i="evDeadline">Deadlines · Dec 31</div>
+      <div class="card" style="padding:4px 14px">
+        <div class="ann">年终奉献：12 月 31 日前完成的捐款列入 2026 年度奉献收据。</div>
+        <div class="ann">2026 年度反馈调查问卷：请在 12 月 31 日之前完成。</div>
+      </div>
+      <p class="note" data-i="evNote">Reminders are personal — only you see them.</p>
+    </section>
+
+    <!-- SUNDAY SCHOOL -->
+    <section class="screen" id="scr-school">
+      <button class="back" onclick="goTab('home')">‹ <span data-i="back">Back</span></button>
+      <div class="greet" data-i="schoolTitle">Sunday School</div>
+      <div class="greet2" data-i="schoolSub">2026春季主日学 · from the Dec 13, 2026 bulletin</div>
+
+      <div class="card">
+        <span class="badge b-ministry">儿主</span>
+        <h3>儿主（早堂）</h3>
+        <p>9:00–10:30 AM · 粤英堂课室</p>
+        <div class="meta"><span data-i="teacherLbl">Teacher</span>：方传道和同工</div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-ministry">儿主</span>
+        <h3>儿主（午堂）</h3>
+        <p>11:00 AM–12:30 PM · 儿童堂</p>
+        <div class="meta"><span data-i="teacherLbl">Teacher</span>：杨慧执事和同工</div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-church">圣经</span>
+        <h3>哥林多前书</h3>
+        <p>儿童堂一楼 · 4月12日开始</p>
+        <div class="meta"><span data-i="teacherLbl">Teacher</span>：范师母和同工</div>
+      </div>
+
+      <div class="card">
+        <span class="badge b-church">基要真理</span>
+        <h3>圣诞节受洗班</h3>
+        <p>1:30–2:30 PM · 儿童堂一楼 · 10月11号开始</p>
+        <div class="meta"><span data-i="teacherLbl">Teacher</span>：长老和传道</div>
+      </div>
+
+      <p class="note" data-i="schoolNote">Please keep praying for Sunday school, baptism class, and advanced class teachers and participants.</p>
+    </section>
+
+    <!-- DIRECTORY -->
+    <section class="screen" id="scr-directory">
+      <button class="back" onclick="goTab('home')">‹ <span data-i="back">Back</span></button>
+      <div class="greet" data-i="dirTitle">Directory</div>
+      <div class="greet2" data-i="dirSub">Members only — you control what others can see.</div>
+
+      <input class="searchbox" id="dirSearch" type="search" placeholder="Search members (members only)">
+
+      <div class="card">
+        <span class="badge b-personal" data-i="onlyMe">Only me</span>
+        <h3 data-i="dirControl">You control your visibility</h3>
+        <p data-i="dirControlBody">Each person chooses what to share, and with whom. Nothing is public, and nothing is searchable outside the church family.</p>
+      </div>
+
+      <div class="sect" data-i="dirVis">What I share</div>
+      <div class="card" style="padding:4px 14px">
+        <div class="scope-line"><span data-i="dirVisName">My name — whole church</span>
+          <label class="switch"><input type="checkbox" checked><span class="track"></span></label></div>
+        <div class="scope-line"><span data-i="dirVisPhoto">My photo — whole church</span>
+          <label class="switch"><input type="checkbox"><span class="track"></span></label></div>
+        <div class="scope-line"><span data-i="dirVisPhone">My phone — my cell group only</span>
+          <label class="switch"><input type="checkbox"><span class="track"></span></label></div>
+        <div class="scope-line"><span data-i="dirVisEmail">My email — my cell group only</span>
+          <label class="switch"><input type="checkbox"><span class="track"></span></label></div>
+      </div>
+
+      <div class="sect" data-i="dirRoles">Browse by role</div>
+      <div class="card" style="padding:4px 14px">
+        <div class="scope-line"><span data-i="dirRole1">Pastors &amp; elders</span><span class="badge b-church" data-i="scopeChurch2">Whole church</span></div>
+        <div class="scope-line"><span data-i="dirRole2">Deacons</span><span class="badge b-church" data-i="scopeChurch2">Whole church</span></div>
+        <div class="scope-line"><span data-i="dirRole3">Cell-group contacts</span><span class="badge b-cell" data-i="chipCell">Cell group</span></div>
+        <div class="scope-line"><span data-i="dirRole4">Ministry co-workers</span><span class="badge b-ministry" data-i="chipMinistry">Ministry</span></div>
+        <div class="scope-line"><span data-i="dirRole5">Members</span><span class="badge b-personal" data-i="dirMembersOnly">Members only</span></div>
+      </div>
+
+      <div class="card">
+        <h3 data-i="dirLeaders">Leaders don't see private info</h3>
+        <p data-i="dirLeadersBody">Leadership sees only what you share with the whole church. Your phone, email, and personal notes stay hidden unless you choose to share them — message anyone in the app without revealing your number.</p>
+      </div>
+      <p class="note" data-i="dirNote">Design demo only — no real members or contact details are shown here.</p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <nav class="tabbar">
+    <button class="tab on" data-scr="home"><span class="ic">⌂</span><span data-i="tabHome">Home</span></button>
+    <button class="tab" data-scr="groups"><span class="ic">🧩</span><span data-i="tabGroups">Groups</span></button>
+    <button class="tab" data-scr="messages"><span class="ic">✉️</span><span data-i="tabMsg">Messages</span></button>
+    <button class="tab" data-scr="me"><span class="ic">👤</span><span data-i="tabMe">Me</span></button>
+  </nav>
+</div>
+
+<footer>Mockup only — internal concept, not a real app. Sample content is illustrative; no real members' private information.<br>OneBody by HOC6 · PinTuQu framework · build quietly</footer>
+
+<script>
+const I = {
+en:{back:"Back",sunTitle:"Sunday Service",sunSub:"Dec 13, 2026 · Issue 1612 · HOC6",sermonBadge:"Sermon",scriptureLbl:"Scripture",verseLine:"Verse: Luke 2:14 — Glory to God in the highest, and on earth peace to those on whom his favor rests.",svcMandarin:"Mandarin",svcCantonese:"Cantonese",svcEnglish:"English",svcWed:"Wed prayer meeting",orderTitle:"Order of service",rosterTitle:"Serving this week · 12/13",nextTitle:"Next Sunday · 12/20",nextSermon:"Speaker: Elder 程阳杰",nextBody:"司会 于艇 · 领诗 利萍师母 · 司琴 張源圓 · Lunch 良友C/橄榄树",nextMeta:"Baptism: 曹建英、芦军 · English ministry Christmas potluck 12:30",annTitle:"Announcements",annSub:"From this Sunday\u0027s bulletin · Dec 13, 2026",annChurch:"Church news",annMinistry:"Ministry & prayer",annThanks:"Thanksgiving",sundayMeta:"HOC6 · Newark · Tap for order of service",tagline:"One body, many members · HOC6",greet:"Good evening, brother/sister",greet2:"Here is what is happening in your church family.",
+agentBadge:"✦ Your agent · only you see this",agentTitle:"Your week at a glance",
+agentBody:"Pastor's message on gratitude is out; 迦南小組 meets Friday 7:00 PM; 姐妹會 needs two volunteers for the welcome table. Nothing needs your reply today.",
+agentMeta:"Summarized from your scopes · draft, always yours to ignore",sundayBadge:"This Sunday",sundayTitle:"Sunday Worship",sundayBody:"曾永光牧师 · 路加福音 2:8-20 · Mandarin 11:00 AM",
+scopeChurch:"Whole church",pastorTitle:"Pastoral message: A grateful heart",postedToday:"posted today",postedYesterday:"posted yesterday",
+scopeMinistry:"Ministry · 姐妹會",scopeCell:"Cell group only · 迦南小組",cellTitle:"Friday Bible study · 7:00 PM (Zoom)",
+cellBody:"This week: Matthew 13:1–23, the parable of the sower. Handout is ready in 繁體 / 简体 / English.",
+cellMeta:"Visible only to 迦南小組 members",upcoming:"Upcoming",ev1:"Baptism Sunday · 点水礼",ev2:"Christmas music service",ev3:"year-end sharing",
+groupsTitle:"Groups",groupsSub:"Browse and join. You only receive content from scopes you belong to.",
+msgTitle:"Messages",msgSub:"Filtered by your scopes. Nothing outside them ever reaches your phone.",
+chipAll:"All",chipChurch:"Church",chipMinistry:"Ministry",chipCell:"Cell group",
+draftBtn:"✦ Ask my agent to draft a reply",meTitle:"Me",meSub:"Your membership, language, and privacy choices.",
+memberName:"Church member",memberSince:"member",myScopes:"My scopes",scopeChurch2:"Whole church",
+personalScope:"Personal notes & agent",onlyMe:"Only me",language:"Language",
+langNote:"Content stays in the author's script; convert or translate on request.",agentSect:"Optional AI agent",agentToggle:"PinTuQu agent",
+agentNote:"Off by default. Summaries, reminders, drafting & translation help — bring your own key, or PinTuQu-hosted later.",
+privacyNote:"🔒 Your agent serves you only. It never reports upward — leadership cannot see your agent conversations, and opting out never limits your access to church content.",
+optOutNote:"Opting out misses convenience (summaries, reminders, search), never belonging.",
+givingTitle:"Giving",givingSub:"Weekly offering summary · whole church",givingWeek:"This week · 12/7–12/13",givingZelle:"Give by Zelle",givingZelleNote:"Our online Zelle giving address:",copyBtn:"Copy",copied:"Copied",givingReceipt:"Receipts",emailBtn:"Email",givingScopes:"Who sees what",givingScopeTotal:"Weekly total",givingScopeBreak:"Breakdown by fund",givingScopeMine:"My giving history",leadersOnly:"Leaders only",givingNote:"Individual giving is never visible to other members.",breadBadge:"Daily Bread · 每日灵修",breadMeta:"Tap to read today's devotion",breadTitle:"Daily Bread",breadSub:"每日灵修 · from our elder, for the whole church",breadToday:"Today",amenBtn:"🙏 Amen · 一起祷告",amenDone:"🙏 Amen ✓",amenMeta:"You prayed with the church family today",breadReminder:"Morning reminder",breadReminderNote:"Personal · only you choose this",breadArchive:"Past devotions",breadPlaceholder:"title from that day's devotion",breadNote:"A searchable devotional library — no longer buried in chat history.",gSunday:"Sunday Service",gPastor:"Pastoral",gCell:"Cell Groups",gMinistries:"Ministries",gPrayer:"Prayer",gEvents:"Events",gGiving:"Giving",gBible:"Bible Reading",gSchool:"Sunday School",gAnnounce:"Announcements",gDirectory:"Directory",gSettings:"Settings",soon:"Coming in the full app",tabHome:"Home",tabGroups:"Groups",tabMsg:"Messages",tabMe:"Me",join:"Join",joined:"Joined ✓",members:"members",minTitle:"Ministries",minSub:"Fellowships named in this Sunday's bulletin · Dec 13, 2026",minNote:"Joining a ministry adds its scope: you receive its messages, and only its members see ministry-only posts.",evTitle:"Events",evSub:"Upcoming from the Dec 13, 2026 bulletin",evRemind:"Remind me",evReminded:"Reminder set ✓",evSunday:"Sunday",evCarolMeta:"Pray for the caroling teams blessing the community",evBaptismMeta:"All are welcome to witness the baptism",evMusicMeta:"Invite family and friends",evDeadline:"Deadlines · Dec 31",evNote:"Reminders are personal — only you see them.",schoolTitle:"Sunday School",schoolSub:"2026春季主日学 · from the Dec 13, 2026 bulletin",teacherLbl:"Teacher",schoolNote:"Please keep praying for Sunday school, baptism class, and advanced class teachers and participants.",dirTitle:"Directory",dirSub:"Members only — you control what others can see.",dirSearchPh:"Search members (members only)",dirControl:"You control your visibility",dirControlBody:"Each person chooses what to share, and with whom. Nothing is public, and nothing is searchable outside the church family.",dirVis:"What I share",dirVisName:"My name — whole church",dirVisPhoto:"My photo — whole church",dirVisPhone:"My phone — my cell group only",dirVisEmail:"My email — my cell group only",dirRoles:"Browse by role",dirRole1:"Pastors & elders",dirRole2:"Deacons",dirRole3:"Cell-group contacts",dirRole4:"Ministry co-workers",dirRole5:"Members",dirMembersOnly:"Members only",dirLeaders:"Leaders don't see private info",dirLeadersBody:"Leadership sees only what you share with the whole church. Your phone, email, and personal notes stay hidden unless you choose to share them — message anyone in the app without revealing your number.",dirNote:"Design demo only — no real members or contact details are shown here."},
+tw:{back:"返回",sunTitle:"主日崇拜",sunSub:"2026年12月13日 · 第1612期 · 基督之家第六家",sermonBadge:"證道",scriptureLbl:"經文",verseLine:"經訓：路加福音 2:14「在至高之處榮耀歸與神！在地上平安歸與他所喜悅的人！」",svcMandarin:"國語",svcCantonese:"粵語",svcEnglish:"英語",svcWed:"週三禱告會",orderTitle:"崇拜程序",rosterTitle:"本週聖工輪值 · 12/13",nextTitle:"下主日 · 12/20",nextSermon:"講員：程阳杰长老",nextBody:"司會 于艇弟兄 · 領詩 利萍師母 · 司琴 張源圓姊妹 · 午餐服事 良友C组/橄榄树小组",nextMeta:"點水禮：曹建英、芦军 · 英文部聖誕 potluck 12:30",annTitle:"公告",annSub:"摘自主日週報 · 2026年12月13日",annChurch:"教會消息",annMinistry:"教會事工與代禱",annThanks:"施恩座前的感恩",sundayMeta:"基督六家 · Newark · 點按查看崇拜程序",tagline:"一個身體，許多肢體 · 基督六家",greet:"平安，弟兄姊妹",greet2:"這是您教會大家庭本週的消息。",
+agentBadge:"✦ 您的助手 · 只有您看得到",agentTitle:"本週一覽",
+agentBody:"牧師關於感恩的信息已發布；迦南小組週五晚上 7:00 聚會；姐妹會接待桌需要兩位同工。今天沒有需要您回覆的事。",
+agentMeta:"依您的範圍彙整 · 草稿，隨時可忽略",sundayBadge:"本主日",sundayTitle:"主日崇拜",sundayBody:"曾永光牧师 · 路加福音 2:8-20 · 國語崇拜 11:00 AM",
+scopeChurch:"全教會",pastorTitle:"牧者信息：感恩的心",postedToday:"今天發布",postedYesterday:"昨天發布",
+scopeMinistry:"事工 · 姐妹會",scopeCell:"僅限小組 · 迦南小組",cellTitle:"週五查經 · 晚上 7:00（Zoom）",
+cellBody:"本週：馬太福音 13:1–23，撒種的比喻。講義備有繁體 / 简体 / 英文。",
+cellMeta:"只有迦南小組成員看得到",upcoming:"即將舉行",ev1:"點水禮主日",ev2:"聖誕音樂特別崇拜",ev3:"年終分享",
+groupsTitle:"團契小組",groupsSub:"瀏覽並加入。您只會收到所屬範圍的內容。",
+msgTitle:"訊息",msgSub:"依您的範圍篩選。範圍外的內容永遠不會到您的手機。",
+chipAll:"全部",chipChurch:"教會",chipMinistry:"事工",chipCell:"小組",
+draftBtn:"✦ 請助手幫我草擬回覆",meTitle:"我的",meSub:"您的會籍、語言與隱私選擇。",
+memberName:"教會會友",memberSince:"會友",myScopes:"我的範圍",scopeChurch2:"全教會",
+personalScope:"個人筆記與助手",onlyMe:"只有我",language:"語言",
+langNote:"內容保留作者原來的文字；可依需要轉換或翻譯。",agentSect:"可選 AI 助手",agentToggle:"PinTuQu 助手",
+agentNote:"預設關閉。摘要、提醒、草擬與翻譯協助——自備金鑰，或日後由 PinTuQu 託管。",
+privacyNote:"🔒 助手只服事您，永遠不會向上匯報——領袖看不到您與助手的對話，不使用助手也不影響您取得教會內容。",
+optOutNote:"不使用助手，失去的是方便（摘要、提醒、搜尋），不是歸屬。",
+givingTitle:"奉獻",givingSub:"每週奉獻彙總 · 全教會",givingWeek:"本週 · 12/7–12/13",givingZelle:"以 Zelle 奉獻",givingZelleNote:"我們網上 Zelle 的奉獻地址是：",copyBtn:"複製",copied:"已複製",givingReceipt:"奉獻收據",emailBtn:"寫信",givingScopes:"誰看得到什麼",givingScopeTotal:"每週總數",givingScopeBreak:"按基金分類",givingScopeMine:"我的奉獻紀錄",leadersOnly:"僅限領袖",givingNote:"個人奉獻永遠不會被其他會友看見。",breadBadge:"每日靈修 · Daily Bread",breadMeta:"點按閱讀今日靈修",breadTitle:"每日靈修",breadSub:"Daily Bread · 長老撰寫，全教會共享",breadToday:"今天",amenBtn:"🙏 阿們 · 一起禱告",amenDone:"🙏 阿們 ✓",amenMeta:"您今天已與教會家人一起禱告",breadReminder:"清晨提醒",breadReminderNote:"個人設定 · 由您自己決定",breadArchive:"過去的靈修",breadPlaceholder:"當天靈修標題",breadNote:"可搜尋的靈修寶庫——不再埋沒在聊天紀錄裡。",gSunday:"主日崇拜",gPastor:"牧者信息",gCell:"小組",gMinistries:"團契",gPrayer:"代禱",gEvents:"活動",gGiving:"奉獻",gBible:"讀經",gSchool:"主日學",gAnnounce:"公告",gDirectory:"通訊錄",gSettings:"設定",soon:"完整版即將推出",tabHome:"首頁",tabGroups:"小組",tabMsg:"訊息",tabMe:"我的",join:"加入",joined:"已加入 ✓",members:"位成員",minTitle:"團契",minSub:"本主日週報提到的團契 · 2026年12月13日",minNote:"加入團契即加入其範圍：您會收到它的訊息，僅限團契的貼文也只有成員看得到。",evTitle:"活動",evSub:"摘自 2026年12月13日週報的即將活動",evRemind:"提醒我",evReminded:"已設定提醒 ✓",evSunday:"主日",evCarolMeta:"請為報佳音隊伍祝福社區代禱",evBaptismMeta:"歡迎大家參加觀禮",evMusicMeta:"歡迎邀請親友參加",evDeadline:"截止日期 · 12月31日",evNote:"提醒是個人的——只有您看得到。",schoolTitle:"主日學",schoolSub:"2026春季主日学 · 摘自 2026年12月13日週報",teacherLbl:"老師",schoolNote:"請繼續為主日學、受洗班、進深班的老師與參與者代禱。",dirTitle:"通訊錄",dirSub:"僅限會友——由您決定別人看得到什麼。",dirSearchPh:"搜尋會友（僅限會友）",dirControl:"由您決定公開程度",dirControlBody:"每個人自己選擇分享什麼、分享給誰。沒有任何資料是公開的，教會家人以外也搜尋不到。",dirVis:"我分享的資料",dirVisName:"我的姓名——全教會",dirVisPhoto:"我的照片——全教會",dirVisPhone:"我的電話——僅限我的小組",dirVisEmail:"我的電郵——僅限我的小組",dirRoles:"依角色瀏覽",dirRole1:"牧師與長老",dirRole2:"執事",dirRole3:"小組聯絡人",dirRole4:"事工同工",dirRole5:"會友",dirMembersOnly:"僅限會友",dirLeaders:"領袖看不到私人資料",dirLeadersBody:"領袖只看得到您分享給全教會的資料。您的電話、電郵與個人筆記，除非您主動分享，否則保持隱藏——在 App 內傳訊息不必公開號碼。",dirNote:"僅為設計示範——此處不顯示真實會友或聯絡資料。"},
+cn:{back:"返回",sunTitle:"主日崇拜",sunSub:"2026年12月13日 · 第1612期 · 基督之家第六家",sermonBadge:"证道",scriptureLbl:"经文",verseLine:"经训：路加福音 2:14「在至高之处荣耀归与神！在地上平安归与他所喜悦的人！」",svcMandarin:"国语",svcCantonese:"粤语",svcEnglish:"英语",svcWed:"周三祷告会",orderTitle:"崇拜程序",rosterTitle:"本周圣工轮值 · 12/13",nextTitle:"下主日 · 12/20",nextSermon:"讲员：程阳杰长老",nextBody:"司会 于艇弟兄 · 领诗 利萍师母 · 司琴 張源圓姊妹 · 午餐服事 良友C组/橄榄树小组",nextMeta:"点水礼：曹建英、芦军 · 英文部圣诞 potluck 12:30",annTitle:"公告",annSub:"摘自主日周报 · 2026年12月13日",annChurch:"教会消息",annMinistry:"教会事工与代祷",annThanks:"施恩座前的感恩",sundayMeta:"基督六家 · Newark · 点按查看崇拜程序",tagline:"一个身体，许多肢体 · 基督六家",greet:"平安，弟兄姊妹",greet2:"这是您教会大家庭本周的消息。",
+agentBadge:"✦ 您的助手 · 只有您看得到",agentTitle:"本周一览",
+agentBody:"牧师关于感恩的信息已发布；迦南小组周五晚上 7:00 聚会；姐妹会接待桌需要两位同工。今天没有需要您回复的事。",
+agentMeta:"依您的范围汇总 · 草稿，随时可忽略",sundayBadge:"本主日",sundayTitle:"主日崇拜",sundayBody:"曾永光牧师 · 路加福音 2:8-20 · 国语崇拜 11:00 AM",
+scopeChurch:"全教会",pastorTitle:"牧者信息：感恩的心",postedToday:"今天发布",postedYesterday:"昨天发布",
+scopeMinistry:"事工 · 姐妹会",scopeCell:"仅限小组 · 迦南小组",cellTitle:"周五查经 · 晚上 7:00（Zoom）",
+cellBody:"本周：马太福音 13:1–23，撒种的比喻。讲义备有繁體 / 简体 / 英文。",
+cellMeta:"只有迦南小组成员看得到",upcoming:"即将举行",ev1:"点水礼主日",ev2:"圣诞音乐特别崇拜",ev3:"年终分享",
+groupsTitle:"团契小组",groupsSub:"浏览并加入。您只会收到所属范围的内容。",
+msgTitle:"消息",msgSub:"依您的范围筛选。范围外的内容永远不会到您的手机。",
+chipAll:"全部",chipChurch:"教会",chipMinistry:"事工",chipCell:"小组",
+draftBtn:"✦ 请助手帮我草拟回复",meTitle:"我的",meSub:"您的会籍、语言与隐私选择。",
+memberName:"教会会友",memberSince:"会友",myScopes:"我的范围",scopeChurch2:"全教会",
+personalScope:"个人笔记与助手",onlyMe:"只有我",language:"语言",
+langNote:"内容保留作者原来的文字；可依需要转换或翻译。",agentSect:"可选 AI 助手",agentToggle:"PinTuQu 助手",
+agentNote:"默认关闭。摘要、提醒、草拟与翻译协助——自备密钥，或日后由 PinTuQu 托管。",
+privacyNote:"🔒 助手只服事您，永远不会向上汇报——领袖看不到您与助手的对话，不使用助手也不影响您取得教会内容。",
+optOutNote:"不使用助手，失去的是方便（摘要、提醒、搜索），不是归属。",
+givingTitle:"奉献",givingSub:"每周奉献汇总 · 全教会",givingWeek:"本周 · 12/7–12/13",givingZelle:"以 Zelle 奉献",givingZelleNote:"我们网上 Zelle 的奉献地址是：",copyBtn:"复制",copied:"已复制",givingReceipt:"奉献收据",emailBtn:"写信",givingScopes:"谁看得到什么",givingScopeTotal:"每周总数",givingScopeBreak:"按基金分类",givingScopeMine:"我的奉献记录",leadersOnly:"仅限领袖",givingNote:"个人奉献永远不会被其他会友看见。",breadBadge:"每日灵修 · Daily Bread",breadMeta:"点按阅读今日灵修",breadTitle:"每日灵修",breadSub:"Daily Bread · 长老撰写，全教会共享",breadToday:"今天",amenBtn:"🙏 阿们 · 一起祷告",amenDone:"🙏 阿们 ✓",amenMeta:"您今天已与教会家人一起祷告",breadReminder:"清晨提醒",breadReminderNote:"个人设置 · 由您自己决定",breadArchive:"过去的灵修",breadPlaceholder:"当天灵修标题",breadNote:"可搜索的灵修宝库——不再埋没在聊天记录里。",gSunday:"主日崇拜",gPastor:"牧者信息",gCell:"小组",gMinistries:"团契",gPrayer:"代祷",gEvents:"活动",gGiving:"奉献",gBible:"读经",gSchool:"主日学",gAnnounce:"公告",gDirectory:"通讯录",gSettings:"设置",soon:"完整版即将推出",tabHome:"首页",tabGroups:"小组",tabMsg:"消息",tabMe:"我的",join:"加入",joined:"已加入 ✓",members:"位成员",minTitle:"团契",minSub:"本主日周报提到的团契 · 2026年12月13日",minNote:"加入团契即加入其范围：您会收到它的消息，仅限团契的帖子也只有成员看得到。",evTitle:"活动",evSub:"摘自 2026年12月13日周报的即将活动",evRemind:"提醒我",evReminded:"已设置提醒 ✓",evSunday:"主日",evCarolMeta:"请为报佳音队伍祝福社区代祷",evBaptismMeta:"欢迎大家参加观礼",evMusicMeta:"欢迎邀请亲友参加",evDeadline:"截止日期 · 12月31日",evNote:"提醒是个人的——只有您看得到。",schoolTitle:"主日学",schoolSub:"2026春季主日学 · 摘自 2026年12月13日周报",teacherLbl:"老师",schoolNote:"请继续为主日学、受洗班、进深班的老师与参与者代祷。",dirTitle:"通讯录",dirSub:"仅限会友——由您决定别人看得到什么。",dirSearchPh:"搜索会友（仅限会友）",dirControl:"由您决定公开程度",dirControlBody:"每个人自己选择分享什么、分享给谁。没有任何资料是公开的，教会家人以外也搜索不到。",dirVis:"我分享的资料",dirVisName:"我的姓名——全教会",dirVisPhoto:"我的照片——全教会",dirVisPhone:"我的电话——仅限我的小组",dirVisEmail:"我的电邮——仅限我的小组",dirRoles:"按角色浏览",dirRole1:"牧师与长老",dirRole2:"执事",dirRole3:"小组联络人",dirRole4:"事工同工",dirRole5:"会友",dirMembersOnly:"仅限会友",dirLeaders:"领袖看不到私人资料",dirLeadersBody:"领袖只看得到您分享给全教会的资料。您的电话、电邮与个人笔记，除非您主动分享，否则保持隐藏——在 App 内发消息不必公开号码。",dirNote:"仅为设计示范——此处不显示真实会友或联络资料。"}
+};
+let lang="en";
+
+const groups=[
+ {sec:{en:"Ministries",tw:"團契事工",cn:"团契事工"},n:"姐妹會 Sisters' Fellowship",s:"ministry",c:"#0D8FA3",ic:"🌸",d:"姊妹區 · 查經與團契",joined:true},
+ {n:"Sunday School 主日學",s:"ministry",c:"#0D8FA3",ic:"📖",d:"兒主 9:00 / 11:00 AM · 成人主日學",joined:false},
+ {n:"Awana",s:"ministry",c:"#0D8FA3",ic:"🏅",d:"周五 8:00–9:30 PM · 于艇执事",joined:false},
+ {n:"Youth Group 青少年團契",s:"ministry",c:"#0D8FA3",ic:"🎸",d:"Grades 6–12 · Fri 7:30 PM",joined:false},
+ {n:"Choir 詩班",s:"ministry",c:"#0F3A6B",ic:"🎵",d:"Rehearsal Sat 10:00 AM",joined:false},
+ {sec:{en:"Cell groups · 教会特区 (Robbin传道)",tw:"小組 · 教會特區（Robbin傳道）",cn:"小组 · 教会特区（Robbin传道）"},n:"新生命组",s:"cell",c:"#F26B2D",ic:"🌱",d:"周五 8:00–9:30 PM · 联络人 史轶杰执事",joined:false},
+ {sec:{en:"Cell groups · 东南区",tw:"小組 · 東南區",cn:"小组 · 东南区"},n:"真光小组",s:"cell",c:"#F26B2D",ic:"💡",d:"周五 8:00–9:30 PM · 联络人 于艇执事",joined:false},
+ {n:"迦南小組 Canaan",s:"cell",c:"#F26B2D",ic:"🧩",d:"周五 7:00–9:00 PM · Zoom 查經",joined:true},
+ {n:"东区小组",s:"cell",c:"#F26B2D",ic:"🧭",d:"周一 2:30–3:30 PM · 联络人 李芳芳姊妹",joined:false},
+ {n:"良友B小组",s:"cell",c:"#F26B2D",ic:"🤝",d:"周五 8:00–9:30 PM · 联络人 李林蔚姊妹",joined:false},
+ {sec:{en:"Cell groups · 中区 (兵元长老)",tw:"小組 · 中區（兵元長老）",cn:"小组 · 中区（兵元长老）"},n:"良友C小组",s:"cell",c:"#F26B2D",ic:"🤝",d:"周五 8:00–9:30 PM · 联络人 孔林弟兄",joined:false},
+ {n:"磐石小组",s:"cell",c:"#F26B2D",ic:"🪨",d:"周五 7:45–9:30 PM · 联络人 范大勝长老",joined:false},
+ {n:"希望小组",s:"cell",c:"#F26B2D",ic:"🌅",d:"周五 8:00–9:30 PM · 联络人 陈淑卿姊妹",joined:false},
+ {n:"橄榄树小组",s:"cell",c:"#F26B2D",ic:"🕊️",d:"周五 8:00–9:30 PM · 联络人 陈兵元长老",joined:false},
+ {sec:{en:"Cell groups · 长青特区",tw:"小組 · 長青特區",cn:"小组 · 长青特区"},n:"卫星小组",s:"cell",c:"#F26B2D",ic:"🛰️",d:"周五 10:00–11:30 AM · 联络人 许令辉姊妹",joined:false},
+ {n:"喜乐小组",s:"cell",c:"#F26B2D",ic:"😊",d:"周三 10:00–11:30 AM · 联络人 陈兵元长老",joined:false},
+ {n:"方舟小组",s:"cell",c:"#F26B2D",ic:"🚢",d:"第1/3周五 8:30–9:30 PM · 联络人 汪一沁姊妹",joined:false},
+ {sec:{en:"Cell groups · 姊妹区 (利萍师母)",tw:"小組 · 姊妹區（利萍師母）",cn:"小组 · 姊妹区（利萍师母）"},n:"哈拿小组",s:"cell",c:"#F26B2D",ic:"🌸",d:"周二 10:15 AM–12:00 PM · 联络人 张利萍师母",joined:false},
+ {sec:{en:"Cantonese groups · 粤语区",tw:"粵語小組 · 粵語區",cn:"粤语小组 · 粤语区"},n:"友家小组",s:"cell",c:"#F26B2D",ic:"🏠",d:"周二 10:15–11:00 AM",joined:false},
+ {n:"乐家小组",s:"cell",c:"#F26B2D",ic:"🎶",d:"周一/三/四/五 3:30–4:35 PM",joined:false},
+ {n:"約瑟芬小组",s:"cell",c:"#F26B2D",ic:"🌷",d:"第1/3周二 2:30–4:00 PM",joined:false},
+ {n:"海庭小组",s:"cell",c:"#F26B2D",ic:"🌊",d:"第1/2周六 2:30–4:30 PM",joined:false},
+ {n:"422查经小组",s:"cell",c:"#F26B2D",ic:"📖",d:"第3周六 3:00–4:00 PM",joined:false},
+ {n:"粤语敬拜组",s:"cell",c:"#F26B2D",ic:"🙌",d:"第1/3周三 10:00–11:30 AM",joined:false},
+ {n:"粤语团契",s:"ministry",c:"#0D8FA3",ic:"🫖",d:"第1/2/4周五 7:00–9:30 PM",joined:false},
+ {sec:{en:"Awana & co-workers",tw:"Awana 與同工",cn:"Awana 与同工"},n:"Awana同工小组",s:"ministry",c:"#0D8FA3",ic:"🏅",d:"每月第二周主日下午 · 于艇执事",joined:false},
+ {n:"约书亚小组",s:"cell",c:"#F26B2D",ic:"🧭",d:"周一 8:00 PM · Zoom · 联络人 纪明新弟兄",joined:false}
+];
+const badgeCls={church:"b-church",ministry:"b-ministry",cell:"b-cell"};
+const badgeTxt={church:{en:"Whole church",tw:"全教會",cn:"全教会"},ministry:{en:"Ministry",tw:"事工",cn:"事工"},cell:{en:"Cell group only",tw:"僅限小組",cn:"仅限小组"}};
+
+function renderGroups(){
+  document.getElementById("groupList").innerHTML=groups.map((g,i)=>`
+   ${g.sec?`<div class="sect">${g.sec[lang]}</div>`:""}
+   <div class="card row">
+     <div class="ava" style="background:${g.c}">${g.ic}</div>
+     <div class="grow">
+       <span class="badge ${badgeCls[g.s]}">${badgeTxt[g.s][lang]}</span>
+       <h3 style="margin-top:4px">${g.n}</h3>
+       <p>${g.d}</p>${g.m?`<div class="meta">${g.m} ${I[lang].members}</div>`:""}
+     </div>
+     <button class="join ${g.joined?"joined":""}" onclick="toggleJoin(${i})">${g.joined?I[lang].joined:I[lang].join}</button>
+   </div>`).join("");
+}
+function toggleJoin(i){groups[i].joined=!groups[i].joined;renderGroups();}
+
+const posts=[
+ {s:"church",t:"圣诞主日崇拜邀请",b:"亲爱的弟兄姊妹，邀请您与家人朋友一起参加圣诞主日崇拜，庆祝救主降生。",src:"Pastor · Whole church",pdf:true},
+ {s:"ministry",t:"姐妹會：歡迎桌同工招募",b:"本主日接待桌需要兩位姊妹協助，意者請回覆本訊息。",src:"姐妹會同工 · Ministry"},
+ {s:"cell",t:"代禱：為住院的姊妹禱告",b:"請小組家人為正在康復中的姊妹代禱，求主醫治、賜平安。此訊息僅限迦南小組。",src:"迦南小組 · Cell group only"},
+ {s:"church",t:"Church office holiday hours",b:"The church office will be closed Dec 25–26. For urgent pastoral care, please contact an elder.",src:"Elder · Whole church"},
+ {s:"cell",t:"週五查經講義已上傳",b:"太13:1–23 講義備有繁體、简体與英文版，聚會前可先閱讀。",src:"迦南小組 · Cell group only"}
+];
+let filter="all";
+function renderFeed(){
+  document.getElementById("feed").innerHTML=posts
+   .filter(p=>filter==="all"||p.s===filter)
+   .map(p=>`<div class="card">
+     <span class="badge ${badgeCls[p.s]}">${badgeTxt[p.s][lang]}</span>
+     <h3>${p.t}</h3><p>${p.b}</p>
+     ${p.pdf?`<div class="attach">📄 <span><b>Christmas-Service-Invite.pdf</b><br>Forwarded from WeChat · PDF attached · original retained</span></div>`:""}
+     <div class="meta">${p.src}</div></div>`).join("");
+}
+
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+  document.getElementById("scr-"+t.dataset.scr).classList.add("on");
+});
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");
+  filter=c.dataset.filter;renderFeed();
+});
+function setLang(l){
+  lang=l;
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(I[l][k])el.textContent=I[l][k];});
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
+  const ds=document.getElementById("dirSearch");if(ds)ds.placeholder=I[l].dirSearchPh;
+  document.querySelectorAll(".remindbtn.joined").forEach(b=>b.textContent=I[l].evReminded);
+  function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(()=>toast(I[lang].copied+" · "+t)).catch(()=>toast(t));
+  } else toast(t);
+}
+let amen=false;
+function amenTap(){
+  amen=!amen;
+  const b=document.getElementById("amenBtn");
+  b.classList.toggle("done",amen);
+  b.textContent=amen?I[lang].amenDone:I[lang].amenBtn;
+  document.getElementById("amenMeta").textContent=amen?I[lang].amenMeta:"";
+}
+renderGrid();renderGroups();renderFeed();renderSunday();
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+document.getElementById("agentToggle").onchange=e=>{
+  document.getElementById("agentCard").classList.toggle("on",e.target.checked);
+  document.getElementById("draftBtn").classList.toggle("on",e.target.checked);
+};
+
+const gridItems=[
+ {k:"gSunday",ic:"⛪",c:"#0F3A6B",act:"screen:sunday"},
+ {k:"gPastor",ic:"✉️",c:"#0D8FA3",act:"msg:church"},
+ {k:"gCell",ic:"🧩",c:"#F26B2D",act:"tab:groups"},
+ {k:"gMinistries",ic:"🤝",c:"#0D8FA3",act:"screen:ministries"},
+ {k:"gPrayer",ic:"🙏",c:"#F26B2D",act:"msg:cell"},
+ {k:"gEvents",ic:"📅",c:"#0F3A6B",act:"screen:events"},
+ {k:"gGiving",ic:"💝",c:"#F26B2D",act:"screen:giving"},
+ {k:"gBible",ic:"📖",c:"#0F3A6B",act:"screen:bread"},
+ {k:"gSchool",ic:"🎒",c:"#0D8FA3",act:"screen:school"},
+ {k:"gAnnounce",ic:"📣",c:"#0D8FA3",act:"screen:announce"},
+ {k:"gDirectory",ic:"📇",c:"#0F3A6B",act:"screen:directory"},
+ {k:"gSettings",ic:"⚙️",c:"#6b7a86",act:"tab:me"}
+];
+function renderGrid(){
+  document.getElementById("iconGrid").innerHTML=gridItems.map((g,i)=>
+   `<button class="gitem" onclick="gridTap(${i})"><span class="gic" style="background:${g.c}">${g.ic}</span><span>${I[lang][g.k]}</span></button>`).join("");
+}
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),1800);
+}
+function goTab(name){document.querySelector(`.tab[data-scr="${name}"]`).click();}
+function goScreen(name){
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+  document.getElementById("scr-"+name).classList.add("on");
+  document.querySelector(".screens").scrollTop=0;
+}
+const orderItems=[
+ ["宣召","诗篇 85:8-9","司会"],["众祷","主祷文","会众"],["诗歌","齐來宗主信徒","会众"],
+ ["诗歌","是何婴孩","会众"],["诗歌","祂名称为奇妙","会众"],["牧祷","经训 路加福音 2:14","牧长"],
+ ["信息","改变你生命的故事","讲员"],["回应诗","破碎","会众"],["圣餐","","牧长"],
+ ["乐献报告","","司会"],["祝祷","祝福","牧长"],["爱宴","儿童堂",""]
+];
+const rosterItems=[
+ ["讲员","曾永光牧师"],["司会","纪明新弟兄"],["领诗","王燕群姊妹"],["司琴","谭韵庄姊妹"],
+ ["招待","利萍 / 尹永杰"],["圣餐","程阳杰长老"],["音响和PPT","董震弟兄"],["新人接待","李长老 & 包师母"],
+ ["午餐服事","约书亚小组"],["祝福","Robbin传道"]
+];
+function renderSunday(){
+  document.getElementById("orderList").innerHTML=orderItems.map((o,i)=>
+   `<div class="order"><span class="odot">${i+1}</span><div><b>${o[0]}</b>${o[1]?`<div class="meta" style="margin-top:1px">${o[1]}</div>`:""}</div><span class="who">${o[2]}</span></div>`).join("");
+  document.getElementById("rosterList").innerHTML=rosterItems.map(r=>
+   `<div class="roster"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
+}
+function gridTap(i){
+  const g=gridItems[i];
+  if(g.act.startsWith("screen:"))goScreen(g.act.slice(7));
+  else if(g.act.startsWith("tab:"))goTab(g.act.slice(4));
+  else if(g.act.startsWith("msg:")){
+    goTab("messages");
+    const f=g.act.slice(4);
+    document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.filter===f));
+    filter=f;renderFeed();
+  } else toast(I[lang][g.k]+" · "+I[lang].soon);
+}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(()=>toast(I[lang].copied+" · "+t)).catch(()=>toast(t));
+  } else toast(t);
+}
+let amen=false;
+function amenTap(){
+  amen=!amen;
+  const b=document.getElementById("amenBtn");
+  b.classList.toggle("done",amen);
+  b.textContent=amen?I[lang].amenDone:I[lang].amenBtn;
+  document.getElementById("amenMeta").textContent=amen?I[lang].amenMeta:"";
+}
+function toggleJoinBtn(b){b.classList.toggle("joined");b.textContent=b.classList.contains("joined")?I[lang].joined:I[lang].join;}
+function toggleRemind(b){b.classList.toggle("joined");b.textContent=b.classList.contains("joined")?I[lang].evReminded:I[lang].evRemind;}
+renderGrid();renderGroups();renderFeed();renderSunday();
+</script>
+</body>
+</html>
