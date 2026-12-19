@@ -148,12 +148,12 @@ let lang="en",filter="all",cong="mandarin",amen=false,agentOn=false;
 const T=(en,tw,cn)=>({en,tw,cn});
 const L=o=>o[lang];
 const I={
-en:{tagline:"One body, many members · HOC6",greet:"Peace, brothers and sisters",greet2:"Here is what is happening in your church family this week.",groupsTitle:"Groups",groupsSub:"Browse and join. You only receive content from scopes you belong to.",msgTitle:"Messages",msgSub:"Filtered by your scopes. Nothing outside them ever reaches your phone.",chipAll:"All",chipChurch:"Church",chipMinistry:"Ministry",chipCell:"Cell group",draftBtn:"✦ Ask my agent to draft a reply",tabHome:"Home",tabGroups:"Groups",tabMsg:"Messages",tabMe:"Me",back:"Back",join:"Join",joined:"Joined ✓",members:"members",copied:"Copied",open:"Open",gSunday:"Worship",gPastor:"Pastor",gCell:"Groups",gMinistries:"Fellowship",gPrayer:"Prayer",gEvents:"Events",gGiving:"Giving",gBible:"Devotion",gSchool:"School",gAnnounce:"News",gDirectory:"Directory",gSettings:"Settings"},
-tw:{tagline:"一個身體，許多肢體 · 基督六家",greet:"平安，弟兄姊妹",greet2:"這是您教會大家庭本週的消息。",groupsTitle:"團契小組",groupsSub:"瀏覽並加入。您只會收到所屬範圍的內容。",msgTitle:"訊息",msgSub:"依您的範圍篩選。範圍外的內容永遠不會到您的手機。",chipAll:"全部",chipChurch:"教會",chipMinistry:"事工",chipCell:"小組",draftBtn:"✦ 請助手幫我草擬回覆",tabHome:"首頁",tabGroups:"小組",tabMsg:"訊息",tabMe:"我的",back:"返回",join:"加入",joined:"已加入 ✓",members:"位成員",copied:"已複製",open:"開啟",gSunday:"主日崇拜",gPastor:"牧者信息",gCell:"小組",gMinistries:"團契",gPrayer:"代禱",gEvents:"活動",gGiving:"奉獻",gBible:"讀經",gSchool:"主日學",gAnnounce:"公告",gDirectory:"通訊錄",gSettings:"設定"},
-cn:{tagline:"一个身体，许多肢体 · 基督六家",greet:"平安，弟兄姊妹",greet2:"这是您教会大家庭本周的消息。",groupsTitle:"团契小组",groupsSub:"浏览并加入。您只会收到所属范围的内容。",msgTitle:"消息",msgSub:"依您的范围筛选。范围外的内容永远不会到您的手机。",chipAll:"全部",chipChurch:"教会",chipMinistry:"事工",chipCell:"小组",draftBtn:"✦ 请助手帮我草拟回复",tabHome:"首页",tabGroups:"小组",tabMsg:"消息",tabMe:"我的",back:"返回",join:"加入",joined:"已加入 ✓",members:"位成员",copied:"已复制",open:"打开",gSunday:"主日崇拜",gPastor:"牧者信息",gCell:"小组",gMinistries:"团契",gPrayer:"代祷",gEvents:"活动",gGiving:"奉献",gBible:"读经",gSchool:"主日学",gAnnounce:"公告",gDirectory:"通讯录",gSettings:"设置"}
+en:{tagline:"One body, many members · HOC6",greet:"Peace, brothers and sisters",greet2:"Here is what is happening in your church family this week.",groupsTitle:"Groups",groupsSub:"Browse and join. You only receive content from scopes you belong to.",msgTitle:"Messages",msgSub:"Filtered by your scopes. Nothing outside them ever reaches your phone.",chipAll:"All",chipChurch:"Church",chipMinistry:"Ministry",chipCell:"Cell group",draftBtn:"✦ Ask my agent to draft a reply",tabHome:"Home",tabGroups:"Groups",tabMsg:"Messages",tabMe:"Me",back:"Back",join:"Join",joined:"Joined ✓",members:"members",copied:"Copied",open:"Open",gSunday:"Worship",gPastor:"Pastor",gCell:"Groups",gMinistries:"Fellowship",gPrayer:"Prayer",gEvents:"Events",gGiving:"Giving",gBible:"Devotion",gSchool:"School",gAnnounce:"News",gDirectory:"Directory",gSettings:"Settings",emptyFeed:"No messages in your scopes here yet."},
+tw:{tagline:"一個身體，許多肢體 · 基督六家",greet:"平安，弟兄姊妹",greet2:"這是您教會大家庭本週的消息。",groupsTitle:"團契小組",groupsSub:"瀏覽並加入。您只會收到所屬範圍的內容。",msgTitle:"訊息",msgSub:"依您的範圍篩選。範圍外的內容永遠不會到您的手機。",chipAll:"全部",chipChurch:"教會",chipMinistry:"事工",chipCell:"小組",draftBtn:"✦ 請助手幫我草擬回覆",tabHome:"首頁",tabGroups:"小組",tabMsg:"訊息",tabMe:"我的",back:"返回",join:"加入",joined:"已加入 ✓",members:"位成員",copied:"已複製",open:"開啟",gSunday:"主日崇拜",gPastor:"牧者信息",gCell:"小組",gMinistries:"團契",gPrayer:"代禱",gEvents:"活動",gGiving:"奉獻",gBible:"讀經",gSchool:"主日學",gAnnounce:"公告",gDirectory:"通訊錄",gSettings:"設定",emptyFeed:"您的範圍內目前沒有這類訊息。"},
+cn:{tagline:"一个身体，许多肢体 · 基督六家",greet:"平安，弟兄姊妹",greet2:"这是您教会大家庭本周的消息。",groupsTitle:"团契小组",groupsSub:"浏览并加入。您只会收到所属范围的内容。",msgTitle:"消息",msgSub:"依您的范围筛选。范围外的内容永远不会到您的手机。",chipAll:"全部",chipChurch:"教会",chipMinistry:"事工",chipCell:"小组",draftBtn:"✦ 请助手帮我草拟回复",tabHome:"首页",tabGroups:"小组",tabMsg:"消息",tabMe:"我的",back:"返回",join:"加入",joined:"已加入 ✓",members:"位成员",copied:"已复制",open:"打开",gSunday:"主日崇拜",gPastor:"牧者信息",gCell:"小组",gMinistries:"团契",gPrayer:"代祷",gEvents:"活动",gGiving:"奉献",gBible:"读经",gSchool:"主日学",gAnnounce:"公告",gDirectory:"通讯录",gSettings:"设置",emptyFeed:"您的范围内目前没有这类消息。"}
 };
-const badgeCls={church:"b-church",ministry:"b-ministry",cell:"b-cell"};
-const badgeTxt={church:T("Whole church","全教會","全教会"),ministry:T("Ministry","事工","事工"),cell:T("Cell group only","僅限小組","仅限小组")};
+const badgeCls={church:"b-church",ministry:"b-ministry",cell:"b-cell",personal:"b-personal"};
+const badgeTxt={church:T("Whole church","全教會","全教会"),ministry:T("Ministry","事工","事工"),cell:T("Cell group only","僅限小組","仅限小组"),personal:T("Only me","只有我","只有我")};
 const scopeBadgeTxt={church:T("Church","教會","教会"),ministry:T("Ministry","事工","事工"),cell:T("Cell group","小組","小组")};
 const backBtn=()=>`<button class="back" onclick="goTab('home')">‹ ${I[lang].back}</button>`;
 const bread={
@@ -199,12 +199,12 @@ const groups=[
 {n:T("Cantonese Worship Team","粵語敬拜組","粤语敬拜组"),s:"cell",c:"#F26B2D",ic:"🙌",d:T("1st/3rd Wed 10:00–11:30 AM","第 1/3 週三 10:00–11:30 AM","第 1/3 周三 10:00–11:30 AM"),joined:false}
 ];
 const posts=[
-{s:"church",t:T("Christmas Sunday Service Invitation","聖誕主日崇拜邀請","圣诞主日崇拜邀请"),b:T("Dear brothers and sisters, you are invited to bring family and friends to the Christmas Sunday service and celebrate the birth of our Savior.","親愛的弟兄姊妹，邀請您與家人朋友一起參加聖誕主日崇拜，慶祝救主降生。","亲爱的弟兄姊妹，邀请您与家人朋友一起参加圣诞主日崇拜，庆祝救主降生。"),src:T("Pastor · Whole church","牧者 · 全教會","牧者 · 全教会"),pdf:true},
-{s:"ministry",t:T("Sisters' Fellowship: Welcome Table Volunteers Needed","姐妹會：歡迎桌同工招募","姐妹会：欢迎桌同工招募"),b:T("Two sisters are needed to help at the welcome table this Sunday. Please reply to this message if you can serve.","本主日接待桌需要兩位姊妹協助，意者請回覆本訊息。","本主日接待桌需要两位姊妹协助，意者请回复本消息。"),src:T("Sisters' Fellowship co-workers · Ministry","姐妹會同工 · 事工","姐妹会同工 · 事工")},
-{s:"cell",t:T("Prayer: For a Sister in Recovery","代禱：為康復中的姊妹禱告","代祷：为康复中的姊妹祷告"),b:T("Cell family, please pray for our sister who is recovering. May the Lord heal her and give her peace. This message is for the Canaan Cell Group only.","請小組家人為正在康復中的姊妹代禱，求主醫治、賜平安。此訊息僅限迦南小組。","请小组家人为正在康复中的姊妹代祷，求主医治、赐平安。此消息仅限迦南小组。"),src:T("Canaan Cell Group · Cell group only","迦南小組 · 僅限小組","迦南小组 · 仅限小组")},
-{s:"church",t:T("Church Office Holiday Hours","教會辦公室假期時間","教会办公室假期时间"),b:T("The church office will be closed Dec 25–26. For urgent pastoral care, please contact an elder.","教會辦公室 12 月 25–26 日休息。如需緊急牧養關懷，請聯絡長老。","教会办公室 12 月 25–26 日休息。如需紧急牧养关怀，请联络长老。"),src:T("Elder · Whole church","長老 · 全教會","长老 · 全教会")},
-{s:"cell",t:T("Friday Bible Study Handout Is Ready","週五查經講義已上傳","周五查经讲义已上传"),b:T("The Matthew 13:1–23 handout is ready in Traditional Chinese, Simplified Chinese, and English. You may read it before the meeting.","太 13:1–23 講義備有繁體、簡體與英文版，聚會前可先閱讀。","太 13:1–23 讲义备有繁体、简体与英文版，聚会前可先阅读。"),src:T("Canaan Cell Group · Cell group only","迦南小組 · 僅限小組","迦南小组 · 仅限小组")},
-{s:"church",t:T("Pastoral Message: A Grateful Heart","牧者信息：感恩的心","牧者信息：感恩的心"),b:T("Dear brothers and sisters, this Sunday we reflect together on a grateful heart. Whatever our circumstances, God's grace is sufficient for us…","親愛的弟兄姊妹，這個主日我們一起思想感恩的心。無論環境如何，神的恩典夠我們用……","亲爱的弟兄姊妹，这个主日我们一起思想感恩的心。无论环境如何，神的恩典够我们用……"),src:T("Pastor · Whole church","牧者 · 全教會","牧者 · 全教会")}
+{scope:"church",t:T("Christmas Sunday Service Invitation","聖誕主日崇拜邀請","圣诞主日崇拜邀请"),b:T("Dear brothers and sisters, you are invited to bring family and friends to the Christmas Sunday service and celebrate the birth of our Savior.","親愛的弟兄姊妹，邀請您與家人朋友一起參加聖誕主日崇拜，慶祝救主降生。","亲爱的弟兄姊妹，邀请您与家人朋友一起参加圣诞主日崇拜，庆祝救主降生。"),src:T("Pastor · Whole church","牧者 · 全教會","牧者 · 全教会"),pdf:true},
+{scope:0,t:T("Sisters' Fellowship: Welcome Table Volunteers Needed","姐妹會：歡迎桌同工招募","姐妹会：欢迎桌同工招募"),b:T("Two sisters are needed to help at the welcome table this Sunday. Please reply to this message if you can serve.","本主日接待桌需要兩位姊妹協助，意者請回覆本訊息。","本主日接待桌需要两位姊妹协助，意者请回复本消息。"),src:T("Sisters' Fellowship co-workers · Ministry","姐妹會同工 · 事工","姐妹会同工 · 事工")},
+{scope:5,t:T("Prayer: For a Sister in Recovery","代禱：為康復中的姊妹禱告","代祷：为康复中的姊妹祷告"),b:T("Cell family, please pray for our sister who is recovering. May the Lord heal her and give her peace. This message is for the Canaan Cell Group only.","請小組家人為正在康復中的姊妹代禱，求主醫治、賜平安。此訊息僅限迦南小組。","请小组家人为正在康复中的姊妹代祷，求主医治、赐平安。此消息仅限迦南小组。"),src:T("Canaan Cell Group · Cell group only","迦南小組 · 僅限小組","迦南小组 · 仅限小组")},
+{scope:"church",t:T("Church Office Holiday Hours","教會辦公室假期時間","教会办公室假期时间"),b:T("The church office will be closed Dec 25–26. For urgent pastoral care, please contact an elder.","教會辦公室 12 月 25–26 日休息。如需緊急牧養關懷，請聯絡長老。","教会办公室 12 月 25–26 日休息。如需紧急牧养关怀，请联络长老。"),src:T("Elder · Whole church","長老 · 全教會","长老 · 全教会")},
+{scope:5,t:T("Friday Bible Study Handout Is Ready","週五查經講義已上傳","周五查经讲义已上传"),b:T("The Matthew 13:1–23 handout is ready in Traditional Chinese, Simplified Chinese, and English. You may read it before the meeting.","太 13:1–23 講義備有繁體、簡體與英文版，聚會前可先閱讀。","太 13:1–23 讲义备有繁体、简体与英文版，聚会前可先阅读。"),src:T("Canaan Cell Group · Cell group only","迦南小組 · 僅限小組","迦南小组 · 仅限小组")},
+{scope:"church",t:T("Pastoral Message: A Grateful Heart","牧者信息：感恩的心","牧者信息：感恩的心"),b:T("Dear brothers and sisters, this Sunday we reflect together on a grateful heart. Whatever our circumstances, God's grace is sufficient for us…","親愛的弟兄姊妹，這個主日我們一起思想感恩的心。無論環境如何，神的恩典夠我們用……","亲爱的弟兄姊妹，这个主日我们一起思想感恩的心。无论环境如何，神的恩典够我们用……"),src:T("Pastor · Whole church","牧者 · 全教會","牧者 · 全教会")}
 ];
 const attachTxt=T("Forwarded from WeChat · PDF attached · original retained","由微信轉發 · 附 PDF · 保留原文","由微信转发 · 附 PDF · 保留原文");
 const sermons={
@@ -223,18 +223,18 @@ english:{label:T("English","英語","英语"),items:[
 const ann={
 title:T("Announcements","公告","公告"),sub:T("From this Sunday's bulletin · Dec 13, 2026","摘自本主日週報 · 2026 年 12 月 13 日","摘自本主日周报 · 2026 年 12 月 13 日"),
 secs:[
-{h:T("Church news","教會消息","教会消息"),items:[
+{scope:"church",h:T("Church news","教會消息","教会消息"),items:[
 T("Welcome, new friends! After the service, please join us for lunch fellowship in the children's hall.","歡迎新朋友！聚會後請移步兒童堂共享午餐團契。","欢迎新朋友！聚会后请移步儿童堂共享午餐团契。"),
 T("Elder Dean will become a full-time elder from February 1, 2027, overseeing next-generation ministry. Please pray for him and his ministry.","Dean 長老自 2027 年 2 月 1 日起成為全職長老，負責下一代事工，請為他和他的服事禱告。","Dean 长老自 2027 年 2 月 1 日起成为全职长老，负责下一代事工，请为他和他的服事祷告。"),
 T("Dec 24 (Thu) 4:00–5:30 PM: Christmas music special service. Please invite family and friends.","12/24（四）4:00–5:30 PM 聖誕音樂特別崇拜，歡迎邀請親友參加。","12/24（四）4:00–5:30 PM 圣诞音乐特别崇拜，欢迎邀请亲友参加。"),
 T("Year-end giving: donations completed by December 31 count toward the 2026 giving receipt. Company donation matching is also welcome.","年終奉獻：12 月 31 日前完成的捐款列入 2026 年度奉獻收據；公司配對捐贈亦可善加利用。","年终奉献：12 月 31 日前完成的捐款列入 2026 年度奉献收据；公司配对捐赠亦可善加利用。"),
 T("Sign-ups for 2027 Sunday lunch service are now open.","2027 年主日午餐開始認獻，歡迎登記。","2027 年主日午餐开始认献，欢迎登记。"),
 T("The HOC6 2026 annual feedback survey has been emailed to members and regular attendees. Please complete it by December 31.","基督六家 2026 年度回饋調查問卷已電郵給會友或常出席者，請在 12 月 31 日之前完成。","基督六家 2026 年度反馈调查问卷已电邮给会友或常出席者，请在 12 月 31 日之前完成。")]},
-{h:T("Ministry and prayer","事工與代禱","事工与代祷"),items:[
+{scope:"church",h:T("Ministry and prayer","事工與代禱","事工与代祷"),items:[
 T("Please pray for the Christmas caroling on Dec 16, 18, and 19, blessing our community.","請為 12/16、18、19 聖誕報佳音禱告，祝福社區。","请为 12/16、18、19 圣诞报佳音祷告，祝福社区。"),
 T("Please keep praying for the teachers and participants of Sunday school, baptism class, and advanced class.","請繼續為教會主日學、受洗班、進深班的老師與參與者禱告。","请继续为教会主日学、受洗班、进深班的老师与参与者祷告。"),
 T("Please intercede for brothers and sisters who are weak in body or have health needs; take care during flu season.","為身體軟弱、健康有需要的弟兄姊妹代禱；秋冬流感季節請注意預防。","为身体软弱、健康有需要的弟兄姊妹代祷；秋冬流感季节请注意预防。")]},
-{h:T("Thanksgiving","感恩","感恩"),items:[
+{scope:"church",h:T("Thanksgiving","感恩","感恩"),items:[
 T("Thank the Lord: last week's annual meeting went smoothly; Sister Hui Yang and Brother Mingxin Ji were affirmed as deacons.","感謝主，上週年會順利進行；楊慧姊妹、紀明新弟兄印證成為執事。","感谢主，上周年会顺利进行；杨慧姊妹、纪明新弟兄印证成为执事。")]}]
 };
 const giving={
@@ -257,10 +257,10 @@ calTitle:T("Whole-Church Calendar","全教會行事曆","全教会行事历"),
 calBody:T("One combined calendar for all congregations — Mandarin, Cantonese, and English.","三堂合一的行事曆——國語、粵語與英語。","三堂合一的行事历——国语、粤语与英语。"),
 calBtn:T("Open Calendar","開啟行事曆","打开行事历"),
 items:[
-{d:"18",m:T("Dec","12月","12月"),s:"church",t:T("Christmas Caroling","聖誕報佳音","圣诞报佳音"),meta:T("Dec 18–19 · Pray for the caroling teams blessing the community","12/18、12/19 · 為報佳音隊伍祝福社區禱告","12/18、12/19 · 为报佳音队伍祝福社区祷告")},
-{d:"20",m:T("Dec","12月","12月"),s:"church",t:T("Baptism · Caoying Cao and Jun Lu","點水禮 · 曹建英、蘆軍","点水礼 · 曹建英、芦军"),meta:T("Sunday · All are welcome to witness the baptism","主日 · 歡迎大家來見證受洗","主日 · 欢迎大家来见证受洗")},
-{d:"20",m:T("Dec","12月","12月"),s:"ministry",t:T("English Ministry Christmas Potluck","英文部聖誕特別主日聚餐","英文部圣诞特别主日聚餐"),meta:T("12:30 PM · Parents of youth are especially invited","12:30 PM · 特別邀請青少年的父母家庭出席","12:30 PM · 特别邀请青少年的父母家庭出席")},
-{d:"24",m:T("Dec","12月","12月"),s:"church",t:T("Christmas Music Special Service","聖誕音樂特別崇拜","圣诞音乐特别崇拜"),meta:T("4:00–5:30 PM · Invite family and friends","4:00–5:30 PM · 歡迎邀請親友參加","4:00–5:30 PM · 欢迎邀请亲友参加")}],
+{d:"18",m:T("Dec","12月","12月"),scope:"church",t:T("Christmas Caroling","聖誕報佳音","圣诞报佳音"),meta:T("Dec 18–19 · Pray for the caroling teams blessing the community","12/18、12/19 · 為報佳音隊伍祝福社區禱告","12/18、12/19 · 为报佳音队伍祝福社区祷告")},
+{d:"20",m:T("Dec","12月","12月"),scope:"church",t:T("Baptism · Caoying Cao and Jun Lu","點水禮 · 曹建英、蘆軍","点水礼 · 曹建英、芦军"),meta:T("Sunday · All are welcome to witness the baptism","主日 · 歡迎大家來見證受洗","主日 · 欢迎大家来见证受洗")},
+{d:"20",m:T("Dec","12月","12月"),scope:"church",t:T("English Ministry Christmas Potluck","英文部聖誕特別主日聚餐","英文部圣诞特别主日聚餐"),meta:T("12:30 PM · Parents of youth are especially invited","12:30 PM · 特別邀請青少年的父母家庭出席","12:30 PM · 特别邀请青少年的父母家庭出席")},
+{d:"24",m:T("Dec","12月","12月"),scope:"church",t:T("Christmas Music Special Service","聖誕音樂特別崇拜","圣诞音乐特别崇拜"),meta:T("4:00–5:30 PM · Invite family and friends","4:00–5:30 PM · 歡迎邀請親友參加","4:00–5:30 PM · 欢迎邀请亲友参加")}],
 deadline:T("Deadlines · Dec 31","截止日期 · 12 月 31 日","截止日期 · 12 月 31 日"),
 deadItems:[
 T("Year-end giving: donations completed by December 31 count toward the 2026 giving receipt.","年終奉獻：12 月 31 日前完成的捐款列入 2026 年度奉獻收據。","年终奉献：12 月 31 日前完成的捐款列入 2026 年度奉献收据。"),
@@ -272,10 +272,10 @@ const school={
 title:T("Sunday School","主日學","主日学"),sub:T("2026 spring classes · from the Dec 13, 2026 bulletin","2026 春季主日學 · 摘自 2026 年 12 月 13 日週報","2026 春季主日学 · 摘自 2026 年 12 月 13 日周报"),
 teacher:T("Teacher","老師","老师"),
 items:[
-{badge:T("Children","兒主","儿主"),t:T("Children's Sunday School (Early)","兒主（早堂）","儿主（早堂）"),p:T("9:00–10:30 AM · Cantonese/English hall classrooms","9:00–10:30 AM · 粵英堂課室","9:00–10:30 AM · 粤英堂课室"),who:T("Minister Fang and co-workers","方傳道和同工","方传道和同工")},
-{badge:T("Children","兒主","儿主"),t:T("Children's Sunday School (Late)","兒主（午堂）","儿主（午堂）"),p:T("11:00 AM–12:30 PM · Children's hall","11:00 AM–12:30 PM · 兒童堂","11:00 AM–12:30 PM · 儿童堂"),who:T("Deacon Hui Yang and co-workers","楊慧執事和同工","杨慧执事和同工")},
-{badge:T("Bible","聖經","圣经"),t:T("1 Corinthians","哥林多前書","哥林多前书"),p:T("Children's hall, 1st floor · Starts April 12","兒童堂一樓 · 4 月 12 日開始","儿童堂一楼 · 4 月 12 日开始"),who:T("Mrs. Fan and co-workers","範師母和同工","范师母和同工")},
-{badge:T("Foundations","基要真理","基要真理"),t:T("Christmas Baptism Class","聖誕節受洗班","圣诞节受洗班"),p:T("1:30–2:30 PM · Children's hall, 1st floor · Starts October 11","1:30–2:30 PM · 兒童堂一樓 · 10 月 11 日開始","1:30–2:30 PM · 儿童堂一楼 · 10 月 11 日开始"),who:T("Elders and ministers","長老和傳道","长老和传道")}],
+{scope:"church",badge:T("Children","兒主","儿主"),t:T("Children's Sunday School (Early)","兒主（早堂）","儿主（早堂）"),p:T("9:00–10:30 AM · Cantonese/English hall classrooms","9:00–10:30 AM · 粵英堂課室","9:00–10:30 AM · 粤英堂课室"),who:T("Minister Fang and co-workers","方傳道和同工","方传道和同工")},
+{scope:"church",badge:T("Children","兒主","儿主"),t:T("Children's Sunday School (Late)","兒主（午堂）","儿主（午堂）"),p:T("11:00 AM–12:30 PM · Children's hall","11:00 AM–12:30 PM · 兒童堂","11:00 AM–12:30 PM · 儿童堂"),who:T("Deacon Hui Yang and co-workers","楊慧執事和同工","杨慧执事和同工")},
+{scope:"church",badge:T("Bible","聖經","圣经"),t:T("1 Corinthians","哥林多前書","哥林多前书"),p:T("Children's hall, 1st floor · Starts April 12","兒童堂一樓 · 4 月 12 日開始","儿童堂一楼 · 4 月 12 日开始"),who:T("Mrs. Fan and co-workers","範師母和同工","范师母和同工")},
+{scope:"church",badge:T("Foundations","基要真理","基要真理"),t:T("Christmas Baptism Class","聖誕節受洗班","圣诞节受洗班"),p:T("1:30–2:30 PM · Children's hall, 1st floor · Starts October 11","1:30–2:30 PM · 兒童堂一樓 · 10 月 11 日開始","1:30–2:30 PM · 儿童堂一楼 · 10 月 11 日开始"),who:T("Elders and ministers","長老和傳道","长老和传道")}],
 note:T("Please keep praying for Sunday school, baptism class, and advanced class teachers and participants.","請繼續為主日學、受洗班、進深班的老師與參與者禱告。","请继续为主日学、受洗班、进深班的老师与参与者祷告。")
 };
 const ministries={
@@ -315,7 +315,10 @@ agentNote:T("Off by default. Summaries, reminders, drafting and translation help
 privacy:T("🔒 Your agent serves you only. It never reports upward — leadership cannot see your agent conversations, and opting out never limits your access to church content.","🔒 助手只服事您，永遠不會向上匯報——領袖看不到您與助手的對話，不使用助手也不影響您取得教會內容。","🔒 助手只服事您，永远不会向上汇报——领袖看不到您与助手的对话，不使用助手也不影响您取得教会内容。"),
 optOut:T("Opting out misses convenience (summaries, reminders, search), never belonging.","不使用助手，失去的是方便（摘要、提醒、搜尋），不是歸屬。","不使用助手，失去的是方便（摘要、提醒、搜索），不是归属。"),
 weekTitle:T("Your week at a glance","本週一覽","本周一览"),
-weekBody:T("Pastor's message on gratitude is out; Canaan Cell Group meets Friday 7:00 PM; Sisters' Fellowship needs two volunteers for the welcome table. Nothing needs your reply today.","牧者關於感恩的信息已發布；迦南小組週五晚上 7:00 聚會；姐妹會接待桌需要兩位同工。今天沒有需要您回覆的事。","牧者关于感恩的信息已发布；迦南小组周五晚上 7:00 聚会；姐妹会接待桌需要两位同工。今天没有需要您回复的事。"),
+weekPastor:T("Pastor's message on gratitude is out","牧者關於感恩的信息已發布","牧者关于感恩的信息已发布"),
+weekCanaan:T("Canaan Cell Group meets Friday 7:00 PM","迦南小組週五晚上 7:00 聚會","迦南小组周五晚上 7:00 聚会"),
+weekSisters:T("Sisters' Fellowship needs two volunteers for the welcome table","姐妹會接待桌需要兩位同工","姐妹会接待桌需要两位同工"),
+weekClose:T("Nothing needs your reply today.","今天沒有需要您回覆的事。","今天没有需要您回复的事。"),
 weekMeta:T("Summarized from your scopes · draft, always yours to ignore","依您的範圍彙整 · 草稿，隨時可忽略","依您的范围汇总 · 草稿，随时可忽略"),
 agentBadge:T("✦ Your agent · only you see this","✦ 您的助手 · 只有您看得到","✦ 您的助手 · 只有您看得到")
 };
@@ -378,14 +381,19 @@ ${g.sec?`<div class="sect">${L(g.sec)}</div>`:""}
 <h3 style="margin-top:4px">${L(g.n)}</h3><p>${L(g.d)}</p></div>
 <button class="join ${g.joined?"joined":""}" onclick="toggleJoin(${i})">${g.joined?I[lang].joined:I[lang].join}</button></div>`).join("");
 }
-function toggleJoin(i){groups[i].joined=!groups[i].joined;renderGroups();renderMinistries();renderMe();}
+// Scope rule: content shows only if whole-church, personal, or a joined group/ministry (scope = gid).
+function inScope(scope){return scope==="church"||scope==="personal"||!!(groups[scope]&&groups[scope].joined);}
+function scopeKind(scope){return (scope==="church"||scope==="personal")?scope:groups[scope].s;}
+function toggleJoin(i){groups[i].joined=!groups[i].joined;
+renderGroups();renderMinistries();renderMe();renderFeed();renderEvents();renderAnn();renderSchool();}
 function renderFeed(){
-document.getElementById("feed").innerHTML=posts
-.filter(p=>filter==="all"||p.s===filter)
-.map(p=>`<div class="card"><span class="badge ${badgeCls[p.s]}">${L(badgeTxt[p.s])}</span>
+const visible=posts.filter(p=>inScope(p.scope)&&(filter==="all"||scopeKind(p.scope)===filter));
+document.getElementById("feed").innerHTML=visible.length?visible
+.map(p=>`<div class="card"><span class="badge ${badgeCls[scopeKind(p.scope)]}">${L(badgeTxt[scopeKind(p.scope)])}</span>
 <h3>${L(p.t)}</h3><p>${L(p.b)}</p>
 ${p.pdf?`<div class="attach">📄 <span><b>Christmas-Service-Invite.pdf</b><br>${L(attachTxt)}</span></div>`:""}
-<div class="meta">${L(p.src)}</div></div>`).join("");
+<div class="meta">${L(p.src)}</div></div>`).join("")
+:`<div class="card"><p>${I[lang].emptyFeed}</p></div>`;
 }
 function renderSunday(){
 const chips=Object.keys(sermons).map(k=>
@@ -407,7 +415,7 @@ function setCong(k){cong=k;renderSunday();}
 function renderAnn(){
 document.getElementById("annBody").innerHTML=`${backBtn()}
 <div class="greet">${L(ann.title)}</div><div class="greet2">${L(ann.sub)}</div>`+
-ann.secs.map(s=>`<div class="sect">${L(s.h)}</div><div class="card" style="padding:4px 15px">`+
+ann.secs.filter(s=>inScope(s.scope)).map(s=>`<div class="sect">${L(s.h)}</div><div class="card" style="padding:4px 15px">`+
 s.items.map(x=>`<div class="ann">${L(x)}</div>`).join("")+"</div>").join("");
 }
 function renderGiving(){
@@ -469,12 +477,12 @@ document.getElementById("eventsBody").innerHTML=`${backBtn()}
 <div class="card"><span class="badge b-church">${L(badgeTxt.church)}</span>
 <h3>${L(events.calTitle)}</h3><p>${L(events.calBody)}</p>
 <a class="calbtn" href="https://hoc6.churchcenter.com/calendar?view=month" target="_blank" rel="noopener">${L(events.calBtn)}</a></div>
-<div class="card" style="padding:4px 15px">${events.items.map(e=>`
+<div class="card" style="padding:4px 15px">${events.items.filter(e=>inScope(e.scope)).map(e=>`
 <div class="event"><div class="date"><b>${e.d}</b><span>${L(e.m)}</span></div>
-<div class="grow"><span class="badge ${badgeCls[e.s]}">${L(badgeTxt[e.s])}</span>
+<div class="grow"><span class="badge ${badgeCls[scopeKind(e.scope)]}">${L(badgeTxt[scopeKind(e.scope)])}</span>
 <b style="display:block;font-size:15.5px;margin-top:4px">${L(e.t)}</b>
 <div class="meta">${L(e.meta)}</div></div>
-<button class="join remindbtn" onclick="toggleRemind(this)">${L(events.remind)}</button></div>`).join("")}</div>
+<button class="join remindbtn ${reminded.has(events.items.indexOf(e))?"joined":""}" onclick="toggleRemind(this,${events.items.indexOf(e)})">${reminded.has(events.items.indexOf(e))?L(events.reminded):L(events.remind)}</button></div>`).join("")}</div>
 <div class="sect">${L(events.deadline)}</div>
 <div class="card" style="padding:4px 15px">${events.deadItems.map(x=>
 `<div class="ann">${L(x)}</div>`).join("")}</div>
@@ -483,7 +491,7 @@ document.getElementById("eventsBody").innerHTML=`${backBtn()}
 function renderSchool(){
 document.getElementById("schoolBody").innerHTML=`${backBtn()}
 <div class="greet">${L(school.title)}</div><div class="greet2">${L(school.sub)}</div>`+
-school.items.map(x=>`<div class="card"><span class="badge b-ministry">${L(x.badge)}</span>
+school.items.filter(x=>inScope(x.scope)).map(x=>`<div class="card"><span class="badge b-ministry">${L(x.badge)}</span>
 <h3>${L(x.t)}</h3><p>${L(x.p)}</p>
 <div class="meta">${L(school.teacher)}: ${L(x.who)}</div></div>`).join("")+
 `<p class="note">${L(school.note)}</p>`;
@@ -493,6 +501,11 @@ const rows=[[me.scopeWhole,scopeBadgeTxt.church,"b-church"]];
 groups.filter(g=>g.joined).forEach(g=>rows.push([g.n,scopeBadgeTxt[g.s],badgeCls[g.s]]));
 rows.push([me.scopePersonal,me.scopeOnlyMe,"b-personal"]);
 return rows;}
+function weekSummary(){
+const parts=[L(me.weekPastor)];
+if(groups[5].joined)parts.push(L(me.weekCanaan));
+if(groups[0].joined)parts.push(L(me.weekSisters));
+return parts.join(lang==="en"?"; ":"；")+(lang==="en"?". ":"。")+L(me.weekClose);}
 function renderMe(){
 document.getElementById("meBody").innerHTML=`
 <div class="greet">${L(me.title)}</div><div class="greet2">${L(me.sub)}</div>
@@ -501,7 +514,7 @@ document.getElementById("meBody").innerHTML=`
 <div class="meta">${L(me.member)}</div></div></div>
 ${agentOn?`<div class="card" style="border:1.5px solid #0D8FA3">
 <span class="badge b-personal">${L(me.agentBadge)}</span>
-<h3>${L(me.weekTitle)}</h3><p>${L(me.weekBody)}</p>
+<h3>${L(me.weekTitle)}</h3><p>${weekSummary()}</p>
 <div class="meta">${L(me.weekMeta)}</div></div>`:""}
 <div class="sect">${L(me.scopes)}</div>
 <div class="card" style="padding:4px 15px">${myScopeRows().map(r=>
@@ -564,8 +577,10 @@ function copyText(t){
 if(navigator.clipboard&&navigator.clipboard.writeText){
 navigator.clipboard.writeText(t).then(()=>toast(I[lang].copied+" · "+t)).catch(()=>toast(t));
 }else toast(t);}
-function toggleRemind(b){b.classList.toggle("joined");
-b.textContent=b.classList.contains("joined")?L(events.reminded):L(events.remind);}
+const reminded=new Set();
+function toggleRemind(b,i){reminded.has(i)?reminded.delete(i):reminded.add(i);
+b.classList.toggle("joined",reminded.has(i));
+b.textContent=reminded.has(i)?L(events.reminded):L(events.remind);}
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
 document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");
 document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
