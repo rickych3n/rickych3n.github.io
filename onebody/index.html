@@ -61,11 +61,11 @@ h1{font-size:22px;color:#0F3A6B;text-align:center}
 .note{font-size:13px;color:#8a7a63;line-height:1.65}
 .scope-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f4ecdd;font-size:14.5px}
 .scope-line:last-child{border:0}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px;background:#fff;border:1px solid #f0e6d6;border-radius:18px;padding:16px 6px 14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(120,90,40,.06)}
-.gitem{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px 0;font-size:21px;font-weight:600;color:#21303c;line-height:1.2;text-align:center;min-height:118px}
-.gic{width:76px;height:76px;max-width:100%;border-radius:21px;display:flex;align-items:center;justify-content:center;font-size:42px;color:#fff;box-shadow:0 3px 8px rgba(15,58,107,.18);flex:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 2px;background:#fff;border:1px solid #f0e6d6;border-radius:18px;padding:16px 4px 14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(120,90,40,.06)}
+.gitem{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px 0;font-size:17px;font-weight:600;color:#21303c;line-height:1.2;text-align:center;min-height:112px;min-width:0}
+.gic{width:min(78px,100%);aspect-ratio:1;border-radius:21px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;box-shadow:0 3px 8px rgba(15,58,107,.18);flex:none}
 .gitem:active .gic{transform:scale(.94)}
-.gitem span:last-child{overflow-wrap:anywhere}
+.glab{white-space:nowrap;overflow:visible;max-width:100%}
 .toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);background:#21303c;color:#fff;font-size:14px;padding:11px 17px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;z-index:5}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .back{border:0;background:#e3edf7;color:#0F3A6B;font-weight:700;font-size:15px;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;margin-bottom:12px}
@@ -148,7 +148,7 @@ let lang="en",filter="all",cong="mandarin",amen=false,agentOn=false;
 const T=(en,tw,cn)=>({en,tw,cn});
 const L=o=>o[lang];
 const I={
-en:{tagline:"One body, many members · HOC6",greet:"Peace, brothers and sisters",greet2:"Here is what is happening in your church family this week.",groupsTitle:"Groups",groupsSub:"Browse and join. You only receive content from scopes you belong to.",msgTitle:"Messages",msgSub:"Filtered by your scopes. Nothing outside them ever reaches your phone.",chipAll:"All",chipChurch:"Church",chipMinistry:"Ministry",chipCell:"Cell group",draftBtn:"✦ Ask my agent to draft a reply",tabHome:"Home",tabGroups:"Groups",tabMsg:"Messages",tabMe:"Me",back:"Back",join:"Join",joined:"Joined ✓",members:"members",copied:"Copied",open:"Open",gSunday:"Worship",gPastor:"Pastor",gCell:"Cell Groups",gMinistries:"Fellowships",gPrayer:"Prayer",gEvents:"Events",gGiving:"Giving",gBible:"Devotion",gSchool:"School",gAnnounce:"News",gDirectory:"Directory",gSettings:"Settings"},
+en:{tagline:"One body, many members · HOC6",greet:"Peace, brothers and sisters",greet2:"Here is what is happening in your church family this week.",groupsTitle:"Groups",groupsSub:"Browse and join. You only receive content from scopes you belong to.",msgTitle:"Messages",msgSub:"Filtered by your scopes. Nothing outside them ever reaches your phone.",chipAll:"All",chipChurch:"Church",chipMinistry:"Ministry",chipCell:"Cell group",draftBtn:"✦ Ask my agent to draft a reply",tabHome:"Home",tabGroups:"Groups",tabMsg:"Messages",tabMe:"Me",back:"Back",join:"Join",joined:"Joined ✓",members:"members",copied:"Copied",open:"Open",gSunday:"Worship",gPastor:"Pastor",gCell:"Groups",gMinistries:"Fellowship",gPrayer:"Prayer",gEvents:"Events",gGiving:"Giving",gBible:"Devotion",gSchool:"School",gAnnounce:"News",gDirectory:"Directory",gSettings:"Settings"},
 tw:{tagline:"一個身體，許多肢體 · 基督六家",greet:"平安，弟兄姊妹",greet2:"這是您教會大家庭本週的消息。",groupsTitle:"團契小組",groupsSub:"瀏覽並加入。您只會收到所屬範圍的內容。",msgTitle:"訊息",msgSub:"依您的範圍篩選。範圍外的內容永遠不會到您的手機。",chipAll:"全部",chipChurch:"教會",chipMinistry:"事工",chipCell:"小組",draftBtn:"✦ 請助手幫我草擬回覆",tabHome:"首頁",tabGroups:"小組",tabMsg:"訊息",tabMe:"我的",back:"返回",join:"加入",joined:"已加入 ✓",members:"位成員",copied:"已複製",open:"開啟",gSunday:"主日崇拜",gPastor:"牧者信息",gCell:"小組",gMinistries:"團契",gPrayer:"代禱",gEvents:"活動",gGiving:"奉獻",gBible:"讀經",gSchool:"主日學",gAnnounce:"公告",gDirectory:"通訊錄",gSettings:"設定"},
 cn:{tagline:"一个身体，许多肢体 · 基督六家",greet:"平安，弟兄姊妹",greet2:"这是您教会大家庭本周的消息。",groupsTitle:"团契小组",groupsSub:"浏览并加入。您只会收到所属范围的内容。",msgTitle:"消息",msgSub:"依您的范围筛选。范围外的内容永远不会到您的手机。",chipAll:"全部",chipChurch:"教会",chipMinistry:"事工",chipCell:"小组",draftBtn:"✦ 请助手帮我草拟回复",tabHome:"首页",tabGroups:"小组",tabMsg:"消息",tabMe:"我的",back:"返回",join:"加入",joined:"已加入 ✓",members:"位成员",copied:"已复制",open:"打开",gSunday:"主日崇拜",gPastor:"牧者信息",gCell:"小组",gMinistries:"团契",gPrayer:"代祷",gEvents:"活动",gGiving:"奉献",gBible:"读经",gSchool:"主日学",gAnnounce:"公告",gDirectory:"通讯录",gSettings:"设置"}
 };
@@ -354,8 +354,17 @@ const gridItems=[
 {k:"gSettings",ic:"⚙️",c:"#6b7a86",act:"tab:me"}];
 function renderGrid(){
 document.getElementById("iconGrid").innerHTML=gridItems.map((g,i)=>
-`<button class="gitem" onclick="gridTap(${i})"><span class="gic" style="background:${g.c}">${g.ic}</span><span>${I[lang][g.k]}</span></button>`).join("");
+`<button class="gitem" onclick="gridTap(${i})"><span class="gic" style="background:${g.c}">${g.ic}</span><span class="glab">${I[lang][g.k]}</span></button>`).join("");
+fitGridLabels();
 }
+function fitGridLabels(){
+document.querySelectorAll(".glab").forEach(el=>{
+let size=17;el.style.fontSize=size+"px";
+const avail=el.parentElement.clientWidth;
+while(el.scrollWidth>avail&&size>11){size-=0.5;el.style.fontSize=size+"px";}
+});
+}
+window.addEventListener("resize",fitGridLabels);
 function renderHomeBread(){
 document.getElementById("homeBread").innerHTML=
 `<span class="badge b-church">${L(bread.badge)}</span><h3>${L(bread.title)}</h3>
