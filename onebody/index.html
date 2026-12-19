@@ -154,6 +154,7 @@ cn:{tagline:"一个身体，许多肢体 · 基督六家",greet:"平安，弟兄
 };
 const badgeCls={church:"b-church",ministry:"b-ministry",cell:"b-cell"};
 const badgeTxt={church:T("Whole church","全教會","全教会"),ministry:T("Ministry","事工","事工"),cell:T("Cell group only","僅限小組","仅限小组")};
+const scopeBadgeTxt={church:T("Church","教會","教会"),ministry:T("Ministry","事工","事工"),cell:T("Cell group","小組","小组")};
 const backBtn=()=>`<button class="back" onclick="goTab('home')">‹ ${I[lang].back}</button>`;
 const bread={
 badge:T("Daily Bread","每日靈修","每日灵修"),
@@ -183,7 +184,7 @@ archDates:[T("12/13 (Sun)","12/13（主日）","12/13（主日）"),T("12/12 (Sa
 note:T("A searchable devotional library — no longer buried in chat history.","可搜尋的靈修庫——不再埋在聊天紀錄裡。","可搜索的灵修库——不再埋在聊天记录里。")
 };
 const groups=[
-{sec:T("Ministries","團契事工","团契事工"),n:T("Sisters' Fellowship","姐妹會","姐妹会"),s:"ministry",c:"#0D8FA3",ic:"🌸",d:T("Sisters' district · Bible study and fellowship","姊妹區 · 查經與團契","姊妹区 · 查经与团契"),joined:true},
+{sec:T("Ministries","團契事工","团契事工"),n:T("Sisters' Fellowship","姐妹會","姐妹会"),s:"ministry",c:"#0D8FA3",ic:"🌸",d:T("Sisters' district · Bible study and fellowship","姐妹區 · 查經與團契","姐妹区 · 查经与团契"),joined:true},
 {n:T("Sunday School","主日學","主日学"),s:"ministry",c:"#0D8FA3",ic:"📖",d:T("Children 9:00 / 11:00 AM · Adult classes","兒主 9:00 / 11:00 AM · 成人主日學","儿主 9:00 / 11:00 AM · 成人主日学"),joined:false},
 {n:T("AWANA","AWANA","AWANA"),s:"ministry",c:"#0D8FA3",ic:"🏅",d:T("Fri 8:00–9:30 PM · Deacon Yu Ting","週五 8:00–9:30 PM · 于艇執事","周五 8:00–9:30 PM · 于艇执事"),joined:false},
 {n:T("Youth Group","青少年團契","青少年团契"),s:"ministry",c:"#0D8FA3",ic:"🎸",d:T("Grades 6–12 · Fri 7:30 PM","6–12 年級 · 週五 7:30 PM","6–12 年级 · 周五 7:30 PM"),joined:false},
@@ -280,10 +281,10 @@ note:T("Please keep praying for Sunday school, baptism class, and advanced class
 const ministries={
 title:T("Ministries","團契事工","团契事工"),sub:T("Fellowships named in this Sunday's bulletin · Dec 13, 2026","本主日週報提到的團契 · 2026 年 12 月 13 日","本主日周报提到的团契 · 2026 年 12 月 13 日"),
 items:[
-{ic:"🌸",c:"#0D8FA3",t:T("Sisters' Fellowship · Hannah Group","姐妹會 · 姊妹區哈拿組","姐妹会 · 姊妹区哈拿组"),p:T("Tue 10:15 AM–12:00 PM · Mrs. Liping Zhang","週二 10:15 AM–12:00 PM · 張利萍師母","周二 10:15 AM–12:00 PM · 张利萍师母")},
-{ic:"🏅",c:"#0D8FA3",t:T("AWANA","AWANA","AWANA"),p:T("Fri 8:00–9:30 PM · Deacon Yu Ting","週五 8:00–9:30 PM · 于艇執事","周五 8:00–9:30 PM · 于艇执事"),m:T("AWANA co-workers · Second Sunday afternoon monthly","Awana 同工小組 · 每月第二週主日下午","Awana 同工小组 · 每月第二周主日下午")},
-{ic:"🫖",c:"#0D8FA3",t:T("Cantonese Fellowship","粵語團契","粤语团契"),p:T("1st/2nd/4th Fri 7:00–9:30 PM","第 1/2/4 週五 7:00–9:30 PM","第 1/2/4 周五 7:00–9:30 PM")},
-{ic:"🎸",c:"#0F3A6B",t:T("Youth Ministry","青少年事工","青少年事工"),p:T("Elder Dean will oversee next-generation ministry full-time from February 1, 2027.","Dean 長老自 2027 年 2 月 1 日起全職負責下一代事工。","Dean 长老自 2027 年 2 月 1 日起全职负责下一代事工。"),m:T("Dec 20 English ministry Christmas potluck 12:30 · Parents of youth especially invited","12/20 英文部聖誕聚餐 12:30 · 特別邀請青少年的父母家庭出席","12/20 英文部圣诞聚餐 12:30 · 特别邀请青少年的父母家庭出席")}],
+{gid:0,ic:"🌸",c:"#0D8FA3",t:T("Sisters' Fellowship · Hannah Group","姐妹會 · 姐妹區哈拿組","姐妹会 · 姐妹区哈拿组"),p:T("Tue 10:15 AM–12:00 PM · Mrs. Liping Zhang","週二 10:15 AM–12:00 PM · 張利萍師母","周二 10:15 AM–12:00 PM · 张利萍师母")},
+{gid:2,ic:"🏅",c:"#0D8FA3",t:T("AWANA","AWANA","AWANA"),p:T("Fri 8:00–9:30 PM · Deacon Yu Ting","週五 8:00–9:30 PM · 于艇執事","周五 8:00–9:30 PM · 于艇执事"),m:T("AWANA co-workers · Second Sunday afternoon monthly","Awana 同工小組 · 每月第二週主日下午","Awana 同工小组 · 每月第二周主日下午")},
+{gid:11,ic:"🫖",c:"#0D8FA3",t:T("Cantonese Fellowship","粵語團契","粤语团契"),p:T("1st/2nd/4th Fri 7:00–9:30 PM","第 1/2/4 週五 7:00–9:30 PM","第 1/2/4 周五 7:00–9:30 PM")},
+{gid:3,ic:"🎸",c:"#0F3A6B",t:T("Youth Ministry","青少年事工","青少年事工"),p:T("Elder Dean will oversee next-generation ministry full-time from February 1, 2027.","Dean 長老自 2027 年 2 月 1 日起全職負責下一代事工。","Dean 长老自 2027 年 2 月 1 日起全职负责下一代事工。"),m:T("Dec 20 English ministry Christmas potluck 12:30 · Parents of youth especially invited","12/20 英文部聖誕聚餐 12:30 · 特別邀請青少年的父母家庭出席","12/20 英文部圣诞聚餐 12:30 · 特别邀请青少年的父母家庭出席")}],
 note:T("Joining a ministry adds its scope: you receive its messages, and only its members see ministry-only posts.","加入事工即加入其範圍：您會收到它的訊息，只有成員看得到事工專屬內容。","加入事工即加入其范围：您会收到它的消息，只有成员看得到事工专属内容。")
 };
 const sunday={
@@ -303,11 +304,9 @@ const me={
 title:T("Me","我的","我的"),sub:T("Your membership, language, and privacy choices.","您的會籍、語言與隱私選擇。","您的会籍、语言与隐私选择。"),
 name:T("Church member","教會會友","教会会友"),member:T("HOC6 · member","基督六家 · 會友","基督六家 · 会友"),
 scopes:T("My scopes","我的範圍","我的范围"),
-scopeRows:[
-[T("Whole church","全教會","全教会"),T("Church","教會","教会"),"b-church"],
-[T("Sisters' Fellowship","姐妹會","姐妹会"),T("Ministry","事工","事工"),"b-ministry"],
-[T("Canaan Cell Group","迦南小組","迦南小组"),T("Cell group","小組","小组"),"b-cell"],
-[T("Personal notes and agent","個人筆記與助手","个人笔记与助手"),T("Only me","只有我","只有我"),"b-personal"]],
+scopeWhole:T("Whole church","全教會","全教会"),
+scopePersonal:T("Personal notes and agent","個人筆記與助手","个人笔记与助手"),
+scopeOnlyMe:T("Only me","只有我","只有我"),
 language:T("Language","語言","语言"),
 langNote:T("All content follows your language setting: English, Traditional Chinese, or Simplified Chinese.","所有內容依您的語言設定顯示：英文、繁體中文或簡體中文。","所有内容依您的语言设定显示：英文、繁体中文或简体中文。"),
 agentSect:T("Optional AI agent","可選 AI 助手","可选 AI 助手"),
@@ -379,7 +378,7 @@ ${g.sec?`<div class="sect">${L(g.sec)}</div>`:""}
 <h3 style="margin-top:4px">${L(g.n)}</h3><p>${L(g.d)}</p></div>
 <button class="join ${g.joined?"joined":""}" onclick="toggleJoin(${i})">${g.joined?I[lang].joined:I[lang].join}</button></div>`).join("");
 }
-function toggleJoin(i){groups[i].joined=!groups[i].joined;renderGroups();}
+function toggleJoin(i){groups[i].joined=!groups[i].joined;renderGroups();renderMinistries();renderMe();}
 function renderFeed(){
 document.getElementById("feed").innerHTML=posts
 .filter(p=>filter==="all"||p.s===filter)
@@ -461,7 +460,7 @@ document.getElementById("minBody").innerHTML=`${backBtn()}
 ministries.items.map(m=>`<div class="card row"><div class="ava" style="background:${m.c}">${m.ic}</div>
 <div class="grow"><span class="badge b-ministry">${L(badgeTxt.ministry)}</span>
 <h3>${L(m.t)}</h3><p>${L(m.p)}</p>${m.m?`<div class="meta">${L(m.m)}</div>`:""}</div>
-<button class="join" onclick="toggleJoinBtn(this)">${I[lang].join}</button></div>`).join("")+
+<button class="join ${groups[m.gid].joined?"joined":""}" onclick="toggleJoin(${m.gid})">${groups[m.gid].joined?I[lang].joined:I[lang].join}</button></div>`).join("")+
 `<p class="note">${L(ministries.note)}</p>`;
 }
 function renderEvents(){
@@ -489,6 +488,11 @@ school.items.map(x=>`<div class="card"><span class="badge b-ministry">${L(x.badg
 <div class="meta">${L(school.teacher)}: ${L(x.who)}</div></div>`).join("")+
 `<p class="note">${L(school.note)}</p>`;
 }
+function myScopeRows(){
+const rows=[[me.scopeWhole,scopeBadgeTxt.church,"b-church"]];
+groups.filter(g=>g.joined).forEach(g=>rows.push([g.n,scopeBadgeTxt[g.s],badgeCls[g.s]]));
+rows.push([me.scopePersonal,me.scopeOnlyMe,"b-personal"]);
+return rows;}
 function renderMe(){
 document.getElementById("meBody").innerHTML=`
 <div class="greet">${L(me.title)}</div><div class="greet2">${L(me.sub)}</div>
@@ -500,7 +504,7 @@ ${agentOn?`<div class="card" style="border:1.5px solid #0D8FA3">
 <h3>${L(me.weekTitle)}</h3><p>${L(me.weekBody)}</p>
 <div class="meta">${L(me.weekMeta)}</div></div>`:""}
 <div class="sect">${L(me.scopes)}</div>
-<div class="card" style="padding:4px 15px">${me.scopeRows.map(r=>
+<div class="card" style="padding:4px 15px">${myScopeRows().map(r=>
 `<div class="scope-line"><span>${L(r[0])}</span><span class="badge ${r[2]}">${L(r[1])}</span></div>`).join("")}</div>
 <div class="sect">${L(me.language)}</div>
 <div class="card"><b style="font-size:15px">English · 繁體中文 · 简体中文</b>
@@ -560,8 +564,6 @@ function copyText(t){
 if(navigator.clipboard&&navigator.clipboard.writeText){
 navigator.clipboard.writeText(t).then(()=>toast(I[lang].copied+" · "+t)).catch(()=>toast(t));
 }else toast(t);}
-function toggleJoinBtn(b){b.classList.toggle("joined");
-b.textContent=b.classList.contains("joined")?I[lang].joined:I[lang].join;}
 function toggleRemind(b){b.classList.toggle("joined");
 b.textContent=b.classList.contains("joined")?L(events.reminded):L(events.remind);}
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
