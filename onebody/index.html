@@ -102,7 +102,7 @@ footer{margin-top:18px;font-size:12px;color:#9aa7b1;text-align:center;line-heigh
 </div>
 <div class="screens">
 <section class="screen on" id="scr-home">
-<div class="greet" data-i="greet">Peace, brothers and sisters</div>
+<div class="greet" style="font-size:20px" data-i="greet">Peace, brothers and sisters</div>
 <div class="greet2" data-i="greet2">Here is what is happening in your church family this week.</div>
 <div class="grid" id="iconGrid"></div>
 <div class="card" onclick="goScreen('bread')" style="cursor:pointer" id="homeBread"></div>
@@ -360,11 +360,15 @@ document.getElementById("iconGrid").innerHTML=gridItems.map((g,i)=>
 fitGridLabels();
 }
 function fitGridLabels(){
-document.querySelectorAll(".glab").forEach(el=>{
-let size=17;el.style.fontSize=size+"px";
-const avail=el.parentElement.clientWidth;
-while(el.scrollWidth>avail&&size>11){size-=0.5;el.style.fontSize=size+"px";}
-});
+// ONE uniform label size for all 12 (Ricky Dec 19, 2026): per-label
+// shrink made EN sizes inconsistent. Cap by language (EN 14.5 fits
+// "Fellowship", Chinese 16.5), shrink uniformly only if the longest
+// label still overflows a narrow phone.
+const els=[...document.querySelectorAll(".glab")];if(!els.length)return;
+let size=lang==="en"?14.5:16.5;
+els.forEach(el=>el.style.fontSize=size+"px");
+while(size>11&&els.some(el=>el.scrollWidth>el.parentElement.clientWidth)){
+size-=0.5;els.forEach(el=>el.style.fontSize=size+"px");}
 }
 window.addEventListener("resize",fitGridLabels);
 function renderHomeBread(){
