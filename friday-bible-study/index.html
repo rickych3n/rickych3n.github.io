@@ -1,31 +1,2610 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>週五查經</title>
-<meta name="description" content="基督六家迦南小組週五線上查經：詩歌、經文、查經問題，週五晚上 7:00（灣區時間）Zoom 線上聚會。">
-<meta property="og:title" content="週五查經｜基督六家迦南小組">
-<meta property="og:description" content="基督六家迦南小組週五線上查經：詩歌、經文、查經問題，週五晚上 7:00（灣區時間）Zoom 線上聚會。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://rickych3n.github.io/friday-bible-study/">
-<meta property="og:image" content="https://muse.ai/s/friday-bible-study-zt6xlxgxdxyxsxoxyxv/zJ5phe8LjjsAV6ciItBt1fLSLjlLW8QsEkB7bSn9MbI/assets/icon-512.png">
-<meta name="twitter:card" content="summary">
-<meta http-equiv="refresh" content="0; url=https://muse.ai/s/friday-bible-study-zt6xlxgxdxyxsxoxyxv/zJ5phe8LjjsAV6ciItBt1fLSLjlLW8QsEkB7bSn9MbI">
-<script>
-  window.location.replace("https://muse.ai/s/friday-bible-study-zt6xlxgxdxyxsxoxyxv/zJ5phe8LjjsAV6ciItBt1fLSLjlLW8QsEkB7bSn9MbI");
-</script>
-<style>
-  body { font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; text-align: center; padding: 3em 1em; color: #222; background: #fff; }
-  @media (prefers-color-scheme: dark) { body { color: #eee; background: #111; } a.btn { background: #2f6f4f; color: #fff; } }
-  h1 { font-size: 1.8em; margin-bottom: 0.4em; }
-  p { font-size: 1.1em; color: inherit; }
-  a.btn { display: inline-block; margin-top: 1.2em; padding: 1em 2.2em; font-size: 1.3em; background: #2e7d52; color: #fff; border-radius: 12px; text-decoration: none; }
-</style>
-</head>
-<body>
-  <h1>週五查經</h1>
-  <p>正在前往查經網站…</p>
-  <p><a class="btn" href="https://muse.ai/s/friday-bible-study-zt6xlxgxdxyxsxoxyxv/zJ5phe8LjjsAV6ciItBt1fLSLjlLW8QsEkB7bSn9MbI">點這裡前往週五查經</a></p>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0c4637" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="週五查經" />
+    <meta name="description" content="基督六家迦南小組週五線上查經：詩歌、經文、查經問題，週五晚上 7:00 Zoom 線上聚會" />
+    <meta property="og:title" content="週五查經｜基督六家迦南小組" />
+    <meta property="og:description" content="基督六家迦南小組週五線上查經：詩歌、經文、查經問題，週五晚上 7:00 Zoom 線上聚會" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rickych3n.github.io/friday-bible-study/" />
+    <meta property="og:image" content="https://rickych3n.github.io/friday-bible-study/assets/icon.svg" />
+    <script>
+      /* Apply the saved text size before first paint, so the page never flashes at the wrong size. */
+      (function () {
+        try {
+          var sizes = [17, 19, 21, 23, 25];
+          var idx = parseInt(localStorage.getItem('fridayFontSizeIndex'), 10);
+          if (isNaN(idx) || idx < 0 || idx >= sizes.length) idx = 1;
+          window.__fontIndex = idx;
+          document.documentElement.style.setProperty('--base-size', sizes[idx] + 'px');
+        } catch (e) { /* storage unavailable: fall back to the default 19px */ }
+      })();
+    </script>
+    <link rel="manifest" href="assets/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <link rel="apple-touch-icon" href="assets/icon.svg" />
+    <title>週五查經</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light dark;
+        --page: #f3f6f2;
+        --surface: #ffffff;
+        --surface-soft: #e8f0eb;
+        --ink: #17251f;
+        --muted: #4d5d55;
+        --line: #c7d3cc;
+        --brand: #145d4a;
+        --brand-strong: #0c4637;
+        --brand-ink: #ffffff;
+        --focus: #c17b21;
+        --shadow: 0 12px 34px rgba(24, 54, 42, 0.10);
+        --base-size: 19px;
+        --question-prefix: "第 ";
+        --question-suffix: " 題";
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page: #101713;
+          --surface: #18221d;
+          --surface-soft: #223229;
+          --ink: #f1f5f2;
+          --muted: #c2cec7;
+          --line: #3c5045;
+          --brand: #72c9a8;
+          --brand-strong: #8fdabb;
+          --brand-ink: #0d2b20;
+          --focus: #f1b45d;
+          --shadow: 0 14px 38px rgba(0, 0, 0, 0.26);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: var(--page);
+        color: var(--ink);
+        font-family: "Noto Sans TC", sans-serif;
+        font-size: var(--base-size);
+        line-height: 1.72;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input { font: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      button:focus-visible, a:focus-visible, input:focus-visible {
+        outline: 4px solid var(--focus);
+        outline-offset: 3px;
+      }
+
+      .language-bar {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        padding: max(12px, env(safe-area-inset-top)) 18px 12px;
+      }
+      .language-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+      .language-label {
+        color: var(--muted);
+        font-size: .86em;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .language-options {
+        display: flex;
+        gap: 8px;
+      }
+      .language-button {
+        min-height: 52px;
+        border: 2px solid var(--line);
+        border-radius: 9px;
+        padding: 9px 18px;
+        background: var(--surface);
+        color: var(--ink);
+        font-weight: 800;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .language-button:hover { border-color: var(--brand); color: var(--brand-strong); }
+      .language-button[aria-pressed="true"] {
+        border-color: var(--brand-strong);
+        background: var(--brand-strong);
+        color: var(--brand-ink);
+      }
+
+      .today-bar {
+        background: var(--brand-strong);
+        color: var(--brand-ink);
+        padding: max(9px, env(safe-area-inset-top)) 18px 9px;
+        text-align: center;
+        font-size: .9em;
+        font-weight: 700;
+      }
+      .today-bar p { max-width: 1120px; margin: 0 auto; }
+      .toolbar {
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        border-bottom: 1px solid var(--line);
+        padding: 10px 18px;
+      }
+      .toolbar-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      nav {
+        display: flex;
+        gap: 4px;
+        min-width: 0;
+      }
+      .nav-link {
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 700;
+        min-height: 52px;
+        padding: 11px 18px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+      }
+      .nav-link[aria-current="page"] { background: var(--surface-soft); color: var(--brand-strong); }
+      .font-tools {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 0 0 auto;
+      }
+      .font-tools span {
+        color: var(--muted);
+        font-size: .78em;
+        font-weight: 600;
+        margin-right: 3px;
+      }
+      .font-button {
+        width: 48px;
+        height: 48px;
+        border: 2px solid var(--line);
+        border-radius: 50%;
+        background: var(--surface);
+        color: var(--ink);
+        font-weight: 800;
+        cursor: pointer;
+        white-space: nowrap;
+        line-height: 1;
+      }
+      .font-button:hover { border-color: var(--brand); color: var(--brand-strong); }
+      .font-button:disabled { opacity: .45; cursor: default; }
+      .font-button:disabled:hover { border-color: var(--line); color: var(--ink); }
+      .language-inner { flex-wrap: wrap; }
+
+      main { max-width: 1120px; margin: 0 auto; padding: 54px 28px 72px; }
+      .intro {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .week-panel {
+        background: var(--surface);
+        border-top: 8px solid var(--brand);
+        box-shadow: var(--shadow);
+        border-radius: 14px;
+        padding: clamp(28px, 5vw, 54px);
+      }
+      .section-label {
+        display: block;
+        position: sticky;
+        top: 0;
+        z-index: 15;
+        background: var(--surface);
+        color: var(--ink);
+        font-size: .82em;
+        font-weight: 700;
+        line-height: 1.35;
+        border-left: 3px solid var(--brand);
+        border-bottom: 1px solid var(--line);
+        padding: 2px 10px 3px 9px;
+        margin: 0 0 10px;
+      }
+      h1, h2 { font-family: "Noto Serif TC", serif; line-height: 1.28; margin-top: 0; }
+      h1 { font-size: clamp(2rem, 5vw, 3.45rem); margin-bottom: 20px; letter-spacing: .02em; }
+      h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: 12px; }
+      .week-panel p { margin: 0; max-width: 38rem; color: var(--muted); }
+      .quiet-rule { width: 76px; height: 4px; border-radius: 999px; background: var(--brand); margin: 28px 0; }
+      .event-lede { font-size: 1.12em; }
+      .event-lede strong { color: var(--ink); }
+      .week-panel .event-note { margin-top: 16px; }
+
+      .meeting-panel {
+        background: var(--brand-strong);
+        color: var(--brand-ink);
+        border-radius: 14px;
+        padding: 30px clamp(24px, 4vw, 42px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, .72fr);
+        gap: 28px;
+        align-items: center;
+        box-shadow: var(--shadow);
+      }
+      .meeting-panel h2 { color: var(--brand-ink); margin-bottom: 8px; }
+      .meeting-panel p { margin: 0; opacity: .94; }
+      .meeting-time { font-size: 1.02em; font-weight: 600; }
+      .meeting-time + .meeting-time { margin-top: 5px; }
+      .meeting-time strong { color: var(--brand-ink); }
+      .meeting-details { margin-top: 9px; font-weight: 700; }
+      .meeting-action { text-align: center; }
+      .zoom-button {
+        width: 100%;
+        min-height: 74px;
+        border: 3px solid color-mix(in srgb, var(--brand-ink) 42%, transparent);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--brand-strong);
+        font-weight: 800;
+        font-size: 1.18em;
+        line-height: 1.35;
+        padding: 16px 20px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .zoom-button:hover { background: var(--surface-soft); }
+      .join-note { display: block; margin-top: 12px; font-size: .94em; font-weight: 700; }
+
+      main > [hidden] { display: none !important; }
+      .guide-entry {
+        min-height: 76px;
+        border: 3px solid var(--brand-strong);
+        border-radius: 12px;
+        padding: 18px 24px;
+        background: var(--surface);
+        color: var(--brand-strong);
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        text-decoration: none;
+        font-size: 1.16em;
+        font-weight: 800;
+        line-height: 1.4;
+      }
+      .guide-entry:hover { background: var(--surface-soft); }
+      .prayer-panel {
+        background: var(--surface);
+        border-top: 8px solid var(--brand);
+        box-shadow: var(--shadow);
+        border-radius: 14px;
+        padding: clamp(28px, 5vw, 44px);
+      }
+      .prayer-panel h2 { color: var(--brand-strong); margin-bottom: 10px; }
+      .prayer-text { margin: 0; max-width: 42rem; font-size: 1.15em; line-height: 1.8; }
+      .scripture-title-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px 18px;
+      }
+      .scripture-title-text { min-width: 0; }
+      .handout-link {
+        flex: 0 0 auto;
+        margin-left: auto;
+        padding: 6px 0 6px 10px;
+        font-family: "Noto Sans TC", sans-serif;
+        font-size: .6em;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--muted);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .handout-link:hover { color: var(--brand-strong); text-decoration: underline; }
+      .handout-link-row {
+        float: right;
+        font-size: .78em;
+        margin-left: 12px;
+        padding: 2px 0;
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 56px;
+        padding: 10px 22px;
+        border: 2px solid var(--brand-strong);
+        border-radius: 9px;
+        background: var(--surface);
+        color: var(--brand-strong);
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .back-link:hover { background: var(--brand-strong); color: var(--brand-ink); }
+      .back-link-bottom { margin-top: 34px; }
+      .guide-lede { font-size: 1.1em; max-width: 42rem; margin: 0; }
+      .guide-block {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: clamp(24px, 4vw, 40px);
+        margin-top: 28px;
+      }
+      .guide-block.device-block { border-top: 8px solid var(--brand); }
+      .guide-block h2 { margin-bottom: 6px; }
+      .guide-steps { list-style: none; margin: 6px 0 0; padding: 0; counter-reset: guide-step; }
+      .guide-steps li {
+        counter-increment: guide-step;
+        position: relative;
+        padding: 17px 0 17px 66px;
+        border-top: 1px solid var(--line);
+      }
+      .guide-steps li:first-child { border-top: 0; }
+      .guide-steps li::before {
+        content: counter(guide-step);
+        position: absolute;
+        left: 0;
+        top: 13px;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--brand);
+        color: var(--brand-ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.08em;
+        line-height: 1;
+      }
+      .faq-item { padding: 18px 0; border-top: 1px solid var(--line); }
+      .faq-item:first-of-type { border-top: 0; padding-top: 6px; }
+      .faq-item h3 { margin: 0 0 6px; font-size: 1.08em; color: var(--brand-strong); }
+      .faq-item p { margin: 0; }
+
+      .content-section { scroll-margin-top: 10px; padding-top: 40px; }
+      .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
+      .section-title {
+        position: sticky;
+        top: 0;
+        z-index: 15;
+        font-family: "Noto Sans TC", sans-serif;
+        font-size: .84em;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--ink);
+        background: var(--page);
+        border-left: 3px solid var(--brand);
+        border-bottom: 1px solid var(--line);
+        padding: 2px 10px 3px 9px;
+        margin: 0 0 10px;
+      }
+      .section-heading p { margin: 0; color: var(--muted); }
+      .schedule-panel {
+        overflow: hidden;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+      .schedule-month {
+        margin: 0;
+        padding: 7px 24px;
+        background: transparent;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink);
+        font-size: .84em;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+      .schedule-list { list-style: none; margin: 0; padding: 0; }
+      .schedule-item {
+        display: grid;
+        grid-template-columns: 105px minmax(0, 1fr) auto;
+        gap: 22px;
+        align-items: center;
+        min-height: 82px;
+        padding: 16px 24px;
+        border-top: 1px solid var(--line);
+      }
+      .schedule-item:first-child { border-top: 0; }
+      .schedule-item.is-current { background: var(--surface-soft); }
+      .schedule-date { font-weight: 800; color: var(--brand-strong); }
+      .schedule-topic { min-width: 0; }
+      .schedule-topic strong { display: block; line-height: 1.5; }
+      .schedule-leader { display: block; color: var(--muted); font-size: .9em; }
+      .schedule-item.has-content { display: block; padding: 0; }
+      .schedule-item-main {
+        display: grid;
+        grid-template-columns: 105px minmax(0, 1fr) auto;
+        gap: 22px;
+        align-items: center;
+        min-height: 82px;
+        padding: 12px 24px;
+      }
+      .study-toggle {
+        width: 100%;
+        min-height: 70px;
+        border: 2px solid var(--brand);
+        border-radius: 10px;
+        padding: 10px 14px 10px 18px;
+        background: var(--surface);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        text-align: left;
+        cursor: pointer;
+      }
+      .study-toggle:hover { background: var(--surface-soft); }
+      .study-toggle-copy { display: block; min-width: 0; }
+      .study-toggle-title { display: block; color: var(--brand-strong); font-size: 1.05em; line-height: 1.45; }
+      .study-toggle-hint { display: block; margin-top: 3px; color: var(--brand-strong); font-size: .82em; font-weight: 700; }
+      .home-week-heading { margin: 0; }
+      .home-study-toggle { min-height: 118px; padding: 18px 20px 18px 24px; }
+      .home-week-title {
+        font-family: "Noto Serif TC", serif;
+        font-size: clamp(2rem, 5vw, 3.45rem);
+        line-height: 1.28;
+        letter-spacing: .02em;
+      }
+      .home-study-toggle .schedule-leader { margin-top: 8px; font-family: "Noto Sans TC", sans-serif; font-size: .48em; }
+      .home-study-toggle .study-toggle-hint { margin-top: 7px; font-family: "Noto Sans TC", sans-serif; font-size: .42em; }
+      .home-week-leader { font-size: 1.05em; }
+      .week-panel .home-week-leader { margin-top: 12px; }
+      .home-week-study { margin-top: 24px; }
+      .home-week-study[hidden] { display: none; }
+      .week-panel .home-week-study p { max-width: none; }
+      .week-photo {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 760px;
+        margin: 0 auto 24px;
+        border-radius: 10px;
+      }
+      .study-toggle-icon {
+        flex: 0 0 auto;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--brand);
+        color: var(--brand-ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .study-toggle-icon::before,
+      .study-toggle-icon::after {
+        content: "";
+        position: absolute;
+        inset: 50% auto auto 50%;
+        width: 20px;
+        height: 3px;
+        border-radius: 999px;
+        background: currentColor;
+        transform: translate(-50%, -50%);
+      }
+      .study-toggle-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+      .study-toggle[aria-expanded="true"] .study-toggle-icon { transform: rotate(45deg); }
+      /* ---- Simplified week format: plain title/leader + ONE centered handout button (standard for new weeks; first used 11/20) ---- */
+      .direct-handout-title {
+        display: block;
+        color: var(--brand-strong);
+        font-size: 1.05em;
+        line-height: 1.45;
+      }
+      .direct-handout-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 76px;
+        margin-top: 14px;
+        border: 3px solid var(--brand-strong);
+        border-radius: 12px;
+        padding: 14px 18px;
+        background: var(--brand-strong);
+        color: var(--brand-ink);
+        font-size: 1.05em;
+        font-weight: 800;
+        line-height: 1.45;
+        text-align: center;
+        text-decoration: none;
+      }
+      .direct-handout-button:hover { background: var(--brand); border-color: var(--brand); }
+      .week-songs { margin-top: 22px; }
+      .week-songs-title {
+        margin: 0 0 12px;
+        color: var(--brand-strong);
+        font-family: "Noto Serif TC", serif;
+        font-size: 1.05em;
+        line-height: 1.4;
+      }
+      .week-songs .song-grid { gap: 14px; }
+      .schedule-topic .week-songs { margin-top: 12px; }
+      /* 12/18 expanded study: songs full-width, stacked one per row (desktop and phone) */
+      .song-grid.song-grid-stacked { grid-template-columns: 1fr; }
+      .week-study .direct-handout-button { margin-top: 28px; }
+      .week-study { border-top: 1px solid var(--line); padding: 24px; background: var(--page); }
+      .week-study[hidden] { display: none; }
+      .week-study .study-shell { max-width: 960px; margin: 0 auto; }
+      .current-mark {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--brand);
+        color: var(--brand-ink);
+        font-size: .76em;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .empty-state {
+        border: 2px dashed var(--line);
+        border-radius: 12px;
+        padding: 38px 30px;
+        background: color-mix(in srgb, var(--surface) 58%, transparent);
+      }
+      .empty-state strong { display: block; font-size: 1.08em; margin-bottom: 5px; }
+      .empty-state p { color: var(--muted); margin: 0; }
+
+      .study-shell {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .study-header {
+        padding: clamp(28px, 5vw, 48px);
+        background: var(--surface-soft);
+        border-bottom: 1px solid var(--line);
+      }
+      .study-status {
+        display: inline-block;
+        margin: 0 0 12px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: var(--brand);
+        color: var(--brand-ink);
+        font-size: .78em;
+        font-weight: 800;
+      }
+      .study-header h2 { margin-bottom: 8px; }
+      .study-meta { margin: 0; color: var(--muted); font-weight: 600; }
+      .original-file-action { margin-top: 22px; }
+      .original-file-link {
+        min-height: 58px;
+        border: 2px solid var(--brand-strong);
+        border-radius: 9px;
+        padding: 12px 20px;
+        background: var(--brand-strong);
+        color: var(--brand-ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        text-decoration: none;
+        font-weight: 800;
+      }
+      .original-file-link:hover { background: var(--brand); border-color: var(--brand); }
+      .study-body { padding: clamp(24px, 5vw, 48px); }
+      .study-block + .study-block {
+        margin-top: clamp(42px, 7vw, 72px);
+        padding-top: clamp(34px, 5vw, 50px);
+        border-top: 1px solid var(--line);
+      }
+      .study-block h3 {
+        margin: 0 0 20px;
+        color: var(--brand-strong);
+        font-family: "Noto Serif TC", serif;
+        font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+        line-height: 1.35;
+      }
+      .article-source { color: var(--muted); font-size: .92em; }
+      .article-subhead {
+        margin: 32px 0 12px;
+        color: var(--brand-strong);
+        font-family: "Noto Serif TC", serif;
+        font-size: 1.14em;
+        line-height: 1.45;
+      }
+      .study-block p { margin: 0 0 1em; }
+      .study-block p:last-child { margin-bottom: 0; }
+      .song-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .series-links { margin-top: 18px; max-width: 720px; }
+      .song-card { min-width: 0; }
+      .song-link {
+        min-height: 78px;
+        width: 100%;
+        padding: 18px 22px;
+        border: 3px solid var(--brand-strong);
+        border-radius: 10px;
+        background: var(--brand-strong);
+        color: var(--brand-ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        text-decoration: none;
+        font-size: 1.08em;
+        font-weight: 800;
+        line-height: 1.45;
+      }
+      .song-link:hover { background: var(--brand); border-color: var(--brand); }
+      .song-title { display: block; font-size: 1.1em; font-weight: 800; line-height: 1.45; }
+      .song-note { margin: 10px 2px 0; color: var(--muted); }
+      .song-source { display: block; font-size: .92em; font-weight: 600; line-height: 1.55; }
+      .song-desc { display: block; font-size: .9em; font-weight: 500; line-height: 1.65; margin-top: 2px; }
+      .scripture {
+        margin: 0;
+        padding: clamp(22px, 4vw, 34px);
+        border-left: 5px solid var(--brand);
+        background: var(--surface-soft);
+      }
+      .scripture p { margin: 0 0 .62em; }
+      .scripture p:last-child { margin-bottom: 0; }
+      .question-list { list-style: none; margin: 0; padding: 0; counter-reset: study-question; }
+      .question-item {
+        counter-increment: study-question;
+        padding: 30px 0;
+        border-top: 1px solid var(--line);
+      }
+      .question-item:first-child { padding-top: 0; border-top: 0; }
+      .question-item:last-child { padding-bottom: 0; }
+      .question-item h4 {
+        margin: 0 0 14px;
+        font-family: "Noto Serif TC", serif;
+        font-size: 1.12em;
+      }
+      .question-item h4::before { content: var(--question-prefix) counter(study-question) var(--question-suffix); }
+      .question-scripture {
+        margin: 0 0 16px;
+        padding: 16px 18px;
+        background: var(--surface-soft);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .qa-line { margin: 0 0 11px; }
+      .qa-line:last-child { margin-bottom: 0; }
+      .qa-label { color: var(--brand-strong); font-weight: 800; }
+      .answer-toggle,
+      .answers-toggle-all {
+        min-height: 56px;
+        border: 2px solid var(--brand-strong);
+        border-radius: 9px;
+        padding: 12px 20px;
+        background: var(--surface);
+        color: var(--brand-strong);
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .answer-toggle {
+        width: 100%;
+        margin: 5px 0 0;
+        text-align: center;
+      }
+      .answer-toggle:hover,
+      .answers-toggle-all:hover {
+        background: var(--brand-strong);
+        color: var(--brand-ink);
+      }
+      .answer-toggle[aria-expanded="true"] {
+        margin-bottom: 14px;
+        background: var(--brand-strong);
+        color: var(--brand-ink);
+      }
+      .answers-toolbar {
+        display: flex;
+        justify-content: flex-end;
+        margin: -6px 0 24px;
+      }
+      .answers-toggle-all {
+        min-width: min(100%, 260px);
+        background: var(--brand-strong);
+        color: var(--brand-ink);
+      }
+      .answers-toggle-all:hover { background: var(--brand); border-color: var(--brand); }
+      .answer-content[hidden] { display: none !important; }
+      .answer-content {
+        padding: 16px 18px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .question-item > .answer-content { margin-top: 0; }
+      .theme-panel > .answer-content { margin-top: 0; }
+      .theme-panel {
+        padding: 22px 24px;
+        background: var(--surface-soft);
+      }
+      .application-list { margin: 0; padding-left: 1.45em; }
+      .application-list li { padding-left: .35em; margin-bottom: 16px; }
+      .application-list li:last-child { margin-bottom: 0; }
+
+/* ---- 11/6 chain-reference (串珠逐節釋經, direct display) ---- */
+      .study-block h3.chain-title {
+        position: sticky;
+        top: 0;
+        z-index: 15;
+        font-family: "Noto Sans TC", sans-serif;
+        font-size: .84em;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--ink);
+        background: var(--surface);
+        border-left: 3px solid var(--brand);
+        border-bottom: 1px solid var(--line);
+        padding: 2px 10px 3px 9px;
+        margin: 0 0 14px;
+      }
+      .chain-verse {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px 18px 12px;
+        margin: 0 0 16px;
+        background: var(--surface);
+      }
+      .chain-verse-top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+      .chain-vnum {
+        background: var(--brand-strong);
+        color: var(--brand-ink);
+        border-radius: 8px;
+        padding: 2px 10px;
+        font-size: .82em;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .chain-section p.chain-verse-text {
+        font-family: "Noto Serif TC", serif;
+        font-size: 1.12em;
+        line-height: 1.95;
+        font-weight: 600;
+        margin: 0;
+      }
+      .chain-section p.chain-lead { color: var(--muted); margin: 10px 0 2px; }
+      .chain-bead { padding: 14px 0 12px; }
+      .chain-verse-text + .chain-bead, .chain-lead + .chain-bead {
+        border-top: 1px dashed var(--line);
+        margin-top: 12px;
+      }
+      .chain-bead + .chain-bead { border-top: 1px solid var(--line); }
+      .chain-bead-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+      .chain-tag { font-size: .74em; font-weight: 800; border-radius: 6px; padding: 1px 9px; white-space: nowrap; line-height: 1.7; }
+      .chain-tag.core { background: var(--brand-strong); color: var(--brand-ink); }
+      .chain-tag.sub, .chain-tag.ctx { background: var(--surface-soft); color: var(--brand-strong); }
+      .chain-tag.tail { background: var(--brand); color: var(--brand-ink); }
+      .chain-bead-ref { font-weight: 800; }
+      .chain-bead-note { font-size: .78em; color: var(--muted); }
+      blockquote.chain-bead-text {
+        font-family: "Noto Serif TC", serif;
+        font-size: 1.02em;
+        line-height: 1.9;
+        font-weight: 600;
+        margin: 4px 0 8px;
+        padding: 10px 14px;
+        background: var(--surface-soft);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .chain-section p.chain-bead-inline {
+        font-family: "Noto Serif TC", serif;
+        font-size: .96em;
+        line-height: 1.85;
+        font-weight: 600;
+        margin: 2px 0 6px;
+      }
+      .chain-section p.chain-note { margin: 6px 0 2px; }
+      .chain-note-label { font-weight: 800; color: var(--brand-strong); }
+      .chain-section p.chain-qmap {
+        margin: 12px 2px 2px;
+        font-size: .8em;
+        line-height: 1.9;
+        color: var(--muted);
+      }
+      .chain-summary {
+        margin-top: 26px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface-soft);
+        padding: 20px 18px 14px;
+      }
+      .chain-section p.chain-summary-title {
+        font-family: "Noto Serif TC", serif;
+        font-size: 1.12em;
+        font-weight: 700;
+        color: var(--brand-strong);
+        margin: 0 0 10px;
+      }
+      .chain-section p.chain-summary-text {
+        font-family: "Noto Serif TC", serif;
+        font-size: 1em;
+        line-height: 2;
+        font-weight: 600;
+        margin: 0 0 8px;
+      }
+      @media (max-width: 760px) {
+        .chain-verse { padding: 16px 14px 10px; }
+      }
+      @media print {
+        .chain-title { position: static; }
+      }
+      .search-box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 24px;
+      }
+      .search-label { display: block; font-weight: 700; margin-bottom: 9px; }
+      .search-row { display: flex; gap: 10px; }
+      .search-input {
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 58px;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 16px;
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .search-input::placeholder { color: var(--muted); opacity: .9; }
+      .search-button {
+        min-height: 58px;
+        border: 0;
+        border-radius: 8px;
+        padding: 10px 26px;
+        background: var(--brand);
+        color: var(--brand-ink);
+        font-weight: 800;
+        cursor: pointer;
+      }
+      #search-result { margin-top: 18px; }
+      .result-summary { margin: 0 0 10px; font-weight: 700; }
+      .result-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      .result-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .result-list time { display: inline-block; min-width: 72px; color: var(--brand-strong); font-weight: 800; }
+      .result-list span { color: var(--muted); }
+      .search-hint { margin: 12px 0 0; color: var(--muted); font-size: .88em; }
+      .contact-panel {
+        background: var(--surface-soft);
+        border-top: 6px solid var(--brand);
+        border-radius: 12px;
+        padding: clamp(26px, 4vw, 40px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, .55fr);
+        gap: 28px;
+        align-items: center;
+        box-shadow: var(--shadow);
+      }
+      .contact-panel p { margin: 0; color: var(--muted); max-width: 36rem; }
+      .contact-button {
+        min-height: 74px;
+        width: 100%;
+        border: 3px solid var(--brand-strong);
+        border-radius: 10px;
+        padding: 16px 22px;
+        background: var(--brand-strong);
+        color: var(--brand-ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        text-decoration: none;
+        font-size: 1.12em;
+        font-weight: 800;
+        line-height: 1.4;
+      }
+      .contact-button:hover { background: var(--brand); border-color: var(--brand); }
+      footer { margin-top: 76px; border-top: 1px solid var(--line); padding-top: 24px; color: var(--muted); font-size: .85em; }
+      .admin-entrance { display: block; margin-top: 20px; text-align: center; }
+      .admin-link {
+        display: inline-block;
+        min-height: 44px;
+        padding: 10px 24px;
+        color: var(--muted);
+        opacity: .72;
+        font-size: .85em;
+        text-decoration: none;
+      }
+      .admin-link:hover { color: var(--brand-strong); opacity: 1; text-decoration: underline; }
+
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+      }
+
+      @media (max-width: 760px) {
+        .toolbar { padding-inline: 10px; }
+        .toolbar-inner { align-items: stretch; gap: 9px; }
+        nav { overflow: visible; flex: 1 1 auto; }
+        .nav-link { padding: 10px 9px; min-height: 48px; font-size: .82em; flex: 1 1 0; justify-content: center; }
+        .font-tools span { display: none; }
+        .font-button { width: 46px; height: 46px; }
+        .font-button[data-size="reset"] { display: none; }
+        main { padding: 28px 16px 56px; }
+        .intro { gap: 18px; }
+        .week-panel { padding: 30px 24px; }
+        .prayer-panel { padding: 28px 18px; }
+        .meeting-panel { grid-template-columns: 1fr; gap: 22px; padding: 28px 24px; }
+        .meeting-action { text-align: left; }
+        .join-note { text-align: center; }
+        .content-section { padding-top: 34px; scroll-margin-top: 10px; }
+        .section-heading { display: block; }
+        .schedule-month { padding: 6px 18px; }
+        .schedule-item {
+          grid-template-columns: 78px minmax(0, 1fr);
+          gap: 12px 14px;
+          align-items: start;
+          padding: 17px 18px;
+        }
+        .schedule-item.has-content { padding: 0; }
+        .schedule-item-main {
+          grid-template-columns: 64px minmax(0, 1fr);
+          gap: 12px;
+          align-items: start;
+          padding: 16px 14px;
+        }
+        .study-toggle { min-height: 82px; padding: 11px 10px 11px 14px; gap: 10px; }
+        .direct-handout-button { min-height: 82px; padding: 12px 14px; }
+        .study-toggle-icon { width: 42px; height: 42px; }
+        .week-study { padding: 18px 10px 24px; }
+        .week-study .study-header, .week-study .study-body { padding-inline: 18px; }
+        .current-mark { grid-column: 2; justify-self: start; }
+        .empty-state, .search-box { padding: 24px 20px; }
+        .study-header, .study-body { padding: 26px 22px; }
+        .song-grid { grid-template-columns: 1fr; gap: 30px; }
+        .scripture { padding: 20px 18px; }
+        .question-item { padding: 26px 0; }
+        .question-scripture, .theme-panel { padding: 16px; }
+        .search-row { flex-direction: column; }
+        .search-button { width: 100%; }
+        .contact-panel { grid-template-columns: 1fr; gap: 22px; padding: 28px 22px; }
+      }
+
+      @media (max-width: 440px) {
+        body { font-size: min(var(--base-size), 22px); }
+        .language-bar { padding-inline: 10px; }
+        .language-inner { align-items: stretch; flex-direction: column; gap: 7px; }
+        .language-label { text-align: center; }
+        .language-options { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .language-button { min-height: 54px; padding-inline: 6px; font-size: .88em; }
+        .toolbar-inner { flex-direction: column-reverse; }
+        .font-tools { justify-content: flex-end; }
+        .font-tools span { display: inline; }
+        .font-button[data-size="reset"] { display: inline-block; }
+        nav { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+        .nav-link { font-size: .82em; }
+        #nav-bible-link { grid-column: 1 / -1; }
+        #contact { scroll-margin-top: 10px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      @media print {
+        .section-title, .section-label { position: static; }
+        .language-bar, .toolbar, .today-bar, .meeting-panel, .guide-entry, .prayer-panel, .handout-link, .back-link, #search, .video-frame, .answer-toggle, .answers-toolbar, .admin-entrance { display: none !important; }
+        .answer-content[hidden] { display: block !important; }
+        .answer-content { border: 0; padding: 0; background: #fff; }
+        .study-toggle { border: 0; padding: 0; }
+        .study-toggle-icon, .study-toggle-hint { display: none; }
+        .week-study[hidden] { display: block; }
+        .week-study { border: 0; padding: 20px 0 0; background: #fff; }
+        body { background: #fff; color: #000; font-size: 14pt; }
+        main { max-width: none; padding: 0; }
+        .intro { display: block; }
+        .week-panel, .study-shell { box-shadow: none; border: 0; padding: 0; }
+        .study-header, .study-body { padding: 0; background: #fff; }
+        .study-header { border-bottom: 2px solid #000; padding-bottom: 18px; }
+        .song-grid { grid-template-columns: 1fr 1fr; }
+        .song-link { color: #000; background: #fff; border-color: #000; }
+        .study-block + .study-block { break-before: auto; }
+        .question-item { break-inside: avoid; }
+        .content-section { padding-top: 32px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="language-bar">
+      <div class="language-inner" aria-label="Language selection">
+        <span class="language-label" data-no-i18n>語言 / 语言 / Language</span>
+        <div class="language-options" data-no-i18n>
+          <button class="language-button" type="button" data-lang="zh-Hant" aria-pressed="true">繁體中文</button>
+          <button class="language-button" type="button" data-lang="zh-Hans" aria-pressed="false">简体中文</button>
+          <button class="language-button" type="button" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <div class="font-tools" aria-label="字體大小">
+          <span>字體</span>
+          <button class="font-button" type="button" data-size="down" aria-label="縮小字體">A−</button>
+          <button class="font-button" type="button" data-size="reset" aria-label="恢復預設字體">A</button>
+          <button class="font-button" type="button" data-size="up" aria-label="放大字體">A+</button>
+        </div>
+      </div>
+    </div>
+    <div class="today-bar" aria-label="今天日期">
+      <p id="today-date">今天日期</p>
+    </div>
+    <header class="toolbar">
+      <div class="toolbar-inner">
+        <nav aria-label="主要導覽">
+          <a class="nav-link" id="nav-bible-link" href="https://www.bible.com/versions/40-CNV-" target="_blank" rel="noopener">閱讀聖經</a>
+          <a class="nav-link" href="#this-week" aria-current="page">本週公告</a>
+          <a class="nav-link" href="#calendar">查經週曆</a>
+          <a class="nav-link" href="#search">搜尋</a>
+          <a class="nav-link" href="#contact">與我們聯繫</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HOSTED HANDOUT NOTE (for the 30-minute frontend sync):
+           Handouts live on GitHub Pages, not in this page. The script at the
+           bottom of this page holds a small HOSTED_HANDOUTS map
+           (week date -> { url, en, sc }). For each week in that map, it
+           adds one small, quiet 「📄 講義」 text link at the right end of
+           that week's scripture title row; the link opens the hosted page
+           in a new tab. Weeks not in the map get no link, and there is no
+           standalone handout button and no in-page handout view. A week
+           with no in-page study panel and no direct-handout button gets
+           the same link at the right end of its calendar row instead,
+           and 10/16's link sits on its 「相關經文」 heading. The featured
+           (current) week's homepage panel (.home-week-study) gets the
+           same link on its scripture title row as well. To roll out
+           another week, add one entry to HOSTED_HANDOUTS.
+           SIMPLIFIED FORMAT — STANDARD FOR NEW WEEKS (decided by Ricky
+           on Nov 22, 2026, after the 11/20 trial was approved; final
+           shape confirmed by Ricky the same day): a simplified week's
+           calendar row shows the title, scripture and leader as plain
+           text plus ONE centered button (data-direct-handout) that
+           opens the handout directly, with no in-page study panel;
+           the script registers that anchor for language-aware hrefs
+           instead of adding the small link. No trial badge, no note
+           text under the button, and no extra icon button — the one
+           button is the week's only clickable element. Weeks before 11/20 (10/9, 10/16, 10/23, 11/6) keep
+           their original full in-page panels unchanged — only new
+           weeks use this format, unless Ricky asks otherwise for a
+           specific week.
+           Language rule (trilingual handouts since 2026-12-13): 繁體
+           UI always links to the Traditional handout (url). English UI
+           links to the English handout (<date>-en.html) only when that
+           week's entry has en: true; 简体 UI links to the Simplified
+           handout (<date>-zh-cn.html) only when that week's entry has
+           sc: true; otherwise both still link to the Traditional
+           handout. When another language's handout is published for a
+           week, flip only that week's en/sc flag to true — no layout
+           logic changes. -->
+      <section class="intro" id="this-week" aria-labelledby="week-title">
+        <aside class="meeting-panel" aria-labelledby="meeting-title">
+          <div>
+            <h2 id="meeting-title">基督六家迦南小組線上聚會</h2>
+            <p class="meeting-time"><strong>聚會時間：</strong><span id="meeting-date-label">週五晚上 7:00（美國舊金山灣區時間）</span></p>
+            <p class="meeting-time" id="local-meeting-time" hidden><strong>您當地時間：</strong><span id="local-meeting-date-label"></span></p>
+            <p class="meeting-details">會議 ID：5105805511</p>
+          </div>
+          <div class="meeting-action">
+            <a class="zoom-button" href="https://zoom.us/j/5105805511" target="_blank" rel="noopener noreferrer">加入 Zoom 聚會</a>
+            <span class="join-note">開啟 Zoom 後，請輸入聚會密碼。</span>
+          </div>
+        </aside>
+        <a class="guide-entry" href="#zoom-guide">📱 如何用 Zoom 分享查經網頁</a>
+        <div class="week-panel">
+          <span class="section-label">基督六家迦南小組｜本週五・12 月 25 日</span>
+          <h1 class="home-week-heading" id="week-title">
+            <span class="home-week-title">聖誕節 - 聚會暫停一次</span>
+          </h1>
+        </div>
+        <section class="prayer-panel" id="prayer-today" aria-labelledby="prayer-title">
+          <h2 id="prayer-title">🙏 今日代禱</h2>
+          <p class="prayer-text">請大家繼續為姜大姐禱告——她恥骨骨裂，求主醫治、減輕她的疼痛，治療與復原都順利，也安慰她和家人。謝謝大家的代禱！</p>
+        </section>
+      </section>
+
+      <section class="content-section" id="calendar" aria-labelledby="calendar-title">
+        <h2 class="section-title" id="calendar-title">2026 Q4 小組查經週曆</h2>
+        <div class="section-heading">
+          <div>
+            <p>《馬太福音》系列。親愛的弟兄姊妹們，請踴躍參與！</p>
+            <div class="song-grid series-links" aria-label="馬太福音影片">
+              <div class="song-card">
+                <a class="song-link" href="https://youtu.be/AOZpAGO2DEo?si=pV57kDHtbxwv_sSk" target="_blank" rel="noopener noreferrer">馬太福音上集</a>
+              </div>
+              <div class="song-card">
+                <a class="song-link" href="https://youtu.be/qN7lWSE2rFU?si=-nDWkJAYda0uRY_J" target="_blank" rel="noopener noreferrer">馬太福音下集</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="schedule-panel">
+          <h3 class="schedule-month">十月</h3>
+          <ol class="schedule-list">
+            <li class="schedule-item has-content" data-search="10/9 10月9日 責備與邀請 太11:20–30 馬太福音11:20–30 淑芬師母 歷史資料">
+              <div class="schedule-item-main">
+                <time class="schedule-date" datetime="2026-10-09">10/9</time>
+                <div class="schedule-topic">
+                  <button class="study-toggle" type="button" aria-expanded="false" aria-controls="oct9-study">
+                    <span class="study-toggle-copy">
+                      <strong class="study-toggle-title">責備與邀請</strong>
+                      <span class="schedule-leader">太 11:20–30｜帶領人：淑芬師母</span>
+                      <span class="study-toggle-hint">點擊展開完整查經內容</span>
+                    </span>
+                    <span class="study-toggle-icon" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="week-study" id="oct9-study" hidden>
+                <article class="study-shell">
+                  <header class="study-header">
+                    <span class="study-status">已完成｜歷史資料</span>
+                    <h2 id="oct9-title">10/9 查經｜責備與邀請</h2>
+                    <p class="study-meta">馬太福音 11:20–30｜帶領人：淑芬師母</p>
+                  </header>
+
+                  <div class="study-body">
+                    <section class="study-block" aria-labelledby="oct9-intro-title">
+                      <h3 id="oct9-intro-title">引言</h3>
+                      <p>你認為親眼看見一個非常明顯的神蹟，人們就一定相信神嗎？今天這段經文很特別：有些人看見了神蹟，卻不悔改；有些人卻像「嬰孩」一樣接受神的啟示；還有那些「勞苦擔重擔的人」，被耶穌邀請到祂那裡得安息。</p>
+                    </section>
+
+                    <section class="study-block" aria-labelledby="oct9-scripture-title">
+                      <h3 id="oct9-scripture-title">經文｜馬太福音 11:20–30（和合本）</h3>
+                      <blockquote class="scripture">
+                        <p><strong>20</strong> 耶穌在諸城中行了許多異能，那些城的人終不悔改，就在那時候責備他們，說：</p>
+                        <p><strong>21</strong> 「哥拉汛哪，你有禍了！伯賽大啊，你有禍了！因為在你們中間所行的異能，若行在泰爾、西頓，他們早已披麻蒙灰悔改了。</p>
+                        <p><strong>22</strong> 但我告訴你們，當審判的日子，泰爾、西頓所受的，比你們還容易受呢！</p>
+                        <p><strong>23</strong> 迦百農啊，你已經升到天上（或譯：你將要升到天上嗎），將來必墜落陰間；因為在你那裡所行的異能，若行在所多瑪，它還可以存到今日。</p>
+                        <p><strong>24</strong> 但我告訴你們，當審判的日子，所多瑪所受的，比你還容易受呢！」</p>
+                        <p><strong>25</strong> 那時，耶穌說：「父啊，天地的主，我感謝你！因為你將這些事向聰明通達人就藏起來，向嬰孩就顯出來。</p>
+                        <p><strong>26</strong> 父啊，是的，因為你的美意本是如此。</p>
+                        <p><strong>27</strong> 一切所有的，都是我父交付我的；除了父，沒有人知道子；除了子和子所願意指示的，沒有人知道父。</p>
+                        <p><strong>28</strong> 凡勞苦擔重擔的人可以到我這裡來，我就使你們得安息。</p>
+                        <p><strong>29</strong> 我心裡柔和謙卑，你們當負我的軛，學我的樣式；這樣，你們心裡就必得享安息。</p>
+                        <p><strong>30</strong> 因為我的軛是容易的，我的擔子是輕省的。」</p>
+                      </blockquote>
+                    </section>
+
+                    <section class="study-block" aria-labelledby="oct9-questions-title">
+                      <h3 id="oct9-questions-title">查經問題</h3>
+                      <ol class="question-list">
+                        <li class="question-item">
+                          <h4><span class="sr-only">第 1 題</span></h4>
+                          <p class="question-scripture">經文（太 11:20）：「耶穌在諸城中行了許多異能，那些城的人終不悔改。」</p>
+                          <p class="qa-line"><span class="qa-label">問題：</span>「諸城／那些城」是哪些地方？悔改是什麼？為什麼看到耶穌的異能，也不悔改？</p>
+                          <p class="qa-line"><span class="qa-label">答案：</span>那些城（包括後面21、23節提到的哥拉汛、伯賽大、迦百農）是在加利利海周圍，是耶穌傳道時待得最久、行神蹟最多的地方。悔改就是要相信耶穌，承認自己需要祂，且跟隨耶穌。人看到神蹟卻不悔改，說明神蹟本身不會自動讓人信，信不信其實在於人的心。</p>
+                        </li>
+                        <li class="question-item">
+                          <h4><span class="sr-only">第 2 題</span></h4>
+                          <p class="question-scripture">經文（太 11:20）：「就在那時候責備他們。」</p>
+                          <p class="qa-line"><span class="qa-label">問題：</span>為什麼「在那時候」責備？</p>
+                          <p class="qa-line"><span class="qa-label">答案：</span>「那時候」不是第一次拒絕就責備，而是這些人一次又一次看見神蹟、一次又一次聽見教導，卻還是不肯回轉，耶穌才說出責備的話，帶著警告和審判的性質。</p>
+                        </li>
+                        <li class="question-item">
+                          <h4><span class="sr-only">第 3 題</span></h4>
+                          <p class="question-scripture">經文（太 11:21–22）：「因為在你們中間所行的異能，若行在泰爾、西頓，他們早已披麻蒙灰悔改了。」</p>
+                          <p class="qa-line"><span class="qa-label">問題：</span>為什麼特別提到泰爾、西頓？</p>
+                          <p class="qa-line"><span class="qa-label">答案：</span>泰爾、西頓是舊約裡驕傲、拜偶像的外邦城市的代表。耶穌拿這兩座城對比，意思是這些外邦城若看到同樣的神蹟早就悔改了，哥拉汛、伯賽大就更沒有藉口了。</p>
+                        </li>
+                        <li class="question-item">
+                          <h4><span class="sr-only">第 4 題</span></h4>
+                          <p class="question-scripture">經文（太 11:23）：「你已經升到天上……將來必墜落陰間。」</p>
+                          <p class="qa-line"><span class="qa-label">問題：</span>「你已經升到天上」及「必墜落陰間」是什麼意思？</p>
+                          <p class="qa-line"><span class="qa-label">答案：</span>迦百農蒙的恩典特別多，好像被「舉到天上」；但蒙恩多責任也大，若還是不悔改，將來面對的審判反而更重。</p>
+                        </li>
+                        <li class="question-item">
+                          <h4><span class="sr-only">第 5 題</span></h4>
+                          <p class="question-scripture">經文（太 11:23–24）：「因為在你那裡所行的異能，若行在所多瑪，它還可以存到今日。」</p>
+                          <p class="qa-line"><span class="qa-label">問題：</span>如何理解「所多瑪」的評論？</p>
+                          <p class="qa-line"><span class="qa-label">答案：</span>耶穌說所多瑪若看到迦百農所看到的神蹟早就悔改了；重點是神蹟再多，如果人心不軟化，還是照樣不信。</p>
+                        </li>
+                        <li class="question-item">
+                          <h4><span class="sr-only">第 6 題</span></h4>
+                          <p class="question-scripture">經文（太 11:25）：「你將這些事向聰明通達人就藏起來，向嬰孩就顯出來。」</p>
+                          <p class="qa-line"><span class="qa-label">問題：</span>「聰明通達人」和「嬰孩」代表什麼樣的人？所顯明的「這些事」是指什麼？</p>
+                          <p class="qa-line"><span class="qa-label">答案：</span>「聰明通達人」是自以為很懂、不肯低下頭的人；「嬰孩」是像小孩子一樣單純、願意相信接受的人。「這些事」是神藉耶穌顯明的救恩奧秘。</p>
+                        </li>
+                        <li class="question-item">
+                          <h4><span class="sr-only">第 7 題</span></h4>
+                          <p class="question-scripture">經文（太 11:26）：「父啊，是的，因為你的美意本是如此。」</p>
+                          <p class="qa-line"><span class="qa-label">問題：</span>為什麼耶穌感謝這是「父的美意」？</p>
+                          <p class="qa-line"><span class="qa-label">答案：</span>神讓謙卑的人明白真理，是出於神良善的心意，是白白的恩典；得救的門向所有願意謙卑的人敞開。</p>
+                        </li>
+                        <li class="question-item">
+                          <h4><span class="sr-only">第 8 題</span></h4>
+                          <p class="question-scripture">經文（太 11:27）：「除了父，沒有人知道子；除了子和子所願意指示的，沒有人知道父。」</p>
+                          <p class="qa-line"><span class="qa-label">問題：</span>這節經文說明了耶穌與父神是怎樣的關係？</p>
+                          <p class="qa-line"><span class="qa-label">答案：</span>耶穌的權柄從父而來；父與子彼此完全認識；子是啟示父的唯一途徑，認識神唯獨通過耶穌主動的啟示。</p>
+                        </li>
+                        <li class="question-item">
+                          <h4><span class="sr-only">第 9 題</span></h4>
+                          <p class="question-scripture">經文（太 11:28）：「凡勞苦擔重擔的人可以到我這裡來，我就使你們得安息。」</p>
+                          <p class="qa-line"><span class="qa-label">問題：</span>「凡勞苦擔重擔的人」是哪些人？</p>
+                          <p class="qa-line"><span class="qa-label">答案：</span>不只是工作生活的壓力，更指宗教上的重擔——覺得「我一定要做得夠好，神才會要我」，結果越努力越累，卻得不到真正的安息。</p>
+                        </li>
+                        <li class="question-item">
+                          <h4><span class="sr-only">第 10 題</span></h4>
+                          <p class="question-scripture">經文（太 11:28–29）：「到我這裡來……負我的軛，學我的樣式……你們心裡就必得享安息。」</p>
+                          <p class="qa-line"><span class="qa-label">問題：</span>「安息」指什麼？如何得「安息」？</p>
+                          <p class="qa-line"><span class="qa-label">答案：</span>「安息」是在與神和好的關係裡，心裡得到真正的平安。第一步是「到我這裡來」，然後「負我的軛、學我的樣式」，學祂的「柔和謙卑」。</p>
+                        </li>
+                        <li class="question-item">
+                          <h4><span class="sr-only">第 11 題</span></h4>
+                          <p class="question-scripture">經文（太 11:30）：「因為我的軛是容易的，我的擔子是輕省的。」</p>
+                          <p class="qa-line"><span class="qa-label">問題：</span>「我的軛是容易的」是什麼意思？</p>
+                          <p class="qa-line"><span class="qa-label">答案：</span>「軛」代表歸屬、順服、跟隨；說「容易」是因為不是一個人孤零零地背，而是耶穌和我們一起背。</p>
+                        </li>
+                      </ol>
+                    </section>
+
+                    <section class="study-block" aria-labelledby="oct9-summary-title">
+                      <h3 id="oct9-summary-title">經文總意</h3>
+                      <p>《馬太福音》11:20–30，耶穌責備那些看見許多神蹟卻仍不悔改的城，指出人若拒絕神的啟示，必承擔更大的審判。隨後，耶穌感謝父向謙卑的人顯明真理，並宣告祂與父獨特的關係。最後，耶穌呼召一切勞苦、背負重擔的人到祂這裡來，得享安息，學習祂的柔和謙卑，因為祂的軛是容易的，擔子是輕省的。</p>
+                    </section>
+
+                    <section class="study-block" aria-labelledby="oct9-theme-title">
+                      <h3 id="oct9-theme-title">釋經主題</h3>
+                      <div class="theme-panel">
+                        <p><span class="qa-label">問題：</span>為什麼同樣面對耶穌的異能和啟示，有人招來比所多瑪更重的審判，有人卻得著安息？</p>
+                        <p><span class="qa-label">答案：</span>認識父惟獨要藉著子的啟示；自以為聰明通達的人拒絕耶穌而承受審判，像嬰孩一樣謙卑來到祂面前、負祂軛的人則得著真正的安息。</p>
+                      </div>
+                    </section>
+
+                    <section class="study-block" aria-labelledby="oct9-principle-title">
+                      <h3 id="oct9-principle-title">應用原則</h3>
+                      <div class="theme-panel">
+                        <p><span class="qa-label">問題：</span>基督徒領受的恩典和真理越多，怎樣才不至於變成麻木和審判，反而成為安息？</p>
+                        <p><span class="qa-label">答案：</span>基督徒不能憑自己的聰明和知識衡量神，而是要把每一次領受的恩典都化為嬰孩般的信靠，天天來到耶穌面前，負祂柔和謙卑的軛。</p>
+                      </div>
+                    </section>
+
+                    <section class="study-block" aria-labelledby="oct9-application-title">
+                      <h3 id="oct9-application-title">應用問題</h3>
+                      <ol class="application-list">
+                        <li>我自己是否曾經歷神明顯的作為（禱告蒙應允），卻不願意讓神做主，而沒有真正悔改？</li>
+                        <li>我是否願意像「嬰孩」一樣，謙卑接受神的啟示？</li>
+                        <li>這一週裡，有什麼地方我可以學習耶穌以柔和謙卑的樣式，而不是用自己的方式解決問題？</li>
+                        <li>今天我有什麼重擔？如何選擇不自己背負，而是接受耶穌的邀請？</li>
+                      </ol>
+                    </section>
+                  </div>
+                </article>
+              </div>
+            </li>
+            <li class="schedule-item has-content" data-search="10/16 10月16日 在忙亂的中年生涯裡站穩腳步 太6:33 箴12:18 雅1:19 加6:2 張平夷長老">
+              <div class="schedule-item-main">
+                <time class="schedule-date" datetime="2026-10-16">10/16</time>
+                <div class="schedule-topic">
+                  <button class="study-toggle" type="button" aria-expanded="false" aria-controls="oct16-study">
+                    <span class="study-toggle-copy">
+                      <strong class="study-toggle-title">在忙亂的中年生涯裡站穩腳步</strong>
+                      <span class="schedule-leader">太6:33；箴12:18；雅1:19；加6:2｜帶領人：張平夷長老</span>
+                      <span class="study-toggle-hint">點擊展開完整查經內容</span>
+                    </span>
+                    <span class="study-toggle-icon" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="week-study" id="oct16-study" data-oct16-content hidden></div>
+            </li>
+            <li class="schedule-item has-content" data-search="10/23 10月23日 規矩重要還是人重要 太12:1–14 馬太福音12:1–14 偉民 已完成 歷史資料">
+              <div class="schedule-item-main">
+                <time class="schedule-date" datetime="2026-10-23">10/23</time>
+                <div class="schedule-topic">
+                  <button class="study-toggle" type="button" aria-expanded="false" aria-controls="oct23-study">
+                    <span class="study-toggle-copy">
+                      <strong class="study-toggle-title">規矩重要，還是人重要？</strong>
+                      <span class="schedule-leader">太 12:1–14｜帶領人：偉民</span>
+                      <span class="study-toggle-hint">點擊展開完整查經內容</span>
+                    </span>
+                    <span class="study-toggle-icon" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="week-study" id="oct23-study" data-oct23-content hidden></div>
+            </li>
+            <li class="schedule-item" data-search="10/30 10月30日 Awana Trunk-or-Treat night 各小組參與 沒有查經 特別活動">
+              <time class="schedule-date" datetime="2026-10-30">10/30</time>
+              <div class="schedule-topic"><strong>Awana Trunk-or-Treat night</strong><span class="schedule-leader">沒有查經｜各小組參與</span></div>
+            </li>
+          </ol>
+          <h3 class="schedule-month">十一月</h3>
+          <ol class="schedule-list">
+            <li class="schedule-item has-content" data-search="11/6 11月6日 顧惜與體恤人的主 太12:15–21 馬太福音12:15–21 立德 已完成 歷史資料">
+              <div class="schedule-item-main">
+                <time class="schedule-date" datetime="2026-11-06">11/6</time>
+                <div class="schedule-topic">
+                  <button class="study-toggle" type="button" aria-expanded="false" aria-controls="nov6-study">
+                    <span class="study-toggle-copy">
+                      <strong class="study-toggle-title">顧惜與體恤人的主</strong>
+                      <span class="schedule-leader">太 12:15–21｜帶領人：立德</span>
+                      <span class="study-toggle-hint">點擊展開完整查經內容</span>
+                    </span>
+                    <span class="study-toggle-icon" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="week-study" id="nov6-study" hidden>
+        <article class="study-shell">
+          <header class="study-header">
+            <span class="study-status">已完成｜歷史資料</span>
+            <h2 id="nov6-title">11/6 查經｜顧惜與體恤人的主</h2>
+            <p class="study-meta">馬太福音 12:15–21｜帶領人：立德</p>
+          </header>
+
+          <div class="study-body">
+            <section class="study-block" aria-labelledby="songs-title">
+              <h3 id="songs-title">當日詩歌</h3>
+              <div class="song-grid">
+                <div class="song-card">
+                  <a class="song-link" href="https://www.youtube.com/watch?v=14x0G6Fz4MQ" target="_blank" rel="noopener noreferrer"><span class="song-title">🎵 壓傷蘆葦不折斷</span></a>
+                  <p class="song-note"><span class="song-source">Let's Worship（馬來西亞團隊，繁體歌詞版）</span><span class="song-desc">歌詞直接出自太12:20／賽42:3，就是本週經文的核心句。現代敬拜風。</span></p>
+                </div>
+                <div class="song-card">
+                  <a class="song-link" href="https://www.youtube.com/watch?v=mqveJT1M5Ck" target="_blank" rel="noopener noreferrer"><span class="song-title">🎵 耶穌恩友</span></a>
+                  <p class="song-note"><span class="song-source">生命聖詩 433（國語，鋼琴伴奏版）</span><span class="song-desc">傳統聖詩，人人會唱。「耶穌深知我們軟弱」正是「體恤」二字；「擔當我罪與憂愁」的恩友，就是這段經文裡不喧嚷、默默顧惜人的主。</span></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="study-block" aria-labelledby="intro-title">
+              <h3 id="intro-title">引言</h3>
+              <p>在一個「誰聲音大誰就贏」的時代，世人習慣了以聲量奪取權力，以強權踐踏軟弱。職場上的據理力爭、網路上的輿論圍剿、甚至家庭與人際中的爭競，無不推崇弱肉強食的叢林法則。然而，宇宙至高的君王進入歷史時，祂彰顯治權與得勝的方式，卻徹底顛覆了世俗的邏輯——祂不喧嚷，不爭競，街上也聽不見祂的聲音；祂得勝的記號，竟是俯身護住那一根折損的蘆葦，用滿溢的憐恤托住那一點將殘的微火。</p>
+              <p>今天，讓我們翻開聖經，進入以賽亞書四十二章與馬太福音十二章的啟示，看這位受苦的僕人君王，如何以恩典與十字架的順服，向全地設立真正的公理。</p>
+            </section>
+
+            <section class="study-block" aria-labelledby="scripture-title">
+              <h3 id="scripture-title">經文｜馬太福音 12:15–21（和合本）</h3>
+              <blockquote class="scripture">
+                <p><strong>15</strong> 耶穌知道了，就離開那裡，有許多人跟著他；他把他們的病人都治好了，</p>
+                <p><strong>16</strong> 又囑咐他們，不要給他傳名。</p>
+                <p><strong>17</strong> 這是要應驗先知以賽亞的話，說：</p>
+                <p><strong>18</strong> 「看哪，我的僕人，我所揀選、所親愛、心裡所喜悅的；我要將我的靈賜給他，他必將公理傳給外邦。</p>
+                <p><strong>19</strong> 他不爭競，不喧嚷；街上也沒有人聽見他的聲音。</p>
+                <p><strong>20</strong> 壓傷的蘆葦，他不折斷；將殘的燈火，他不吹滅，等他施行公理，叫公理得勝。</p>
+                <p><strong>21</strong> 外邦人都要仰望他的名。」</p>
+              </blockquote>
+            </section>
+
+            <section class="study-block chain-section" aria-labelledby="chain-title">
+              <h3 class="chain-title" id="chain-title">🔗 串珠逐節釋經</h3>
+
+              <div class="chain-verse">
+                <div class="chain-verse-top">
+                  <span class="chain-vnum">15 節</span>
+                </div>
+                <p class="chain-verse-text">「耶穌知道了，就離開那裡……祂把他們的病人都治好了」</p>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag ctx">承接珠</span>
+                    <span class="chain-bead-ref">太 12:14</span>
+                  </div>
+                  <blockquote class="chain-bead-text">「法利賽人出去，商議怎樣可以除滅耶穌。」</blockquote>
+                  <p class="chain-note">——「知道了」就是知道這件事。耶穌的離開，是這段經文的第一個動作，也是全段的鑰匙。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag core">核心珠</span>
+                    <span class="chain-bead-ref">太 8:17</span>
+                    <span class="chain-bead-note">馬太福音內部的串珠</span>
+                  </div>
+                  <blockquote class="chain-bead-text">「這是要應驗先知以賽亞的話，說：祂代替我們的軟弱，承擔我們的疾病。」</blockquote>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>馬太早在第八章醫治的記載之後，就引了賽53:4 把耶穌的醫治串到「受苦僕人」身上；到了 12:15，耶穌面對殺機仍然「都治好了」——馬太第二次把醫治和僕人連在一起。退避與醫治同時發生：祂退的是衝突，不退的是憐憫。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag sub">次珠</span>
+                    <span class="chain-bead-ref">太 14:13</span>
+                  </div>
+                  <blockquote class="chain-bead-text">耶穌聽見了，就上船從那裡獨自退到野地裡去。眾人聽見，就從各城裡步行跟隨祂。</blockquote>
+                  <p class="chain-note">耶穌聽見施洗約翰的死訊，也「退到野地」；退避在馬太筆下從來是重新定向，不是逃跑。</p>
+                </div>
+              </div>
+
+              <div class="chain-verse">
+                <div class="chain-verse-top">
+                  <span class="chain-vnum">16 節</span>
+                </div>
+                <p class="chain-verse-text">「又囑咐他們，不要給祂傳名」</p>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag core">核心珠</span>
+                    <span class="chain-bead-ref">太 8:4</span>
+                  </div>
+                  <p class="chain-bead-inline">耶穌潔淨痲瘋病人後同樣吩咐：「你切不可告訴人。」</p>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>吩咐受醫治的人不要張揚，在馬太是反覆出現的模式。這不是行銷策略，而是先知預言的性情——下一節的引文馬上就說，僕人「不喧嚷」。祂不靠名聲推進使命，因為祂的使命根本不是靠聲勢成就的。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag sub">次珠</span>
+                    <span class="chain-bead-ref">可 1:44–45</span>
+                  </div>
+                  <blockquote class="chain-bead-text">你要謹慎，什麼話都不可告訴人，只要去把身體給祭司察看，又因為你潔淨了，獻上摩西所吩咐的禮物，對眾人作證據。那人出去，倒把這件事傳揚開了，叫耶穌以後不得再明明地進城，只好在外邊曠野地方，人從各處都就了祂來。</blockquote>
+                  <p class="chain-note">那人卻出去把這件事傳揚開了，以致耶穌不能再明明地進城——對照之下，更顯出耶穌吩咐背後的用意。</p>
+                </div>
+              </div>
+
+              <div class="chain-verse">
+                <div class="chain-verse-top">
+                  <span class="chain-vnum">17–18 節（上）</span>
+                </div>
+                <p class="chain-verse-text">「看哪，我的僕人，我所揀選、所親愛、心裡所喜悅的；我要將我的靈賜給祂」</p>
+                <p class="chain-lead">馬太說這一切是「要應驗先知以賽亞的話」，引的是<strong>賽42:1–4</strong>——四首「僕人之歌」（賽42、49、50、52:13–53:12）的第一首。接下來到第 21 節，整段引文逐句都有珠子可串。</p>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag core">核心珠一</span>
+                    <span class="chain-bead-ref">太 3:16–17</span>
+                    <span class="chain-bead-note">受洗</span>
+                  </div>
+                  <blockquote class="chain-bead-text">「天忽然為祂開了，祂就看見神的靈彷彿鴿子降下，落在祂身上。從天上有聲音說：這是我的愛子，我所喜悅的。」</blockquote>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>受洗那一幕就是賽42:1 的現場版——「將我的靈賜給祂」對應聖靈降下；「我所喜悅的」對應天父的聲音。那聲音其實串了兩處舊約：詩2:7「你是我的兒子」＋賽42:1「我心裡所喜悅的」。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag core">核心珠二</span>
+                    <span class="chain-bead-ref">太 17:5</span>
+                    <span class="chain-bead-note">登山變像</span>
+                  </div>
+                  <blockquote class="chain-bead-text">「這是我的愛子，我所喜悅的，你們要聽祂！」</blockquote>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>馬太福音裡天父只開口兩次，說的是同一句話，都出自賽42:1。「你們要聽祂」又串到申18:15 那位「像摩西的先知」。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag sub">次珠</span>
+                    <span class="chain-bead-ref">賽 11:2</span>
+                  </div>
+                  <blockquote class="chain-bead-text">耶和華的靈必住在祂身上，就是使祂有智慧和聰明的靈，謀略和能力的靈，知識和敬畏耶和華的靈。</blockquote>
+                  <p class="chain-note">彌賽亞受靈膏抹的另一處源頭。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag sub">次珠</span>
+                    <span class="chain-bead-ref">賽 49:1–3</span>
+                  </div>
+                  <blockquote class="chain-bead-text">眾海島啊，當聽我言！遠方的眾民，留心而聽！自我出胎，耶和華就選召我；自出母腹，祂就提我的名。祂使我的口如快刀，將我藏在祂手蔭之下；又使我成為磨亮的箭，將我藏在祂箭袋之中。對我說：你是我的僕人以色列；我必因你得榮耀。</blockquote>
+                  <p class="chain-note">第二首僕人之歌，僕人「從母腹被提名」，與「所親愛」互相呼應。</p>
+                </div>
+              </div>
+
+              <div class="chain-verse">
+                <div class="chain-verse-top">
+                  <span class="chain-vnum">18 節（下）</span>
+                </div>
+                <p class="chain-verse-text">「祂必將公理傳給外邦」</p>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag core">核心珠</span>
+                    <span class="chain-bead-ref">賽 42:6–7</span>
+                  </div>
+                  <blockquote class="chain-bead-text">「使你作眾民的約，作外邦人的光，開瞎子的眼，領被囚的出牢獄。」</blockquote>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>以賽亞自己在同一章就把話說得更滿：僕人的工作不只是「傳公理」，是把光帶給外邦、把人從黑暗裡領出來。太12:15「都治好了」正是這任命的開始兌現。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag sub">次珠</span>
+                    <span class="chain-bead-ref">賽 49:6</span>
+                  </div>
+                  <blockquote class="chain-bead-text">現在祂說：你作我的僕人，使雅各眾支派復興，使以色列中得保全的歸回，尚為小事；我還要使你作外邦人的光，叫你施行我的救恩，直到地極。</blockquote>
+                </div>
+              </div>
+
+              <div class="chain-verse">
+                <div class="chain-verse-top">
+                  <span class="chain-vnum">19 節</span>
+                </div>
+                <p class="chain-verse-text">「祂不爭競，不喧嚷；街上也沒有人聽見祂的聲音」</p>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag core">核心珠</span>
+                    <span class="chain-bead-ref">賽 53:7</span>
+                  </div>
+                  <blockquote class="chain-bead-text">「祂被欺壓，在受苦的時候卻不開口；祂像羊羔被牽到宰殺之地，又像羊在剪毛的人手下無聲，祂也是這樣不開口。」</blockquote>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>僕人之歌的終點（第四首）把「安靜」推到極致——不是不說話，是受欺壓時不以口還擊。12:19 的安靜不是性格溫和而已，是賽53 那種朝著十字架去的安靜。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag core">核心珠二</span>
+                    <span class="chain-bead-ref">彼前 2:23</span>
+                  </div>
+                  <blockquote class="chain-bead-text">「祂被罵不還口；受害不說威嚇的話，只將自己交託那按公義審判人的主。」</blockquote>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>彼得把賽53 直接接到教會的生活中：基督如此，蒙召的人也如此。這顆珠把經文從「耶穌的生平」串到「我們的榜樣」（彼前2:21）。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag sub">次珠</span>
+                    <span class="chain-bead-ref">賽 50:6</span>
+                    <span class="chain-bead-note">第三首僕人之歌</span>
+                  </div>
+                  <blockquote class="chain-bead-text">人打我的背，我任他打；人拔我腮頰的鬍鬚，我由他拔；人辱我，吐我，我並不掩面。</blockquote>
+                </div>
+              </div>
+
+              <div class="chain-verse">
+                <div class="chain-verse-top">
+                  <span class="chain-vnum">20 節（上）</span>
+                </div>
+                <p class="chain-verse-text">「壓傷的蘆葦，祂不折斷；將殘的燈火，祂不吹滅」</p>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag core">核心珠一</span>
+                    <span class="chain-bead-ref">結 34:4、16</span>
+                  </div>
+                  <blockquote class="chain-bead-text">「（以色列的牧人哪）受傷的，你們沒有纏裹……」→「受傷的，我必纏裹；有病的，我必醫治。」</blockquote>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>以西結先知責備的，正是用法利賽人那種方式待羊的牧人：受傷的不管、失喪的不找。神說：你們不做的，我親自來做。太12:20 就是這應許的兌現——法利賽人要「折斷」的（飢餓的門徒、手枯乾的人、病人），僕人一個一個纏裹起來。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag core">核心珠二</span>
+                    <span class="chain-bead-ref">太 11:28–30</span>
+                  </div>
+                  <blockquote class="chain-bead-text">「我心裡柔和謙卑，你們當負我的軛，學我的樣式。」</blockquote>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>三週前我們查過「凡勞苦擔重擔的人，可以到我這裡來」。那時是耶穌親口的邀請；到了太12:20，馬太告訴我們：那份柔和不是一句安慰話，是先知八百年前就寫下的僕人樣式。10/9 的邀請、10/23 的憐恤（何6:6「我喜愛憐恤，不喜愛祭祀」——馬太在 9:13 和 12:7 引了兩次）、11/6 的不折斷，在這裡會合。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag sub">次珠</span>
+                    <span class="chain-bead-ref">賽 40:11</span>
+                  </div>
+                  <blockquote class="chain-bead-text">祂必像牧人牧養自己的羊群，用膀臂聚集羊羔抱在懷中，慢慢引導那乳養小羊的。</blockquote>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag sub">次珠</span>
+                    <span class="chain-bead-ref">賽 57:15</span>
+                  </div>
+                  <blockquote class="chain-bead-text">我住在至高至聖的所在，也與心靈痛悔謙卑的人同居；要使謙卑人的靈甦醒，也使痛悔人的心甦醒。</blockquote>
+                </div>
+              </div>
+
+              <div class="chain-verse">
+                <div class="chain-verse-top">
+                  <span class="chain-vnum">20 節（下）</span>
+                </div>
+                <p class="chain-verse-text">「等祂施行公理，叫公理得勝」</p>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag core">核心珠</span>
+                    <span class="chain-bead-ref">賽 42:4</span>
+                  </div>
+                  <blockquote class="chain-bead-text">「祂不灰心，也不喪膽，直到祂在地上設立公理。」</blockquote>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>值得留意一個小差異：以賽亞的原文強調僕人「不灰心、不喪膽，直到設立公理」；馬太的引法（近七十士譯本）說成「叫公理得勝」。兩邊合起來正是全段的意思——溫柔的人不灰心，而祂的結局是得勝，不是落空。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag core">核心珠二</span>
+                    <span class="chain-bead-ref">啟 5:5–6</span>
+                  </div>
+                  <blockquote class="chain-bead-text">「看哪，猶大支派中的獅子……祂已得勝。……我又看見……有羔羊站立，像是被殺過的。」</blockquote>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>聖經最後一次講這位君王「得勝」，祂的樣子是被殺的羔羊。公理得勝的方式，從賽42 到啟5 從來沒有變過：不是靠喧嚷，是靠捨己。</p>
+                </div>
+              </div>
+
+              <div class="chain-verse">
+                <div class="chain-verse-top">
+                  <span class="chain-vnum">21 節</span>
+                </div>
+                <p class="chain-verse-text">「外邦人都要仰望祂的名」</p>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag core">核心珠</span>
+                    <span class="chain-bead-ref">羅 15:12</span>
+                  </div>
+                  <p class="chain-bead-inline">保羅引賽11:10——「將來有耶西的根，就是那興起來要治理外邦的，外邦人要仰望祂。」</p>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>保羅寫羅馬書講到外邦信徒時，用的正是太12:21 幾乎同字的一句。馬太在福音書開頭埋下的種子，保羅在書信裡看見它開花。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag core">核心珠二</span>
+                    <span class="chain-bead-ref">徒 13:47</span>
+                  </div>
+                  <p class="chain-bead-inline">保羅和巴拿巴在彼西底安提阿宣告轉向外邦人，引的是賽49:6：「我已經立你作外邦人的光，叫你施行救恩，直到地極。」</p>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>使徒把僕人之歌的話當作自己的任命狀來用——僕人的使命，教會接著做。路2:32 西面抱著嬰孩耶穌說祂是「照亮外邦人的光」，是這條線在耶穌生平裡的第一站。</p>
+                </div>
+                <div class="chain-bead">
+                  <div class="chain-bead-head">
+                    <span class="chain-tag tail">收尾珠</span>
+                    <span class="chain-bead-ref">太 28:19</span>
+                  </div>
+                  <blockquote class="chain-bead-text">「所以，你們要去，使萬民作我的門徒。」</blockquote>
+                  <p class="chain-note"><span class="chain-note-label">串連：</span>整卷馬太福音的最後一句吩咐，就是 12:21 的完成式。猶太領袖要除滅祂，外邦人卻要仰望祂——這個對比，馬太從第十二章一路寫到第二十八章。</p>
+                </div>
+              </div>
+
+              <div class="chain-summary">
+                <p class="chain-summary-title">一句話總串</p>
+                <p class="chain-summary-text">法利賽人商議除滅祂（12:14），祂卻退開、醫治、不喧嚷——因為八百年前以賽亞早已寫明：神所喜悅的僕人（賽42），受靈膏抹（太3:17），不折斷壓傷的蘆葦（結34；太11:28），受欺壓不開口（賽53:7），以被殺羔羊的方式叫公理得勝（啟5:6），使外邦人仰望祂的名（羅15:12），直到萬民作祂的門徒（太28:19）。</p>
+              </div>
+              <p class="chain-qmap">本節與問題對照：第15節→題1、2｜第16節→題3｜第17–18節上→題4、5｜第18節下→題6｜第19節→題7（並預備應用題1、3）｜第20節上→題8｜第20節下→題9｜第21節→題10</p>
+            </section>
+
+            <section class="study-block" aria-labelledby="questions-title">
+              <h3 id="questions-title">查經問題</h3>
+              <ol class="question-list">
+                <li class="question-item">
+                  <h4><span class="sr-only">第 1 題</span></h4>
+                  <p class="question-scripture">經文（太 12:14–15 上）：「法利賽人出去，商議怎樣可以除滅耶穌。耶穌知道了，就離開那裡」</p>
+                  <p class="qa-line"><span class="qa-label">問題：</span>耶穌「知道了」什麼？祂為什麼離開那裡？</p>
+                  <p class="qa-line"><span class="qa-label">答案：</span>知道法利賽人已經商議要除滅祂。耶穌的「離開」並非軟弱退讓或恐懼避險，而是對救恩歷史時間表的順服，以及對世俗政治對抗模式的徹底棄絕。馬太藉引文指明：面對宗教權貴的殺機，彌賽亞不以血氣暴力對抗，而是藉隱退與憐憫服事來展現「受苦僕人」的受膏樣式，這正是神命定之工的應驗。</p>
+                </li>
+                <li class="question-item">
+                  <h4><span class="sr-only">第 2 題</span></h4>
+                  <p class="question-scripture">經文（太 12:15 下）：「有許多人跟著他；他把他們的病人都治好了」</p>
+                  <p class="qa-line"><span class="qa-label">問題：</span>誰跟著耶穌？祂為他們做了什麼？「都治好了」說明什麼？</p>
+                  <p class="qa-line"><span class="qa-label">答案：</span>有許多人跟著祂，祂把他們的病人都治好了。「都」表示無一例外——敵意升高，祂的憐憫並沒有收回。</p>
+                </li>
+                <li class="question-item">
+                  <h4><span class="sr-only">第 3 題</span></h4>
+                  <p class="question-scripture">經文（太 12:16）：「又囑咐他們，不要給他傳名。」</p>
+                  <p class="qa-line"><span class="qa-label">問題：</span>耶穌囑咐眾人什麼？這與祂剛剛公開醫治了許多人，似乎有什麼張力？</p>
+                  <p class="qa-line"><span class="qa-label">答案：</span>囑咐他們不要給祂傳名（不要張揚）。祂不靠名聲與造勢推進使命，這正好為下面「不喧嚷」（12:19）作鋪墊。</p>
+                </li>
+                <li class="question-item">
+                  <h4><span class="sr-only">第 4 題</span></h4>
+                  <p class="question-scripture">經文（太 12:17）：「這是要應驗先知以賽亞的話，說：」</p>
+                  <p class="qa-line"><span class="qa-label">問題：</span>馬太為什麼說這是「要應驗先知以賽亞的話」？</p>
+                  <p class="qa-line"><span class="qa-label">答案：</span>耶穌的退避與安靜不是計劃受挫，而是舊約所預告的「神的僕人」本來的作風，一切都在神的計劃之中（引自賽 42:1–4）。</p>
+                </li>
+                <li class="question-item">
+                  <h4><span class="sr-only">第 5 題</span></h4>
+                  <p class="question-scripture">經文（太 12:18 上）：「看哪，我的僕人，我所揀選、所親愛、心裡所喜悅的；我要將我的靈賜給他」</p>
+                  <p class="qa-line"><span class="qa-label">問題：</span>神如何稱呼這位僕人？祂對僕人是什麼態度？又賜給僕人什麼？</p>
+                  <p class="qa-line"><span class="qa-label">答案：</span>稱祂為「我的僕人」，是神「所揀選、所親愛、心裡所喜悅的」，神要將自己的靈賜給祂。這與耶穌受洗時天上的聲音和聖靈降下相呼應（3:16–17）。</p>
+                </li>
+                <li class="question-item">
+                  <h4><span class="sr-only">第 6 題</span></h4>
+                  <p class="question-scripture">經文（太 12:18 下）：「他必將公理傳給外邦。」</p>
+                  <p class="qa-line"><span class="qa-label">問題：</span>這位僕人的使命是什麼？什麼是公理？「公理」要傳給誰？</p>
+                  <p class="qa-line"><span class="qa-label">答案：</span>將公理傳給外邦。這裡的「公理」是指神基於聖約的公義統治秩序與真理，即神透過彌賽亞向全人類啟示的救贖秩序與心意。它超越單純法庭性的定罪審判，更包含神拯救性公義的確立與天國治權的彰顯，將光明與正義賜予原先在黑暗中的萬邦。使命的範圍一開始就越過以色列的邊界，指向萬國。</p>
+                </li>
+                <li class="question-item">
+                  <h4><span class="sr-only">第 7 題</span></h4>
+                  <p class="question-scripture">經文（太 12:19）：「他不爭競，不喧嚷；街上也沒有人聽見他的聲音。」</p>
+                  <p class="qa-line"><span class="qa-label">問題：</span>「不爭競、不喧嚷，街上也沒有人聽見他的聲音」描述了怎樣的工作方式？</p>
+                  <p class="qa-line"><span class="qa-label">答案：</span>不與人爭吵鬥嘴，不大聲造勢，不在公共場合搶佔舞台。這與法利賽人的挑剔、論爭與商議（12:2, 10, 14）形成鮮明對比。「不爭競」：不以爭吵、鬥嘴、為贏而對抗的方式做工。「不喧嚷」：不靠大聲、造勢、聚眾來推進使命。「街上沒有人聽見祂的聲音」：不在公共舞台上爭取曝光。三句合起來，是同一個姿態：不以自我宣揚和壓倒對方的方式取勝。不是「耶穌從不說話、從不辯論」；不是「避免衝突」的藉口！更不是說我們不當表達和爭取公義。當時的期待：許多人盼望一位以強力奪權的得勝君王，這裡的彌賽亞形象與此不同。</p>
+                </li>
+                <li class="question-item">
+                  <h4><span class="sr-only">第 8 題</span></h4>
+                  <p class="question-scripture">經文（太 12:20 上）：「壓傷的蘆葦，他不折斷；將殘的燈火，他不吹滅，」</p>
+                  <p class="qa-line"><span class="qa-label">問題：</span>「壓傷的蘆葦」和「將殘的燈火」各是怎樣的人？僕人如何對待他們？這與法利賽人的做法有何不同？</p>
+                  <p class="qa-line"><span class="qa-label">答案：</span>都是極其脆弱、幾乎被視為無用的人——如手枯乾的人、飢餓的門徒、一切的病人。隱喻具體指向那些被沉重的律法規條壓制、社會地位低下且在疾病貧困中掙扎的弱勢群體（即被拉比階層鄙視的「地之民」am ha'aretz）。在宗教領袖眼中，他們如同折斷的蘆葦毫無用處、如同冒煙將熄的燈草令人厭惡；但在耶穌眼中，他們是蒙受溫和顧惜與醫治的對象。</p>
+                </li>
+                <li class="question-item">
+                  <h4><span class="sr-only">第 9 題</span></h4>
+                  <p class="question-scripture">經文（太 12:20 下）：「等他施行公理，叫公理得勝。」</p>
+                  <p class="qa-line"><span class="qa-label">問題：</span>「等他施行公理，叫公理得勝」說明什麼？僕人的溫柔是軟弱或退讓嗎？</p>
+                  <p class="qa-line"><span class="qa-label">答案：</span>不是。溫柔是祂施行公理的方式，公理得勝是祂必達到的結局；祂的路不是放棄公理，而是以溫柔之路使公理最終得勝。</p>
+                </li>
+                <li class="question-item">
+                  <h4><span class="sr-only">第 10 題</span></h4>
+                  <p class="question-scripture">經文（太 12:21）：「外邦人都要仰望他的名。」</p>
+                  <p class="qa-line"><span class="qa-label">問題：</span>引文最後說誰要「仰望」祂的名？這與敵對祂的人形成怎樣的對比？</p>
+                  <p class="qa-line"><span class="qa-label">答案：</span>外邦人。猶太領袖要除滅祂，外邦人卻把盼望放在祂的名上；這也預示福音將臨到萬民（28:19）。</p>
+                </li>
+              </ol>
+            </section>
+
+            <section class="study-block" aria-labelledby="summary-title">
+              <h3 id="summary-title">經文總意</h3>
+              <p>耶穌得知法利賽人要除滅祂，就安靜地離開那裡。許多人仍舊跟隨，祂把他們中間的病人都醫治了，同時囑咐他們不要張揚。馬太說，這正是先知以賽亞所預言的：神有一位祂揀選、所愛、所喜悅的僕人，祂被神的靈充滿，要把神的公理帶給外邦人。這位僕人不與人爭吵，不大聲造勢，對已經受傷、幾乎熄滅的人也不折斷、不吹滅，直到神的公理完全得勝。最後，連外邦人也要把盼望放在祂的名上。</p>
+            </section>
+
+            <section class="study-block" aria-labelledby="theme-title">
+              <h3 id="theme-title">釋經主題</h3>
+              <div class="theme-panel">
+                <p class="question-scripture">經文（太 12:18–21）：「看哪，我的僕人，我所揀選、所親愛、心裡所喜悅的；我要將我的靈賜給他，他必將公理傳給外邦。他不爭競，不喧嚷；街上也沒有人聽見他的聲音。壓傷的蘆葦，他不折斷；將殘的燈火，他不吹滅，等他施行公理，叫公理得勝。外邦人都要仰望他的名。」</p>
+                <p><span class="qa-label">問題：</span>馬太藉著耶穌的退避與醫治，並引用以賽亞書，要告訴讀者：耶穌是怎樣一位彌賽亞僕人，祂如何施行神的公理？</p>
+                <p><span class="qa-label">答案：</span>耶穌是神所揀選、聖靈所膏的僕人，祂不靠爭競造勢，而以不折斷軟弱者的溫柔來施行公理，並必使公理得勝，成為萬國的盼望。</p>
+              </div>
+            </section>
+
+            <section class="study-block" aria-labelledby="principle-title">
+              <h3 id="principle-title">應用原則</h3>
+              <div class="theme-panel">
+                <p class="question-scripture">經文（太 12:19–20）：「他不爭競，不喧嚷；街上也沒有人聽見他的聲音。壓傷的蘆葦，他不折斷；將殘的燈火，他不吹滅，等他施行公理，叫公理得勝。」</p>
+                <p><span class="qa-label">問題：</span>蒙基督溫柔憐恤的信徒，當如何面對自己的軟弱，並在喧嚷與衝突的世界中活出祂的樣式？</p>
+                <p><span class="qa-label">答案：</span>信徒可以帶著自己的軟弱來到這位不折斷蘆葦的基督面前，並靠著祂所賜的聖靈，以不爭競、不折斷軟弱者的溫柔見證祂的公理，因為祂必使公理得勝。</p>
+                <p><span class="qa-label">帶領者提醒：</span>這裡的重點不是「我要更溫柔」的自我要求。基督先以溫柔對待了我們這些壓傷的蘆葦，又賜下祂的靈；我們的溫柔是被祂塑造出來的樣式，而不是靠自己擠出來的「成績」。另外，溫柔不等於沒有立場——耶穌對固執的對手也有嚴厲的話（12:34），祂的溫柔是對軟弱者、對悔改者的憐恤，並始終朝向公理得勝。</p>
+              </div>
+            </section>
+
+            <section class="study-block" aria-labelledby="application-title">
+              <h3 id="application-title">應用問題</h3>
+              <ol class="application-list">
+                <li>
+                  <p class="question-scripture">經文（太 12:19）：「他不爭競，不喧嚷；街上也沒有人聽見他的聲音。」</p>
+                  <p>最近有哪一次衝突或討論（家人之間、群組裡、社交媒體上）讓我特別想爭競？我內心的第一反應究竟是效法基督的順服，還是急於憑血氣在輿論聲勢上贏人？</p>
+                </li>
+                <li>
+                  <p class="question-scripture">經文（太 12:20）：「壓傷的蘆葦，他不折斷；將殘的燈火，他不吹滅，等他施行公理，叫公理得勝。」</p>
+                  <p>當我因舊罪反覆跌倒、禱告枯乾無力，覺得自己沒用，我當如何抓住耶穌的應許？</p>
+                </li>
+                <li>
+                  <p class="question-scripture">經文（太 12:19–20）：「他不爭競，不喧嚷；街上也沒有人聽見他的聲音。壓傷的蘆葦，他不折斷；將殘的燈火，他不吹滅，等他施行公理，叫公理得勝。」</p>
+                  <p>如何理解基督的「很溫柔」「不爭」？是不表達立場嗎？我們如何表達／尋求公義？同樣是開口說話，什麼時候是在爭競、什麼時候是在講真理？</p>
+                </li>
+              </ol>
+            </section>
+          </div>
+        </article>
+              </div>
+            </li>
+            <li class="schedule-item has-content" data-search="11/13 11月13日 感恩節聖詩同唱 恩典共享 張平夷長老 詩歌帶領 恩典見證 每一位組員 感恩節 見證 準備 3–5 分鐘 已完成 歷史資料">
+              <div class="schedule-item-main">
+                <time class="schedule-date" datetime="2026-11-13">11/13</time>
+                <div class="schedule-topic">
+                  <button class="study-toggle" type="button" aria-expanded="false" aria-controls="nov13-study">
+                    <span class="study-toggle-copy">
+                      <strong class="study-toggle-title">感恩節聖詩同唱，恩典共享</strong>
+                      <span class="schedule-leader">詩歌帶領：張平夷長老｜恩典見證：每一位組員</span>
+                      <span class="study-toggle-hint">點擊展開完整查經內容</span>
+                    </span>
+                    <span class="study-toggle-icon" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="week-study" id="nov13-study" hidden>
+                <article class="study-shell">
+                  <header class="study-header">
+                    <span class="study-status">已完成｜歷史資料</span>
+                    <h2 id="nov13-title">11/13｜感恩節聖詩同唱，恩典共享</h2>
+                    <p class="study-meta">詩歌帶領：張平夷長老｜恩典見證：每一位組員</p>
+                  </header>
+
+                  <div class="study-body">
+                    <section class="study-block" aria-labelledby="nov13-intro-title">
+                      <h3 id="nov13-intro-title">引言</h3>
+                      <p>請每一位組員都準備一份 3–5 分鐘的見證（新舊不拘）！</p>
+                    </section>
+                  </div>
+                </article>
+              </div>
+            </li>
+            <li class="schedule-item has-content" data-search="11/20 11月20日 認識耶穌的權柄 從心裡發出的言語 太12:22–37 馬太福音12:22–37 小琦 已完成 歷史資料 講義 PDF 直接開啟講義">
+              <div class="schedule-item-main">
+                <time class="schedule-date" datetime="2026-11-20">11/20</time>
+                <div class="schedule-topic">
+                  <strong class="direct-handout-title">認識耶穌的權柄——從心裡發出的言語</strong>
+                  <span class="schedule-leader">太 12:22–37｜帶領人：小琦</span>
+                  <a class="direct-handout-button" href="https://rickych3n.github.io/friday-bible-study/handout/2026-11-20.html" target="_blank" rel="noopener" data-direct-handout="2026-11-20" aria-label="11/20 查經講義">📄 點擊直接開啟講義（可列印／存 PDF）</a>
+                </div>
+              </div>
+            </li>
+            <li class="schedule-item" data-search="11/27 11月27日 感恩節放假">
+              <time class="schedule-date" datetime="2026-11-27">11/27</time>
+              <div class="schedule-topic"><strong>感恩節放假</strong></div>
+            </li>
+          </ol>
+          <h3 class="schedule-month">十二月</h3>
+          <ol class="schedule-list">
+            <li class="schedule-item has-content" data-search="12/4 12月4日 邪惡世代的警告 太12:38–45 馬太福音12:38–45 妙瑛">
+              <div class="schedule-item-main">
+                <time class="schedule-date" datetime="2026-12-04">12/4</time>
+                <div class="schedule-topic">
+                  <strong class="direct-handout-title">邪惡世代的警告</strong>
+                  <span class="schedule-leader">太 12:38–45｜帶領人：妙瑛</span>
+                  <a class="direct-handout-button" href="https://rickych3n.github.io/friday-bible-study/handout/2026-12-04.html" target="_blank" rel="noopener" data-direct-handout="2026-12-04" aria-label="12/4 查經講義">📄 點擊直接開啟講義（可列印／存 PDF）</a>
+                </div>
+              </div>
+            </li>
+            <li class="schedule-item has-content" data-search="12/11 12月11日 誰是耶穌真正的家人 太12:46–50 馬太福音12:46–50 April 已完成 歷史資料 風沙盡頭遇見祢 風雨中的恩典 講義 PDF 直接開啟講義">
+              <div class="schedule-item-main">
+                <time class="schedule-date" datetime="2026-12-11">12/11</time>
+                <div class="schedule-topic">
+                  <strong class="direct-handout-title">誰是耶穌真正的家人</strong>
+                  <span class="schedule-leader">太 12:46–50｜帶領人：April</span>
+                  <div class="week-songs">
+                    <div class="song-grid">
+                      <div class="song-card">
+                        <a class="song-link" href="https://www.youtube.com/watch?v=w5pygMpFPu8" target="_blank" rel="noopener noreferrer"><span class="song-title">🎵 風沙盡頭遇見祢</span></a>
+                      </div>
+                      <div class="song-card">
+                        <a class="song-link" href="https://www.youtube.com/watch?v=FGT8VRgOV84" target="_blank" rel="noopener noreferrer"><span class="song-title">🎵 風雨中的恩典</span></a>
+                      </div>
+                    </div>
+                  </div>
+                  <a class="direct-handout-button" href="https://rickych3n.github.io/friday-bible-study/handout/2026-12-11.html" target="_blank" rel="noopener" data-direct-handout="2026-12-11" aria-label="12/11 查經講義">📄 點擊直接開啟講義（可列印／存 PDF）</a>
+                </div>
+              </div>
+            </li>
+            <li class="schedule-item has-content" data-search="12/18 12月18日 耶穌撒種的比喻 撒種的比喻 查經 太13:1–23 馬太福音13:1–23 接紅 已完成 歷史資料 我需要有你在我生命中 主我願像祢 講義 PDF 直接開啟講義">
+              <div class="schedule-item-main">
+                <time class="schedule-date" datetime="2026-12-18">12/18</time>
+                <div class="schedule-topic">
+                  <strong class="direct-handout-title">耶穌撒種的比喻</strong>
+                  <span class="schedule-leader">太 13:1–23｜帶領人：接紅</span>
+                  <div class="week-songs">
+                    <div class="song-grid song-grid-stacked">
+                      <div class="song-card">
+                        <a class="song-link" href="https://www.youtube.com/watch?v=d_l67jbjXVI" target="_blank" rel="noopener noreferrer"><span class="song-title">🎵 我需要有你在我生命中</span></a>
+                        <p class="song-note"><span class="song-source">有情天《活出真正的你》CD03｜詞：葛兆昕，曲：陳慧瑟</span></p>
+                      </div>
+                      <div class="song-card">
+                        <a class="song-link" href="https://www.youtube.com/watch?v=Go838gLLpWw" target="_blank" rel="noopener noreferrer"><span class="song-title">🎵 主，我願像祢</span></a>
+                        <p class="song-note"><span class="song-source">宇宙光傳統詩歌｜詞：Thomas O. Chisholm，曲：William J. Kirkpatrick</span></p>
+                      </div>
+                    </div>
+                  </div>
+                  <a class="direct-handout-button" href="https://rickych3n.github.io/friday-bible-study/handout/2026-12-18.html" target="_blank" rel="noopener" data-direct-handout="2026-12-18" aria-label="12/18 查經講義">📄 點擊直接開啟講義（可列印／存 PDF）</a>
+                </div>
+              </div>
+            </li>
+            <li class="schedule-item is-current" data-search="12/25 12月25日 聖誕節 聚會暫停一次 暫停 本週">
+              <time class="schedule-date" datetime="2026-12-25">12/25</time>
+              <div class="schedule-topic"><strong>聖誕節 - 聚會暫停一次</strong></div>
+              <span class="current-mark">本週</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="content-section" id="archive" aria-labelledby="archive-title">
+        <h2 class="section-title" id="archive-title">歷史資料</h2>
+        <div class="section-heading">
+          <div>
+            <p>過去各週的查經內容會依日期收錄在這裡。</p>
+          </div>
+        </div>
+        <div class="empty-state">
+          <strong>已收錄 9 份歷史資料</strong>
+          <p>10/9〈責備與邀請〉、10/16〈在忙亂的中年生涯裡站穩腳步〉、10/23〈規矩重要，還是人重要？〉、11/6〈顧惜與體恤人的主〉、11/13〈感恩節聖詩同唱，恩典共享〉、11/20〈認識耶穌的權柄——從心裡發出的言語〉、12/4〈邪惡世代的警告〉、12/11〈誰是耶穌真正的家人〉、12/18〈耶穌撒種的比喻〉已收錄在上方查經週曆；點擊日期即可展開完整內容；11/20、12/4、12/11、12/18 點擊直接開啟講義。</p>
+        </div>
+      </section>
+
+      <section class="content-section" id="search" aria-labelledby="search-title">
+        <h2 class="section-title" id="search-title">搜尋查經資料</h2>
+        <div class="section-heading">
+          <div>
+            <p>可依主題、經文或日期尋找過去內容。</p>
+          </div>
+        </div>
+        <div class="search-box">
+          <label class="search-label" for="search-input">輸入搜尋內容</label>
+          <form class="search-row" id="search-form" role="search">
+            <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="例如：主題、經文或日期" />
+            <button class="search-button" type="submit">搜尋</button>
+          </form>
+          <p class="search-hint">可搜尋日期、經文、主題或帶領人。</p>
+          <div id="search-result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="content-section" id="contact" aria-labelledby="contact-title">
+        <h2 class="section-title" id="contact-title">與我們聯繫</h2>
+        <div class="contact-panel">
+          <div>
+            <p>代禱事項、見證分享，或網站使用問題，都歡迎透過表單告訴我們。</p>
+          </div>
+          <a class="contact-button" href="https://docs.google.com/forms/d/e/1FAIpQLSd2yFq-6Uf9jTmXFI21kzduwr4Pa6p1mYqszS0FjyuLR-8E_w/viewform" target="_blank" rel="noopener noreferrer">填寫聯繫表單</a>
+        </div>
+      </section>
+
+      <section class="guide-view" id="zoom-guide" aria-labelledby="guide-title" hidden>
+        <a class="back-link" href="#this-week">← 回首頁</a>
+        <h1 id="guide-title" style="margin-top:26px;">如何用 Zoom 分享查經網頁</h1>
+        <p class="guide-lede">只要一部手機或平板就可以。分享開始之後，你可以離開 Zoom 畫面去開瀏覽器，大家仍然看得到你的螢幕，會議不會中斷。</p>
+
+        <div class="guide-block">
+          <h2>準備（會前先做好）</h2>
+          <ol class="guide-steps">
+            <li>先用瀏覽器打開查經網頁，讓它停在那裡等一下用。</li>
+            <li>打開「勿擾模式」，免得電話打進來跳出畫面。</li>
+            <li>電量要夠，最好插著充電線。</li>
+            <li>先點開經文標題右邊的『📄 講義』，分享時用講義頁帶領，畫面最乾淨。</li>
+          </ol>
+        </div>
+
+        <div class="guide-block device-block">
+          <h2>iPhone / iPad 步驟</h2>
+          <ol class="guide-steps">
+            <li>進入 Zoom 會議，點下方工具列的「Share（分享）」。如果看不到工具列，先輕點一下螢幕，它就會出現。</li>
+            <li>會跳出一個選單，只點最上面綠色的「Share screen（分享螢幕）」。下面其他選項（Zoom Canvas、Zoom Whiteboards、Photos、Share Camera、Website URL、Bookmark）都不用理、不要點。</li>
+            <li>接著會跳出 iOS 的「螢幕廣播（Screen Broadcast）」畫面：確認選的是 Zoom，把「麥克風（Microphone）」打開（詩歌才有聲音），點「開始廣播（Start Broadcast）」，等倒數 3 秒，分享就開始了。</li>
+            <li><strong>關鍵一步：</strong>回到主畫面（從螢幕底部往上滑），點瀏覽器。你離開 Zoom，分享不會斷，大家現在看到的是你的瀏覽器。</li>
+            <li>打開查經網頁（剛才準備好的那一頁），照著帶領查經；點詩歌連結跳到 YouTube，大家也看得到、聽得到。</li>
+            <li>要回到 Zoom 看大家：點畫面上方的紅色（或紫色）橫條，就會回到 Zoom。</li>
+            <li>結束時：回 Zoom 點「停止分享（Stop Share）」。</li>
+          </ol>
+        </div>
+
+        <div class="guide-block device-block">
+          <h2>Android 步驟</h2>
+          <ol class="guide-steps">
+            <li>進入 Zoom 會議，點下方「Share（分享）」。</li>
+            <li>選「Screen（螢幕）」。</li>
+            <li>跳出詢問時，記得勾選「分享裝置音訊」（詩歌才有聲音），再點「立即開始」。</li>
+            <li><strong>關鍵一步：</strong>按主畫面鍵回到桌面，點瀏覽器。你離開 Zoom，分享不會斷，大家現在看到的是你的瀏覽器。</li>
+            <li>打開查經網頁，照著帶領；點詩歌連結跳到 YouTube，大家也看得到、聽得到。</li>
+            <li>要回到 Zoom：點畫面上的 Zoom 小圖示（或下拉通知欄點 Zoom），就會回到會議。</li>
+            <li>結束時：回 Zoom 點「停止分享（Stop Share）」。</li>
+          </ol>
+        </div>
+
+        <div class="guide-block">
+          <h2>真的不會操作？可以分工帶領</h2>
+          <p>不用擔心，帶領的人不一定要自己操作分享。</p>
+          <p>分工的方法很簡單：帶領的人只負責出聲帶領查經；另一位組員負責分享查經網頁——聽到帶領的人講到哪裡，就滑到哪裡、點開詩歌。</p>
+          <p>只要事先講好：這週誰帶領、誰負責分享翻頁，就沒問題了。</p>
+          <p>小提醒：負責分享的組員需要有分享權限；主持人可以先把他設為「共同主持人」，或開啟允許參加者分享。</p>
+          <p>一句實話：Zoom 有「遠端控制」功能，但只能接手電腦分享的畫面；手機分享的畫面，別人沒辦法接手操作。所以分工帶領是最穩當的方法。</p>
+        </div>
+
+        <div class="guide-block">
+          <h2>常見問題</h2>
+          <div class="faq-item">
+            <h3>大家說沒聲音？</h3>
+            <p>iPhone：若大家聽不到詩歌的聲音，先確認廣播時麥克風有開；還是不行，在 Zoom 分享中的選單裡把「Share Device Audio（分享裝置音訊）」打開。Android：開始分享時要勾「分享裝置音訊」。</p>
+          </div>
+          <div class="faq-item">
+            <h3>找不到「開始廣播」？</h3>
+            <p>只有第一次分享會出現，點了以後等 3 秒倒數完就開始。</p>
+          </div>
+          <div class="faq-item">
+            <h3>分享中電話打進來？</h3>
+            <p>先開勿擾模式就不會跳畫面。</p>
+          </div>
+          <div class="faq-item">
+            <h3>選單裡的『Website URL』是什麼？</h3>
+            <p>那是 Zoom 內建的分享網頁功能，不用離開 Zoom 就能開網頁，比較簡單；但是它只分享畫面、不分享聲音——敬拜詩歌的影片大家會聽不到。所以我們用最上面的「Share screen」分享，網頁和詩歌聲音都沒問題。</p>
+          </div>
+          <div class="faq-item">
+            <h3>練習建議</h3>
+            <p>週五之前，可以自己先開一個只有自己的 Zoom 會議，照著上面步驟練一次，正式帶領時就不緊張了。</p>
+          </div>
+        </div>
+
+        <a class="back-link back-link-bottom" href="#this-week">← 回首頁</a>
+      </section>
+
+      <footer>查經內容公布後，可直接在手機、平板或電腦上閱讀。</footer>
+    </main>
+    <template id="oct16-study-template">
+      <article class="study-shell">
+        <header class="study-header">
+          <span class="study-status">已完成｜歷史資料</span>
+          <h2>10/16 查經｜在忙亂的中年生涯裡站穩腳步</h2>
+          <p class="study-meta">太6:33；箴12:18；雅1:19；加6:2｜帶領人：張平夷長老</p>
+          <div class="original-file-action">
+            <a class="original-file-link" href="https://onedrive.live.com/:w:/g/personal/5c5bf6af625ee022/IQDkqv_sZxlaSYBHUlGlj9OIARXWrOs1NsroIzZhnykDe10?rtime=qWuThE8r30g&amp;redeem=aHR0cHM6Ly8xZHJ2Lm1zL3cvYy81YzViZjZhZjYyNWVlMDIyL0lRRGtxdl9zWnhsYVNZQkhVbEdsajlPSUFSWFdyT3MxTnNyb0l6WmhueWtEZTEw" target="_blank" rel="noopener noreferrer">開啟原始文件</a>
+          </div>
+        </header>
+        <div class="study-body">
+          <section class="study-block">
+            <h3>相關經文</h3>
+            <blockquote class="scripture">
+              <p>太6:33　你們要先求他的國和他的義，這些東西都要加給你們了。</p>
+              <p>箴12:18　說話浮躁的，如刀刺人；智慧人的舌頭卻為醫人的良藥。</p>
+              <p>雅1:19　我親愛的弟兄們，這是你們所知道的。但你們各人要快快地聽，慢慢地說，慢慢地動怒。</p>
+              <p>加6:2　你們各人的重擔要互相擔當，如此，就完全了基督的律法。</p>
+            </blockquote>
+          </section>
+
+          <section class="study-block">
+            <h3>閱讀文章</h3>
+            <p class="article-source">本週閱讀材料｜本文翻譯自 Dorothy Littell Greco 發表於《Christianity Today》（2024年2月）的文章，翻譯：Harry Chou／校編：Yiting Tsai。</p>
+            <p>在父親突然病倒之際，有三件事幫助我維持住我的信仰和婚姻。</p>
+            <p>在我正要向教會的媽媽小組分享的前一刻，我的手機響了。表妹告訴我，我父親出事了，現在正在接受手術。我不太記得掛上電話後45分鐘的事。結束分享後，我飛奔回家，收拾好行李，驅車五個小時直奔在紐澤西州的醫院。</p>
+            <p>我父親摔了一跤，導致脛骨粉碎性骨折。在康復期間，他又得了敗血症。醫生告訴我，考慮到他的高齡和本來就有的疾病，他可能無法度過這關。雖然最後他挺了過來，但再也無法完全康復。就這樣，我開始了老人照護的工作。我和姐姐合力分擔照顧他，幫他處理賬單、維持住家基本狀況，不斷鼓勵他、陪他完成物理治療。因為他執意要在他住了50年的家裡安度晚年，所以在經過四個月的醫院治療後，我載著他虛弱的身軀回到家，幫助他完成心願。</p>
+            <p>在接下來的一年裡，父親從原本能獨立生活到事事需要依賴別人的突發轉變，在各個方面都影響到我的家庭生活。我努力地平衡工作和養育子女的責任，還要定期去紐澤西探視父親。與此同時，我的丈夫還在讀研究所，週間在學校教書，週末還要帶敬拜。我們見面的時間變少了，即使見面，也總是身心俱疲，一言不合就會大吵一架。我們急需良好的溝通，但卻沒有時間或精力有更深層的聊天，甚至親密的接觸。</p>
+            <p>根據社會學家的研究，這種情況在「嬰兒潮世代」（1945至1980年出生）的已婚夫婦之中越來越常見。由於平均結婚年齡一直緩慢上升（根據美國人口普查，女性平均結婚年齡為27歲，男性平均結婚年齡為29歲），加上現代人的平均預期壽命增長到略低於80歲，我們當中的許多人都可以預見到在我們生命的某個時刻，我們需要同時照養兩個世代的人。根據皮尤研究中心（Pew Research Center）的數據，在40-59歲的成年人中，68%的人至少有一位父母年齡65歲或以上，而在這個群體中，55%的人已經在某種形式上同時照顧父母及自己至少一位子女。</p>
+            <p>同時需要照顧上下兩代（成長中的孩子和年邁的父母）的家庭，即使有著最健全的婚姻也多少會受到影響。對蠟燭兩頭燒的中年人來說，我們必須分辨如何在為家人奉獻心力的同時，也保護和照顧好我們自己的婚姻。以下是我從自己的經驗中學到的一些功課：</p>
+
+            <h4 class="article-subhead">A、優先照顧你的靈命狀態和人際健康</h4>
+            <p>50歲的人看待信仰的態度肯定與30歲時有所不同。我們這個年紀的許多人對喧鬧不斷的活動感到厭倦，被靜謐的狀態所吸引，希望與耶穌建立深入的關係。但當我們晚上必須花時間幫助孩子申請大學，又要與父母討論「在家養老」的好壞處的時，維持和耶穌的關係特別不容易。我們每一項決定對未來有很大的影響，我們溝通與討論的都是很重要的事，我們的大腦常常在午夜過後仍嗡嗡作響。因此，靜下心來聆聽上帝的聲音是至關重要的。</p>
+            <p>在我驅車數百英哩探望父親的那幾個月，汽車成了我的禮拜堂。與其聽新聞或播客（Podcast），我常安靜地獨自開車或跟著敬拜的音樂唱詩歌。有像這樣的空間獨處禱告、深入反思——雖然次數不多——卻能讓我的靈魂得到愉悅的滿足，並溢出至增進我和丈夫的關係。</p>
+            <p>除了健康的靈命，我們人際關係的健康也需要被呵護。首先，我們需要有明確的人際界限。直言不諱地說出我們能做什麼、無法做什麼，有助於我們的父母、子女，尤其是配偶理解並學會尊重我們的能力限制，並相應地調整他們對我們的期望。設立人際界限的目的不是讓我們的生活變得更舒適或輕鬆，而是讓我們有空間自由地去做神要我們做的事。這也意味著，當我們這樣做的時候，我們需要拒絕一些好的機會，也會無可避免地會讓一些人失望（他們終能理解釋懷的）。</p>
+            <p>另一方面，我們必須直接的向配偶提出我們自己的需求，無論是簡單的請求，如準備晚餐，或比較複雜的要求，如請求對方有同理心、理解自己。為了避免在婚姻中累積埋怨（這在角色轉變時是很常見的），我們需要經常彼此服事、彼此犧牲，並且不計算自己的付出。</p>
+            <p>優先照顧我們自己個人的需求可能看起來很難。但是，如果我們希望我們的婚姻在照顧多代人的起起伏伏間不僅能夠生存，且能茁壯成長，那麼，好好照顧自己是必不可少的。正如艾波·山崎（April Yamasaki）在她的《四種禮物》（Four Gifts）一書中所寫，這是「一種生活的方式，一種能在我們服事上帝和他人的過程中支撐著我們的禮物。」</p>
+
+            <h4 class="article-subhead">B、進入更深的寬恕和恩典</h4>
+            <p>我和我父親的關係很複雜。我深愛他，感謝他對我和家人的供給與照顧。但在我成長的過程中，他一直在與酒精奮戰，他的酒癮為我留下很深的傷疤，伴隨著我進入成年。</p>
+            <p>把父親從復健中心接回家不久後，我坐在廚房餐桌旁，看著他強忍著淚水，聽臨終關懷工作人員解釋可能出現的生命終結情況。隨著我憤怒、失落和怨恨的情緒浮現的，是我的心同時為他而痛。無論他是多麼不合格的父親，無論他是否承認他的失敗，我知道上帝在邀請我去愛我的父親，只是這個過程比我想像的要艱難得多。</p>
+            <p>對與父母之間破裂的關係而言，癒合的過程往往是緩慢的，需要的寬恕也是多個層次的。萊斯利·菲爾茲（Leslie Leyland Fields）在《寬恕我們的父母》一書中寫道：「在父母親最需要的時候，我們可以給予他們祝福，而不是咒詛……無論這有多難做到，當恩慈與和解的富饒時刻到來時，它會改變你的人生軌跡，並同時改變他們的人生結局。」</p>
+            <p>就像我需要給父親恩典和憐憫才能更全心全意地服事他和愛他，同樣的，我也需要在婚姻中接受恩典的禮物。為了照顧父親，我在三個州之間奔波，以致忘記丈夫的生日，甚至從未登入兒子們的學習進度網站關心他們的學校生活，對家務也是丟三落四。這些失敗重挫我對自己設下的標準——我總是認為自己可以達到（甚至超越）別人對我的期望。這些失敗提醒了我，我何等深刻地需要恩典。感恩的是，這種恩典不僅透過耶穌澆灌在我身上，也透過我身邊其他人的愛和良善澆灌著我，其中最重要的是我的丈夫。</p>
+
+            <h4 class="article-subhead">C、基督裡的肢體</h4>
+            <p>當我們認識到自己的侷限性和需求時，我們才會去到我們最需要身處的地方——我們的群體／共同體（community）之中。只有在一群心志一樣的同行者的支持下，我們才有辦法履行對配偶和家人的義務。基督的肢體應在我們跌倒時扶我們起來，在我們流血時包紮我們的傷口，在我們疲憊時說鼓勵的話。允許自己展露脆弱和需要幫助之處，我們就不會在以為能自給自足的迷思下艱難地獨自度過這段時間。</p>
+            <p>在美國婚禮儀式上，經常會問賓客們這個簡單而重要的問題：「在場所有見證這個婚姻承諾的人，你們是否願意盡你們所能來支持這兩人的婚姻？」然後賓客們會集體承諾：「我們願意！」當我們掙扎著履行我們的婚約誓言時，主內共同體的承諾是我們的生命線。我們的朋友和家人都是不完美的人，但這並不妨礙我們坦然地、經常地向他們尋求一切我們需要的幫助——從禱告的支持到實際需求，如幫忙遛狗。請不要誤會，確實，有時在我們最需要教會的時候，教會也會讓我們感到失望，但教會能夠，也應這麼做——在我們最困難的時候支持並幫助我們。</p>
+            <p>而即使基督的跟隨者也有讓我們失望的時刻，耶穌永遠也不會。當中年的壓力把我們壓得喘不過氣的時候，祂是我們力量的源泉。耶穌說：「離了我，你們就不能做什麼」（約翰福音15:5）。在《平安的追尋與維持》一書中，雅克·菲利普神父（Father Jacques Philippe）再次強調這一點：「基督並沒有說『你們就不能多做些什麼事』，而是，『你們什麼都做不了』。」</p>
+            <p>若只憑著我們肉身的力量，我們經常會失敗。但是，倚靠著祂所賜的聖靈，在教會共同體的幫助下，我們可以喜樂地、充滿愛心地在服事我們家人的同時，堅固我們的婚姻。</p>
+          </section>
+
+          <section class="study-block">
+            <h3>討論問題</h3>
+            <ol class="question-list">
+              <li class="question-item"><h4><span class="sr-only">第 1 題</span></h4><p class="qa-line"><span class="qa-label">問題：</span>文章中的媽媽因為父親發生意外需要額外照顧而影響家庭／夫妻關係；在你我生命中，有沒有這樣或那樣的意外發生？當時我們是如何處理的？對我們有什麼衝擊？</p></li>
+              <li class="question-item"><h4><span class="sr-only">第 2 題</span></h4><p class="qa-line"><span class="qa-label">問題：</span>我們是否需要照顧上下兩代？在經濟、情感等方面是否都感到壓力山大？</p></li>
+              <li class="question-item"><h4><span class="sr-only">第 3 題</span></h4><p class="qa-line"><span class="qa-label">問題：</span>當我們的孩子們離開家去讀書後，我們夫妻在空巢後是如何相處的？</p></li>
+              <li class="question-item"><h4><span class="sr-only">第 4 題</span></h4><p class="qa-line"><span class="qa-label">問題：</span>你覺得這篇文章說的是否對？如果對，為什麼這三個建議（優先照顧靈命與人際健康、進入更深的寬恕和恩典、基督裡肢體的扶持）可以幫助我們？我們有何感想？有什麼實際的經驗？</p></li>
+              <li class="question-item"><h4><span class="sr-only">第 5 題</span></h4><p class="qa-line"><span class="qa-label">問題：</span>如何可以做到這三個方面？</p></li>
+              <li class="question-item"><h4><span class="sr-only">第 6 題</span></h4><p class="qa-line"><span class="qa-label">問題：</span>你覺得是否有別的建議可以幫助我們？</p></li>
+            </ol>
+          </section>
+        </div>
+      </article>
+    </template>
+
+    <template id="oct23-study-template">
+      <article class="study-shell">
+        <header class="study-header">
+          <span class="study-status">已完成｜歷史資料</span>
+          <h2>10/23 查經｜規矩重要，還是人重要？</h2>
+          <p class="study-meta">馬太福音 12:1–14｜帶領人：偉民</p>
+        </header>
+
+        <div class="study-body">
+          <section class="study-block">
+            <h3>當日詩歌</h3>
+            <div class="empty-state">
+              <strong>詩歌待補</strong>
+              <p>本週尚未提供詩歌連結。</p>
+            </div>
+          </section>
+
+          <section class="study-block">
+            <h3>引言</h3>
+            <p>2020年初，美國俄勒岡州一家美國銀行（U.S. Bank）的分行裡，一位客戶因為帳戶出了問題，暫時取不出自己的錢。櫃員 James 得知後，自己掏了 20 美元給這位客戶應急，James 的主管 Gilbert 也同意了這個做法。沒想到銀行以「員工不得離開崗位去私下接觸客戶」為由，把兩人都開除了。這件事被媒體報導後，引發了大量公眾的不滿和批評，美國銀行最終公開道歉，總公司的 CEO 親自出面，請兩人回去上班。</p>
+            <p>規矩本身不是壞事，但當規矩被用來懲罰一個出於憐憫去幫助別人的人時，問題就出現了。今天我們要看的這段經文裡，耶穌也面對了類似的處境——一群嚴守規條的宗教領袖，用規矩去挑剔、定罪別人，而耶穌的回應，讓我們看見神真正看重的是什麼。</p>
+          </section>
+
+          <section class="study-block">
+            <h3>經文｜馬太福音 12:1–14</h3>
+            <blockquote class="scripture">
+              <p><strong>1</strong> 那時，耶穌在安息日從麥地經過。他的門徒餓了，就掐起麥穗來吃。</p>
+              <p><strong>2</strong> 法利賽人看見，就對耶穌說：「看哪，你的門徒做安息日不可做的事了！」</p>
+              <p><strong>3</strong> 耶穌對他們說：「經上記著大衛和跟從他的人飢餓之時所做的事，你們沒有念過嗎？</p>
+              <p><strong>4</strong> 他怎麼進了神的殿，吃了陳設餅，這餅不是他和跟從他的人可以吃的，惟獨祭司才可以吃。</p>
+              <p><strong>5</strong> 再者，律法上所記的，當安息日，祭司在殿裡犯了安息日，還是沒有罪，你們沒有念過嗎？</p>
+              <p><strong>6</strong> 但我告訴你們，在這裡有一人比殿更大。</p>
+              <p><strong>7</strong> 「我喜愛憐恤，不喜愛祭祀。」你們若明白這話的意思，就不將無罪的當作有罪的了。</p>
+              <p><strong>8</strong> 因為人子是安息日的主。」</p>
+              <p><strong>9</strong> 耶穌離開那地方，進了一個會堂。</p>
+              <p><strong>10</strong> 那裡有一個人枯乾了一隻手。有人問耶穌說：「安息日治病，可以不可以？」意思是要控告他。</p>
+              <p><strong>11</strong> 耶穌說：「你們中間誰有一隻羊，當安息日掉在坑裡，不把它抓住拉上來呢？</p>
+              <p><strong>12</strong> 人比羊何等貴重呢！所以，在安息日做善事是可以的。」</p>
+              <p><strong>13</strong> 於是對那人說：「伸出手來！」他把手一伸，手就復了原，和那隻手一樣。</p>
+              <p><strong>14</strong> 法利賽人出去，商議怎樣可以除滅耶穌。</p>
+            </blockquote>
+          </section>
+
+          <section class="study-block">
+            <h3>查經問題</h3>
+            <ol class="question-list">
+              <li class="question-item">
+                <h4><span class="sr-only">第 1 題</span></h4>
+                <p class="question-scripture">經文（太 12:1–2）：「那時，耶穌在安息日從麥地經過。他的門徒餓了，就掐起麥穗來吃。法利賽人看見，就對耶穌說：『看哪，你的門徒做安息日不可做的事了！』」</p>
+                <p class="qa-line"><span class="qa-label">問題：</span>門徒在安息日做了什麼事？法利賽人指控他們什麼？</p>
+                <p class="qa-line"><span class="qa-label">答案：</span>門徒因為飢餓，在麥地裡掐了麥穗吃；法利賽人指控他們在安息日做了律法不准許做的事（把「掐麥穗」算作安息日禁止的「收割」工作）。</p>
+              </li>
+              <li class="question-item">
+                <h4><span class="sr-only">第 2 題</span></h4>
+                <p class="question-scripture">經文（太 12:3–4）：「經上記著大衛和跟從他的人飢餓之時所做的事……他怎麼進了神的殿，吃了陳設餅……惟獨祭司才可以吃。」</p>
+                <p class="qa-line"><span class="qa-label">問題：</span>耶穌舉大衛的例子回應法利賽人，這個例子說明了什麼？</p>
+                <p class="qa-line"><span class="qa-label">答案：</span>大衛和跟隨他的人在急難缺糧時，吃了按律法本來只有祭司才可以吃的陳設餅，卻沒有被定罪；說明人真實的需要，比對律法條文表面的堅持更重要。</p>
+              </li>
+              <li class="question-item">
+                <h4><span class="sr-only">第 3 題</span></h4>
+                <p class="question-scripture">經文（太 12:5）：「當安息日，祭司在殿裡犯了安息日，還是沒有罪，你們沒有念過嗎？」</p>
+                <p class="qa-line"><span class="qa-label">問題：</span>耶穌又舉祭司在安息日照常當值獻祭的例子，這說明了什麼？</p>
+                <p class="qa-line"><span class="qa-label">答案：</span>祭司在安息日依舊在聖殿裡工作卻不算有罪，說明律法本身也容許在特定的服事中有例外，關鍵在於事情的性質和背後的心意，而不是機械地套用條文。</p>
+              </li>
+              <li class="question-item">
+                <h4><span class="sr-only">第 4 題</span></h4>
+                <p class="question-scripture">經文（太 12:6）：「但我告訴你們，在這裡有一人比殿更大。」</p>
+                <p class="qa-line"><span class="qa-label">問題：</span>耶穌說「在這裡有一人比殿更大」，這句話是什麼意思？</p>
+                <p class="qa-line"><span class="qa-label">答案：</span>耶穌在宣告，祂自己比聖殿更大、更有權柄——祂才是真正配得人敬拜和順服的那一位，律法和聖殿原是為指向祂而設立的。</p>
+              </li>
+              <li class="question-item">
+                <h4><span class="sr-only">第 5 題</span></h4>
+                <p class="question-scripture">經文（太 12:7）：「我喜愛憐恤，不喜愛祭祀。你們若明白這話的意思，就不將無罪的當作有罪的了。」</p>
+                <p class="qa-line"><span class="qa-label">問題：</span>耶穌引用何西阿書 6:6「我喜愛憐恤，不喜愛祭祀」，這是要指出法利賽人什麼問題？</p>
+                <p class="qa-line"><span class="qa-label">答案：</span>指出他們只看重外在的禮儀規條，卻忽略了律法背後神真正看重的憐恤之心，以至於錯誤地定了無罪之人的罪。</p>
+              </li>
+              <li class="question-item">
+                <h4><span class="sr-only">第 6 題</span></h4>
+                <p class="question-scripture">經文（太 12:8）：「因為人子是安息日的主。」</p>
+                <p class="qa-line"><span class="qa-label">問題：</span>耶穌宣告「人子是安息日的主」，這句話的意義是什麼？</p>
+                <p class="qa-line"><span class="qa-label">答案：</span>耶穌宣告，祂對安息日的設立和解釋擁有最終的權柄；安息日真正的意義，是由祂——而不是由人後來添加的規條——來定義和成全的。</p>
+              </li>
+              <li class="question-item">
+                <h4><span class="sr-only">第 7 題</span></h4>
+                <p class="question-scripture">經文（太 12:9–10）：「那裡有一個人枯乾了一隻手。有人問耶穌說：『安息日治病，可以不可以？』意思是要控告他。」</p>
+                <p class="qa-line"><span class="qa-label">問題：</span>法利賽人在會堂裡向耶穌提出什麼問題？他們的動機是什麼？</p>
+                <p class="qa-line"><span class="qa-label">答案：</span>他們問「安息日治病，可以不可以」；動機並不是真心求教，而是想找把柄來控告耶穌。</p>
+              </li>
+              <li class="question-item">
+                <h4><span class="sr-only">第 8 題</span></h4>
+                <p class="question-scripture">經文（太 12:11–12）：「誰有一隻羊，當安息日掉在坑裡，不把它抓住拉上來呢？人比羊何等貴重呢！所以，在安息日做善事是可以的。」</p>
+                <p class="qa-line"><span class="qa-label">問題：</span>耶穌用什麼比方來回答他們？這說明了一個什麼原則？</p>
+                <p class="qa-line"><span class="qa-label">答案：</span>耶穌舉例說，如果一隻羊在安息日掉在坑裡，人尚且會把它拉上來；人比羊貴重得多，所以在安息日行善、醫治有需要的人是可以的——說明憐憫人真實的需要，高於對律法字面的死守。</p>
+              </li>
+              <li class="question-item">
+                <h4><span class="sr-only">第 9 題</span></h4>
+                <p class="question-scripture">經文（太 12:13–14）：「他把手一伸，手就復了原……法利賽人出去，商議怎樣可以除滅耶穌。」</p>
+                <p class="qa-line"><span class="qa-label">問題：</span>耶穌醫治了那人枯乾的手之後，法利賽人的反應是什麼？</p>
+                <p class="qa-line"><span class="qa-label">答案：</span>法利賽人不但沒有因這神蹟感恩或反省，反而出去商議怎樣除滅耶穌。</p>
+              </li>
+              <li class="question-item">
+                <h4><span class="sr-only">第 10 題</span></h4>
+                <p class="question-scripture">經文（太 12:1–14）：「我喜愛憐恤，不喜愛祭祀……因為人子是安息日的主。」</p>
+                <p class="qa-line"><span class="qa-label">問題：</span>縱觀這兩次安息日的挑戰，耶穌回應的核心原則是什麼？</p>
+                <p class="qa-line"><span class="qa-label">答案：</span>律法真正的精神在於神的憐恤，而不是死守外在的規條；耶穌以「安息日的主」的身分，清楚地把憐恤人的需要放在首位。</p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="study-block">
+            <h3>經文總意</h3>
+            <p>如果我們用自己的話講一遍今天所查的這段經文，是這樣一個意思——有一個安息日，耶穌的門徒因為飢餓掐了麥穗吃，法利賽人就指控他們犯了安息日的規條。耶穌引用大衛在急難中吃陳設餅、祭司在安息日照常在殿裡當值的例子，指出律法真正看重的是憐恤而不是死守祭祀條文，並且宣告自己就是安息日的主。後來在會堂裡，法利賽人又故意用一個手枯乾的病人來試探耶穌，想找把柄控告祂；耶穌卻用「人比羊貴重」的比方，當眾醫治了那人的手。法利賽人非但不悔改，反而出去商議怎樣除滅耶穌。</p>
+          </section>
+
+          <section class="study-block">
+            <h3>釋經主題</h3>
+            <div class="theme-panel">
+              <p><span class="qa-label">問題：</span>面對只看重規條、卻忽略憐恤的宗教領袖，耶穌是怎樣回應的？</p>
+              <p><span class="qa-label">答案：</span>耶穌宣告，律法真正的精神在於神的憐恤，而非死守外在規條；並且祂宣告自己就是安息日的主，安息日乃是為人的益處而設立的。</p>
+            </div>
+          </section>
+
+          <section class="study-block">
+            <h3>應用原則</h3>
+            <div class="theme-panel">
+              <p><span class="qa-label">問題：</span>耶穌指出律法真正的精神在於神的憐恤而非死守規條，這對今天的信徒有什麼跨越時代的教導？</p>
+              <p><span class="qa-label">答案：</span>信徒無論在教會、職場還是家庭中，在持守規矩和原則的同時，更要學習耶穌的心腸，以憐恤對待身邊有需要的人，而不是讓規條成為論斷、轄制別人的工具。</p>
+            </div>
+          </section>
+
+          <section class="study-block">
+            <h3>應用問題</h3>
+            <ol class="application-list">
+              <li>在教會、職場或家庭中，有沒有一次我因為「按規矩辦事」而對某人說了重話，卻沒有先了解對方正在經歷什麼？如果重來一次，我願意怎麼做？</li>
+              <li>回想最近一次自己真實有需要、卻被人用規則或流程「卡住」的經歷，當時心裡是什麼感受？這段經歷讓我對經文中那位手枯乾的人多了什麼樣的體會？</li>
+              <li>這週具體有誰、在哪一件事上，正需要我放下「規矩先行」的習慣，主動伸出憐恤的手（比如多一點通融、多問一句近況、多一分耐心）？我打算怎麼做？</li>
+            </ol>
+          </section>
+        </div>
+      </article>
+    </template>
+
+    <script>
+      (function () {
+        var oct16Template = document.getElementById('oct16-study-template');
+        document.querySelectorAll('[data-oct16-content]').forEach(function (container) {
+          container.appendChild(oct16Template.content.cloneNode(true));
+        });
+
+        var oct23Template = document.getElementById('oct23-study-template');
+        document.querySelectorAll('[data-oct23-content]').forEach(function (container) {
+          container.appendChild(oct23Template.content.cloneNode(true));
+        });
+
+        var today = new Date();
+        var weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+        var todayDate = document.getElementById('today-date');
+        todayDate.textContent = '今天是' + today.getFullYear() + '年' + (today.getMonth() + 1) + '月' + today.getDate() + '日 ' + weekdays[today.getDay()];
+
+        var meetingZone = 'America/Los_Angeles';
+
+        function zoneParts(date, timeZone) {
+          var parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: timeZone,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hourCycle: 'h23'
+          }).formatToParts(date);
+          var values = {};
+          parts.forEach(function (part) {
+            if (part.type !== 'literal') values[part.type] = part.value;
+          });
+          return {
+            year: Number(values.year),
+            month: Number(values.month),
+            day: Number(values.day),
+            hour: Number(values.hour),
+            minute: Number(values.minute)
+          };
+        }
+
+        function zonedDate(year, month, day, hour, minute, timeZone) {
+          var target = Date.UTC(year, month - 1, day, hour, minute);
+          var instant = target;
+          for (var i = 0; i < 3; i += 1) {
+            var actual = zoneParts(new Date(instant), timeZone);
+            var actualAsUtc = Date.UTC(actual.year, actual.month - 1, actual.day, actual.hour, actual.minute);
+            instant += target - actualAsUtc;
+          }
+          return new Date(instant);
+        }
+
+        var meetingLabelEl = document.getElementById('meeting-date-label');
+        var bayAreaToday, bayAreaDate, fridayYear, fridayMonth, fridayDay, meetingInstant, browserZone;
+        if (meetingLabelEl) {
+        bayAreaToday = zoneParts(today, meetingZone);
+        bayAreaDate = new Date(Date.UTC(bayAreaToday.year, bayAreaToday.month - 1, bayAreaToday.day));
+        var bayAreaWeekday = bayAreaDate.getUTCDay();
+        bayAreaDate.setUTCDate(bayAreaDate.getUTCDate() + ((5 - bayAreaWeekday + 7) % 7));
+
+        fridayYear = bayAreaDate.getUTCFullYear();
+        fridayMonth = bayAreaDate.getUTCMonth() + 1;
+        fridayDay = bayAreaDate.getUTCDate();
+        meetingInstant = zonedDate(fridayYear, fridayMonth, fridayDay, 19, 0, meetingZone);
+        meetingLabelEl.textContent = '週五晚上 7:00（美國舊金山灣區時間）';
+
+        browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        }
+        if (meetingLabelEl && browserZone && browserZone !== meetingZone) {
+          var localParts = new Intl.DateTimeFormat('zh-Hant', {
+            timeZone: browserZone,
+            month: 'numeric',
+            day: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+          }).formatToParts(meetingInstant);
+          var localValues = {};
+          localParts.forEach(function (part) {
+            if (part.type !== 'literal') localValues[part.type] = part.value;
+          });
+          document.getElementById('local-meeting-date-label').textContent = localValues.month + '月' + localValues.day + '日 ' + localValues.dayPeriod + ' ' + localValues.hour + ':' + localValues.minute;
+          document.getElementById('local-meeting-time').hidden = false;
+        }
+
+        var sizes = [17, 19, 21, 23, 25];
+        var FONT_KEY = 'fridayFontSizeIndex';
+        var current = 1;
+        try {
+          var saved = parseInt(localStorage.getItem(FONT_KEY), 10);
+          if (!isNaN(saved) && saved >= 0 && saved < sizes.length) current = saved;
+          else if (typeof window.__fontIndex === 'number') current = window.__fontIndex;
+        } catch (e) { /* storage unavailable: keep the default step */ }
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll('.font-button');
+
+        function applySize() {
+          root.style.setProperty('--base-size', sizes[current] + 'px');
+          buttons.forEach(function (button) {
+            if (button.dataset.size === 'down') button.disabled = current === 0;
+            if (button.dataset.size === 'up') button.disabled = current === sizes.length - 1;
+          });
+        }
+        window.__applyFontSize = applySize;
+
+        buttons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            if (button.dataset.size === 'down') current = Math.max(0, current - 1);
+            if (button.dataset.size === 'up') current = Math.min(sizes.length - 1, current + 1);
+            if (button.dataset.size === 'reset') current = 1;
+            try { localStorage.setItem(FONT_KEY, String(current)); } catch (e) { /* ignore */ }
+            applySize();
+          });
+        });
+
+        function normalizeSearch(value) {
+          return value.toLocaleLowerCase('zh-Hant').replace(/\s+/g, '');
+        }
+
+        document.getElementById('search-form').addEventListener('submit', function (event) {
+          event.preventDefault();
+          var input = document.getElementById('search-input');
+          var query = normalizeSearch(input.value.trim());
+          var result = document.getElementById('search-result');
+          result.replaceChildren();
+
+          if (!query) {
+            result.textContent = '請先輸入要搜尋的主題、經文、帶領人或日期。';
+            input.focus();
+            return;
+          }
+
+          var matches = Array.prototype.filter.call(document.querySelectorAll('.schedule-item'), function (item) {
+            return normalizeSearch(item.dataset.search).indexOf(query) !== -1;
+          });
+
+          if (!matches.length) {
+            result.textContent = '找不到符合「' + input.value.trim() + '」的週曆資料。';
+            return;
+          }
+
+          var summary = document.createElement('p');
+          summary.className = 'result-summary';
+          summary.textContent = '找到 ' + matches.length + ' 筆週曆資料';
+          result.appendChild(summary);
+
+          var list = document.createElement('ul');
+          list.className = 'result-list';
+          matches.forEach(function (item) {
+            var row = document.createElement('li');
+            var date = document.createElement('time');
+            date.dateTime = item.querySelector('time').dateTime;
+            date.textContent = item.querySelector('time').textContent;
+            var detail = document.createElement('span');
+            detail.textContent = item.querySelector('.schedule-topic').innerText.replace(/\n/g, ' · ');
+            row.appendChild(date);
+            row.appendChild(detail);
+            list.appendChild(row);
+          });
+          result.appendChild(list);
+        });
+
+        document.querySelectorAll('.nav-link[href^="#"]').forEach(function (link) {
+          link.addEventListener('click', function () {
+            document.querySelectorAll('.nav-link').forEach(function (item) {
+              item.removeAttribute('aria-current');
+            });
+            link.setAttribute('aria-current', 'page');
+          });
+        });
+
+        document.querySelectorAll('.study-toggle').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var panel = document.getElementById(button.getAttribute('aria-controls'));
+            var expanded = button.getAttribute('aria-expanded') === 'true';
+            button.setAttribute('aria-expanded', String(!expanded));
+            panel.hidden = expanded;
+            var hint = button.querySelector('.study-toggle-hint');
+            if (hint) {
+              var isHome = button.classList.contains('home-study-toggle');
+              hint.textContent = expanded
+                ? (isHome ? '點擊展開本週查經內容' : '點擊展開完整查經內容')
+                : (isHome ? '點擊收合本週查經內容' : '點擊收合完整查經內容');
+            }
+          });
+        });
+
+        applySize();
+      })();
+    </script>
+    <script src="assets/i18n.js"></script>
+    <script>
+      (function () {
+        var guide = document.getElementById('zoom-guide');
+        if (!guide) return;
+        var homeBlocks = Array.prototype.filter.call(document.querySelectorAll('main > *'), function (el) {
+          return el !== guide;
+        });
+        var guideOpen = false;
+        function syncView(isInitial) {
+          var show = /(?:^#|&)zoom-guide(?:&|$)/.test(location.hash);
+          if (show === guideOpen && (show || !guide.hidden)) return;
+          guideOpen = show;
+          guide.hidden = !show;
+          homeBlocks.forEach(function (el) { el.hidden = show; });
+          if (!isInitial) window.scrollTo(0, 0);
+        }
+        window.addEventListener('hashchange', function () { syncView(false); });
+        document.addEventListener('click', function (event) {
+          var nav = event.target.closest && event.target.closest('.nav-link');
+          if (nav && (nav.getAttribute('href') || '').charAt(0) === '#' && guideOpen) {
+            guideOpen = false;
+            guide.hidden = true;
+            homeBlocks.forEach(function (el) { el.hidden = false; });
+          }
+        }, true);
+        syncView(true);
+      })();
+    </script>
+    <script>
+      (function () {
+        // Hosted handouts (GitHub Pages). HOSTED_HANDOUTS maps a week's
+        // date to its hosted handout entry: { url, en, sc }.
+        //   url — the Traditional Chinese handout (always exists for a
+        //         mapped week); 繁體 UI always links here.
+        //   en  — true only when an English handout (<date>-en.html) has
+        //         been published for that week. English UI then links to
+        //         the English file (url with -en before .html); when en
+        //         is false, English UI still links to the Traditional
+        //         handout.
+        //   sc  — true only when a Simplified Chinese handout
+        //         (<date>-zh-cn.html) has been published for that week
+        //         (trilingual handouts since 2026-12-13). 简体 UI then
+        //         links to the Simplified file (url with -zh-cn before
+        //         .html); when sc is false, 简体 UI still links to the
+        //         Traditional handout.
+        // To publish another language's handout later, flip only that
+        // week's en/sc flag to true — do not hardcode dates or URLs in
+        // the layout logic below.
+        // For each mapped week, one small, quiet text link is added at
+        // the right end of that week's scripture title row; it opens the
+        // hosted page in a new tab, at top level, outside the Muse
+        // shell. Weeks not in the map get no link. Weeks with no in-page
+        // study panel get the same link at the right end of their
+        // calendar row. The featured (current) week is also presented in
+        // the homepage panel (.home-week-study) outside its calendar
+        // item, so that panel's scripture title row gets the same link
+        // too. Language switches re-run applyLabels(), which refreshes
+        // label, aria-label and href on every rendered handout link
+        // (homepage panel, calendar rows and archive alike).
+        var HOSTED_HANDOUTS = {
+          '2026-10-09': { url: 'https://rickych3n.github.io/friday-bible-study/handout/2026-10-09.html', en: false, sc: false },
+          '2026-10-16': { url: 'https://rickych3n.github.io/friday-bible-study/handout/2026-10-16.html', en: false, sc: false },
+          '2026-10-23': { url: 'https://rickych3n.github.io/friday-bible-study/handout/2026-10-23.html', en: false, sc: false },
+          '2026-11-06': { url: 'https://rickych3n.github.io/friday-bible-study/handout/2026-11-06.html', en: true, sc: false },
+          '2026-11-20': { url: 'https://rickych3n.github.io/friday-bible-study/handout/2026-11-20.html', en: true, sc: false },
+          '2026-12-04': { url: 'https://rickych3n.github.io/friday-bible-study/handout/2026-12-04.html', en: true, sc: false },
+          '2026-12-11': { url: 'https://rickych3n.github.io/friday-bible-study/handout/2026-12-11.html', en: true, sc: false },
+          '2026-12-18': { url: 'https://rickych3n.github.io/friday-bible-study/handout/2026-12-18.html', en: true, sc: true }
+        };
+        function handoutUrl(date, lang) {
+          var entry = HOSTED_HANDOUTS[date];
+          if (!entry) return '';
+          // Tolerate a legacy plain-string entry during syncs.
+          var base = typeof entry === 'string' ? entry : entry.url;
+          var isObject = !!(entry && typeof entry === 'object');
+          if (lang === 'en' && isObject && entry.en === true) {
+            return base.replace(/\.html$/, '-en.html');
+          }
+          if (lang === 'zh-Hans' && isObject && entry.sc === true) {
+            return base.replace(/\.html$/, '-zh-cn.html');
+          }
+          return base;
+        }
+        var LABELS = {
+          'zh-Hant': '📄 講義',
+          'zh-Hans': '📄 讲义',
+          'en': '📄 Handout'
+        };
+        var ARIA_LABELS = {
+          'zh-Hant': '查經講義',
+          'zh-Hans': '查经讲义',
+          'en': 'Handout'
+        };
+        var links = [];
+
+        function currentLang() {
+          var fromHash = (location.hash.match(/(?:^#|&)lang=(zh-Hant|zh-Hans|en)(?:&|$)/) || [])[1];
+          return fromHash || document.documentElement.lang || 'zh-Hant';
+        }
+        function applyLabels() {
+          var lang = currentLang();
+          links.forEach(function (link) {
+            if (link.hasAttribute('data-direct-handout')) {
+              link.setAttribute('href', handoutUrl(link.getAttribute('data-direct-handout'), lang));
+              return;
+            }
+            link.textContent = LABELS[lang] || LABELS['zh-Hant'];
+            link.setAttribute('aria-label', ARIA_LABELS[lang] || ARIA_LABELS['zh-Hant']);
+            link.setAttribute('title', ARIA_LABELS[lang] || ARIA_LABELS['zh-Hant']);
+            var date = link.getAttribute('data-handout-date');
+            if (date) link.setAttribute('href', handoutUrl(date, lang));
+          });
+        }
+        function scriptureHeading(panel) {
+          var headings = panel.querySelectorAll('.study-block h3');
+          for (var i = 0; i < headings.length; i += 1) {
+            var text = headings[i].textContent.replace(/\s+/g, ' ').trim();
+            if (text.indexOf('經文｜') === 0 || text.indexOf('經文 |') === 0 || text.indexOf('经文｜') === 0 || text.indexOf('经文 |') === 0 || text.indexOf('Scripture |') === 0 || text.indexOf('相關經文') === 0 || text.indexOf('相关经文') === 0 || text.indexOf('Related Scripture') === 0) {
+              return headings[i];
+            }
+          }
+          return null;
+        }
+        function addHeadingLink(panel, date) {
+          var heading = scriptureHeading(panel);
+          if (!heading || heading.querySelector('.handout-link')) return;
+          heading.classList.add('scripture-title-row');
+          var span = document.createElement('span');
+          span.className = 'scripture-title-text';
+          while (heading.firstChild) span.appendChild(heading.firstChild);
+          heading.appendChild(span);
+          var link = document.createElement('a');
+          link.className = 'handout-link';
+          link.setAttribute('href', handoutUrl(date, currentLang()));
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener');
+          link.setAttribute('data-no-i18n', '');
+          link.setAttribute('data-handout-date', date);
+          heading.appendChild(link);
+          links.push(link);
+        }
+        function addLink(date) {
+          // Simplified weeks (standard format for new weeks; currently 11/20, 12/4, 12/11, 12/18): the calendar row
+          // carries ONE centered handout button (data-direct-handout).
+          // Register every such anchor (the featured week shows the same
+          // button in the homepage panel as well) so language switches
+          // keep their hrefs correct (English handout when available),
+          // and add no extra tiny link or icon button.
+          var directs = document.querySelectorAll('[data-direct-handout="' + date + '"]');
+          if (directs.length) {
+            directs.forEach(function (direct) {
+              if (links.indexOf(direct) === -1) links.push(direct);
+            });
+            return;
+          }
+          var time = document.querySelector('time[datetime="' + date + '"]');
+          var item = time && time.closest('.schedule-item');
+          var panel = item && item.querySelector('.week-study');
+          if (!panel) {
+            // Weeks with no in-page study panel and no direct-handout
+            // button: their calendar row title is the scripture reference
+            // itself, so the same small link goes at the right end of
+            // that calendar row instead.
+            if (item && !item.querySelector('.handout-link')) {
+              var topic = item.querySelector('.schedule-topic') || item;
+              var rowLink = document.createElement('a');
+              rowLink.className = 'handout-link handout-link-row';
+              rowLink.setAttribute('href', handoutUrl(date, currentLang()));
+              rowLink.setAttribute('target', '_blank');
+              rowLink.setAttribute('rel', 'noopener');
+              rowLink.setAttribute('data-no-i18n', '');
+              rowLink.setAttribute('data-handout-date', date);
+              topic.insertBefore(rowLink, topic.firstChild);
+              links.push(rowLink);
+            }
+          } else {
+            addHeadingLink(panel, date);
+          }
+          // The featured week is presented a second time in the homepage
+          // panel (.home-week-study), which lives outside its calendar
+          // item, so the lookup above never reaches it. When this week is
+          // the current one (its calendar item carries .is-current), give
+          // the homepage panel's scripture title row the same link, so
+          // every presentation of the week matches.
+          if (item && item.classList.contains('is-current')) {
+            var homePanel = document.querySelector('.home-week-study');
+            if (homePanel && homePanel !== panel) {
+              addHeadingLink(homePanel, date);
+            }
+          }
+        }
+        Object.keys(HOSTED_HANDOUTS).forEach(function (date) {
+          addLink(date);
+        });
+        applyLabels();
+        if (window.MutationObserver) {
+          new MutationObserver(applyLabels).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+        }
+        window.addEventListener('hashchange', applyLabels);
+        document.querySelectorAll('.language-button').forEach(function (button) {
+          button.addEventListener('click', function () {
+            window.setTimeout(applyLabels, 500);
+          });
+        });
+        window.__hostedHandouts = { map: HOSTED_HANDOUTS, links: links, urlFor: handoutUrl, refresh: applyLabels };
+      })();
+    </script>
+    <script>
+      (function () {
+        if (!('serviceWorker' in navigator)) return;
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('assets/sw.js', {
+            scope: './',
+            updateViaCache: 'none'
+          }).then(function (registration) {
+            window.__pwaRegistration = registration;
+          }).catch(function (rootScopeError) {
+            navigator.serviceWorker.register('assets/sw.js', {
+              updateViaCache: 'none'
+            }).then(function (registration) {
+              window.__pwaRegistration = registration;
+              window.__pwaScopeLimited = true;
+              window.__pwaRegistrationError = rootScopeError;
+            }).catch(function (error) {
+              window.__pwaRegistrationError = error;
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
 </html>
