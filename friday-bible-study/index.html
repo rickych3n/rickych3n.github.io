@@ -559,6 +559,30 @@
         font-weight: 800;
         white-space: nowrap;
       }
+
+      /* ---- 2027 Q1 leader signup (Google Form + synced leaders JSON) ---- */
+      .signup-intro { margin: 0 0 14px; color: var(--muted); }
+      .leader-signup { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .signup-open, .signup-confirm {
+        min-height: 52px; padding: 10px 22px; border: 2px solid var(--brand-strong);
+        border-radius: 999px; background: var(--brand-strong); color: var(--brand-ink);
+        font: inherit; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; text-decoration: none;
+      }
+      .signup-open:hover, .signup-confirm:hover { background: var(--brand); }
+      .signup-cancel {
+        min-height: 52px; padding: 10px 18px; border: 2px solid var(--line);
+        border-radius: 999px; background: var(--surface); color: var(--ink);
+        font: inherit; font-weight: 700; cursor: pointer;
+      }
+      .signup-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .signup-form[hidden], .signup-open[hidden], .signup-leader[hidden] { display: none; }
+      .signup-form label { font-weight: 700; color: var(--brand-strong); }
+      .signup-input {
+        min-height: 52px; width: 160px; max-width: 60vw; padding: 8px 14px;
+        border: 2px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink); font: inherit;
+      }
+      .signup-leader { font-weight: 800; color: var(--brand-strong); }
       .empty-state {
         border: 2px dashed var(--line);
         border-radius: 12px;
@@ -1110,9 +1134,9 @@
         </aside>
         <a class="guide-entry" href="#zoom-guide">📱 如何用 Zoom 分享查經網頁</a>
         <div class="week-panel">
-          <span class="section-label">基督六家迦南小組｜本週五・12 月 25 日</span>
+          <span class="section-label">基督六家迦南小組｜本週五・1 月 1 日</span>
           <h1 class="home-week-heading" id="week-title">
-            <span class="home-week-title">聖誕節 - 聚會暫停一次</span>
+            <span class="home-week-title">元旦 - 聚會暫停一次</span>
           </h1>
         </div>
         <section class="prayer-panel" id="prayer-today" aria-labelledby="prayer-title">
@@ -1847,10 +1871,139 @@
                 </div>
               </div>
             </li>
-            <li class="schedule-item is-current" data-search="12/25 12月25日 聖誕節 聚會暫停一次 暫停 本週">
+            <li class="schedule-item" data-search="12/25 12月25日 聖誕節 聚會暫停一次 暫停">
               <time class="schedule-date" datetime="2026-12-25">12/25</time>
               <div class="schedule-topic"><strong>聖誕節 - 聚會暫停一次</strong></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+
+      <section class="content-section" id="calendar-2027q1" aria-labelledby="calendar-2027q1-title">
+        <h2 class="section-title" id="calendar-2027q1-title">2027 Q1 小組查經週曆</h2>
+        <p class="signup-intro">帶領人簽名開放中，先到先得：點選「我要帶領」，在表單選日期、填名字送出，名字會顯示在該週（約 10 分鐘內更新）。</p>
+        <div class="schedule-panel">
+          <h3 class="schedule-month">一月</h3>
+          <ol class="schedule-list">
+            <li class="schedule-item is-current" data-search="1/1 元旦放假 放假 暫停 本週">
+              <time class="schedule-date" datetime="2027-01-01">1/1</time>
+              <div class="schedule-topic"><strong>元旦放假</strong></div>
               <span class="current-mark">本週</span>
+            </li>
+            <li class="schedule-item" data-search="1/8 詩篇 95:1–7 被召聚的敬拜者 ">
+              <time class="schedule-date" datetime="2027-01-08">1/8</time>
+              <div class="schedule-topic">
+                <strong class="direct-handout-title">被召聚的敬拜者</strong>
+                <span class="schedule-leader">詩篇 95:1–7</span>
+                <div class="leader-signup" data-signup-date="2027-01-08">
+                  <span class="signup-leader" hidden><span>帶領人：</span><span class="signup-name" data-no-i18n></span></span>
+                  <a class="signup-open" href="https://docs.google.com/forms/d/e/1FAIpQLSduCAG7NFK6xNoYh76Hob3414dCe4p3a3221uL1v96H5TYYdg/viewform" target="_blank" rel="noopener noreferrer">我要帶領</a>
+                </div>
+              </div>
+            </li>
+            <li class="schedule-item" data-search="1/15 MLK 長週末放假 放假 暫停">
+              <time class="schedule-date" datetime="2027-01-15">1/15</time>
+              <div class="schedule-topic"><strong>MLK 長週末放假</strong></div>
+            </li>
+            <li class="schedule-item" data-search="1/22 約翰福音 4:19–26 父尋找的敬拜者 ">
+              <time class="schedule-date" datetime="2027-01-22">1/22</time>
+              <div class="schedule-topic">
+                <strong class="direct-handout-title">父尋找的敬拜者</strong>
+                <span class="schedule-leader">約翰福音 4:19–26</span>
+                <div class="leader-signup" data-signup-date="2027-01-22">
+                  <span class="signup-leader" hidden><span>帶領人：</span><span class="signup-name" data-no-i18n></span></span>
+                  <a class="signup-open" href="https://docs.google.com/forms/d/e/1FAIpQLSduCAG7NFK6xNoYh76Hob3414dCe4p3a3221uL1v96H5TYYdg/viewform" target="_blank" rel="noopener noreferrer">我要帶領</a>
+                </div>
+              </div>
+            </li>
+            <li class="schedule-item" data-search="1/29 希伯來書 10:19–25 不可停止聚會 ">
+              <time class="schedule-date" datetime="2027-01-29">1/29</time>
+              <div class="schedule-topic">
+                <strong class="direct-handout-title">不可停止聚會</strong>
+                <span class="schedule-leader">希伯來書 10:19–25</span>
+                <div class="leader-signup" data-signup-date="2027-01-29">
+                  <span class="signup-leader" hidden><span>帶領人：</span><span class="signup-name" data-no-i18n></span></span>
+                  <a class="signup-open" href="https://docs.google.com/forms/d/e/1FAIpQLSduCAG7NFK6xNoYh76Hob3414dCe4p3a3221uL1v96H5TYYdg/viewform" target="_blank" rel="noopener noreferrer">我要帶領</a>
+                </div>
+              </div>
+            </li>
+          </ol>
+          <h3 class="schedule-month">二月</h3>
+          <ol class="schedule-list">
+            <li class="schedule-item" data-search="2/5 農曆除夕放假 放假 暫停">
+              <time class="schedule-date" datetime="2027-02-05">2/5</time>
+              <div class="schedule-topic"><strong>農曆除夕放假</strong></div>
+            </li>
+            <li class="schedule-item" data-search="2/12 President's Day 長週末放假 放假 暫停">
+              <time class="schedule-date" datetime="2027-02-12">2/12</time>
+              <div class="schedule-topic"><strong>President's Day 長週末放假</strong></div>
+            </li>
+            <li class="schedule-item" data-search="2/19 加拉太書 4:1–7 同一位父的兒女 ">
+              <time class="schedule-date" datetime="2027-02-19">2/19</time>
+              <div class="schedule-topic">
+                <strong class="direct-handout-title">同一位父的兒女</strong>
+                <span class="schedule-leader">加拉太書 4:1–7</span>
+                <div class="leader-signup" data-signup-date="2027-02-19">
+                  <span class="signup-leader" hidden><span>帶領人：</span><span class="signup-name" data-no-i18n></span></span>
+                  <a class="signup-open" href="https://docs.google.com/forms/d/e/1FAIpQLSduCAG7NFK6xNoYh76Hob3414dCe4p3a3221uL1v96H5TYYdg/viewform" target="_blank" rel="noopener noreferrer">我要帶領</a>
+                </div>
+              </div>
+            </li>
+            <li class="schedule-item" data-search="2/26 使徒行傳 2:42–47 這個家怎樣聚集 ">
+              <time class="schedule-date" datetime="2027-02-26">2/26</time>
+              <div class="schedule-topic">
+                <strong class="direct-handout-title">這個家怎樣聚集</strong>
+                <span class="schedule-leader">使徒行傳 2:42–47</span>
+                <div class="leader-signup" data-signup-date="2027-02-26">
+                  <span class="signup-leader" hidden><span>帶領人：</span><span class="signup-name" data-no-i18n></span></span>
+                  <a class="signup-open" href="https://docs.google.com/forms/d/e/1FAIpQLSduCAG7NFK6xNoYh76Hob3414dCe4p3a3221uL1v96H5TYYdg/viewform" target="_blank" rel="noopener noreferrer">我要帶領</a>
+                </div>
+              </div>
+            </li>
+          </ol>
+          <h3 class="schedule-month">三月</h3>
+          <ol class="schedule-list">
+            <li class="schedule-item" data-search="3/5 哥林多前書 12:12–27 一個身體，彼此相顧 ">
+              <time class="schedule-date" datetime="2027-03-05">3/5</time>
+              <div class="schedule-topic">
+                <strong class="direct-handout-title">一個身體，彼此相顧</strong>
+                <span class="schedule-leader">哥林多前書 12:12–27</span>
+                <div class="leader-signup" data-signup-date="2027-03-05">
+                  <span class="signup-leader" hidden><span>帶領人：</span><span class="signup-name" data-no-i18n></span></span>
+                  <a class="signup-open" href="https://docs.google.com/forms/d/e/1FAIpQLSduCAG7NFK6xNoYh76Hob3414dCe4p3a3221uL1v96H5TYYdg/viewform" target="_blank" rel="noopener noreferrer">我要帶領</a>
+                </div>
+              </div>
+            </li>
+            <li class="schedule-item" data-search="3/12 馬太福音 13:24–30, 36–43 稗子的比喻 ">
+              <time class="schedule-date" datetime="2027-03-12">3/12</time>
+              <div class="schedule-topic">
+                <strong class="direct-handout-title">稗子的比喻</strong>
+                <span class="schedule-leader">馬太福音 13:24–30, 36–43</span>
+                <div class="leader-signup" data-signup-date="2027-03-12">
+                  <span class="signup-leader" hidden><span>帶領人：</span><span class="signup-name" data-no-i18n></span></span>
+                  <a class="signup-open" href="https://docs.google.com/forms/d/e/1FAIpQLSduCAG7NFK6xNoYh76Hob3414dCe4p3a3221uL1v96H5TYYdg/viewform" target="_blank" rel="noopener noreferrer">我要帶領</a>
+                </div>
+              </div>
+            </li>
+            <li class="schedule-item" data-search="3/19 馬太福音 13:31–35, 44–46 天國的增長與代價 ">
+              <time class="schedule-date" datetime="2027-03-19">3/19</time>
+              <div class="schedule-topic">
+                <strong class="direct-handout-title">天國的增長與代價</strong>
+                <span class="schedule-leader">馬太福音 13:31–35, 44–46</span>
+                <div class="leader-signup" data-signup-date="2027-03-19">
+                  <span class="signup-leader" hidden><span>帶領人：</span><span class="signup-name" data-no-i18n></span></span>
+                  <a class="signup-open" href="https://docs.google.com/forms/d/e/1FAIpQLSduCAG7NFK6xNoYh76Hob3414dCe4p3a3221uL1v96H5TYYdg/viewform" target="_blank" rel="noopener noreferrer">我要帶領</a>
+                </div>
+              </div>
+            </li>
+            <li class="schedule-item" data-search="3/26 受難節 Good Friday 聚會">
+              <time class="schedule-date" datetime="2027-03-26">3/26</time>
+              <div class="schedule-topic"><strong>受難節 Good Friday 聚會</strong>
+                <div class="leader-signup" data-signup-date="2027-03-26">
+                  <span class="signup-leader" hidden><span>帶領人：</span><span class="signup-name" data-no-i18n></span></span>
+                  <a class="signup-open" href="https://docs.google.com/forms/d/e/1FAIpQLSduCAG7NFK6xNoYh76Hob3414dCe4p3a3221uL1v96H5TYYdg/viewform" target="_blank" rel="noopener noreferrer">我要帶領</a>
+                </div></div>
             </li>
           </ol>
         </div>
@@ -2604,6 +2757,26 @@
             });
           });
         });
+      })();
+    </script>
+
+    <script>
+      // 2027 Q1 leader signup: Google Form collects signups (first-come-first-served);
+      // Bobo syncs earliest name per date into assets/leaders-2027q1.json.
+      (function () {
+        fetch('assets/leaders-2027q1.json?t=' + Date.now())
+          .then(function (r) { return r.ok ? r.json() : {}; })
+          .then(function (leaders) {
+            document.querySelectorAll('.leader-signup').forEach(function (box) {
+              var name = leaders[box.getAttribute('data-signup-date')];
+              if (name) {
+                box.querySelector('.signup-name').textContent = name;
+                box.querySelector('.signup-leader').hidden = false;
+                box.querySelector('.signup-open').hidden = true;
+              }
+            });
+          })
+          .catch(function () {});
       })();
     </script>
   </body>
