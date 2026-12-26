@@ -398,6 +398,14 @@
         margin: 0 0 10px;
       }
       .section-heading p { margin: 0; color: var(--muted); }
+      .q4-collapse > summary { cursor: pointer; list-style: none; min-height: 52px; display: flex; align-items: center; gap: 10px; }
+      .q4-collapse > summary::-webkit-details-marker { display: none; }
+      .q4-collapse > summary .section-title { flex: 1; margin: 0; }
+      .q4-toggle-hint { color: var(--brand); font-weight: 700; white-space: nowrap; }
+      .q4-collapse .hint-close { display: none; }
+      .q4-collapse[open] .hint-open { display: none; }
+      .q4-collapse[open] .hint-close { display: inline; }
+
       .schedule-panel {
         overflow: hidden;
         background: var(--surface);
@@ -1146,7 +1154,12 @@
       </section>
 
       <section class="content-section" id="calendar" aria-labelledby="calendar-title">
-        <h2 class="section-title" id="calendar-title">2026 Q4 小組查經週曆</h2>
+        <details class="q4-collapse">
+          <summary aria-label="2026 Q4 小組查經週曆">
+            <h2 class="section-title" id="calendar-title">2026 Q4 小組查經週曆</h2>
+            <span class="q4-toggle-hint hint-open">點擊展開 ▸</span>
+            <span class="q4-toggle-hint hint-close">點擊收合 ▾</span>
+          </summary>
         <div class="section-heading">
           <div>
             <p>《馬太福音》系列。親愛的弟兄姊妹們，請踴躍參與！</p>
@@ -1877,6 +1890,7 @@
             </li>
           </ol>
         </div>
+        </details>
       </section>
 
 
