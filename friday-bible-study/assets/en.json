@@ -802,5 +802,7 @@
   "取消": "Cancel",
   "帶領人簽名開放中，先到先得：點選該週「我要帶領」，表單會顯示該週日期與主題，只要填名字送出，名字會顯示在該週（約 10 分鐘內更新）。": "Leader signup is open, first come first served: tap “I’ll lead” for that week — the form shows that week’s date and topic, just enter your name, and your name will appear for that week (updated within about 10 minutes).",
   "點擊展開 ▸": "Tap to expand ▸",
-  "點擊收合 ▾": "Tap to collapse ▾"
+  "點擊收合 ▾": "Tap to collapse ▾",
+  "帶領人簽名開放中，先到先得：點選該週「我要帶領」，表單會顯示該週日期與主題，只要填名字送出，名字會顯示在該週（約 2 分鐘內更新）。": "Leader signup is open, first come first served: tap “I’ll lead” for that week — the form shows that week’s date and topic, just enter your name, and your name will appear for that week (updated within about 2 minutes).",
+  "這一週已有帶領人：": "This week already has a leader: "
 }
