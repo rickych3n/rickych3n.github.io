@@ -1,5 +1,5 @@
 /* 週五查經 PWA service worker */
-var CACHE_VERSION = 'friday-bible-study-v62';
+var CACHE_VERSION = 'friday-bible-study-v63';
 var ROOT_URL = new URL('../', self.location.href).href;
 var OFFLINE_URL = new URL('offline.html', self.location.href).href;
 var PRECACHE_URLS = [
